@@ -19,9 +19,11 @@ export interface Pixel {
 
 export function pixelAt(image: PixelImage, x: number, y: number): Pixel {
   const start = (y * image.width + x) * BYTES_PER_PIXEL;
-  const [red = 0, green = 0, blue = 0, alpha = 0] = image.data.subarray(
-    start,
-    start + BYTES_PER_PIXEL,
-  );
-  return { red, green, blue, opaque: alpha >= OPAQUE_ALPHA };
+  const channel = (index: number) => image.data[start + index] ?? 0;
+  return {
+    red: channel(0),
+    green: channel(1),
+    blue: channel(2),
+    opaque: channel(BYTES_PER_PIXEL - 1) >= OPAQUE_ALPHA,
+  };
 }

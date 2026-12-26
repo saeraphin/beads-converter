@@ -51,6 +51,11 @@ export function removeBackground(cells: CellGrid): CellGrid {
   const background = countColors(border.map(({ color }) => color))[0]?.color;
   if (!background) return cells;
 
+  const backgroundColors = new Set(
+    [...new Set(cells.colors)].filter(
+      (color) => color && colorDistance(color, background) <= BACKGROUND_TOLERANCE,
+    ),
+  );
   const colors = [...cells.colors];
   const pending: CellPosition[] = border;
   while (pending.length > 0) {
@@ -58,7 +63,7 @@ export function removeBackground(cells: CellGrid): CellGrid {
     if (row < 0 || row >= cells.rows || column < 0 || column >= cells.columns) continue;
     const index = row * cells.columns + column;
     const color = colors[index];
-    if (!color || colorDistance(color, background) > BACKGROUND_TOLERANCE) continue;
+    if (!color || !backgroundColors.has(color)) continue;
     colors[index] = null;
     pending.push(
       { row: row - 1, column },

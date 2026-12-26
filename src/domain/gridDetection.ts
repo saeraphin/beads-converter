@@ -50,6 +50,15 @@ const MAX_CELLS_PER_SIDE = 512;
 /** Images up to this size are taken as original, non-enlarged pixel art. */
 const MAX_ORIGINAL_SIZE = 128;
 
+const knownEdges = new WeakMap<PixelImage, EdgeProfiles>();
+
+/** Reads every pixel, so the result is kept as long as the image is. */
+function edgesOf(image: PixelImage): EdgeProfiles {
+  const edges = knownEdges.get(image) ?? measureEdges(image);
+  knownEdges.set(image, edges);
+  return edges;
+}
+
 function measureEdges(image: PixelImage): EdgeProfiles {
   const { width, height, data } = image;
   const columns = new Float64Array(width);
@@ -89,7 +98,7 @@ function edgePositions(profile: Float64Array): number[] {
 
 /** Grid of a sharp image: every single change must fall on a grid line. */
 function detectSharpGrid(image: PixelImage): Grid | null {
-  const profiles = measureEdges(image);
+  const profiles = edgesOf(image);
   const columns = edgePositions(profiles.columns);
   const rows = edgePositions(profiles.rows);
   const cellSize = [columns, rows]
@@ -160,7 +169,7 @@ function mostRegular(grids: ScoredGrid[]): ScoredGrid | undefined {
 
 /** Grid of a blurry, compressed or unevenly resized image. */
 function detectBlurryGrid(image: PixelImage): ScoredGrid | undefined {
-  const score = createScorer(measureEdges(image));
+  const score = createScorer(edgesOf(image));
   const longSide = Math.max(image.width, image.height);
   const maxCell = Math.min(image.width, image.height) / MIN_CELLS_PER_SIDE;
   const candidates = Array.from(
@@ -212,6 +221,6 @@ export function minCellSize(image: PixelImage): number {
 /** Best grid position for a cell size chosen by the user. */
 export function alignGrid(image: PixelImage, cellSize: number): Grid {
   if (cellSize <= 1) return { cellSize, offsetX: 0, offsetY: 0 };
-  const { offsetX, offsetY } = createScorer(measureEdges(image))(cellSize);
+  const { offsetX, offsetY } = createScorer(edgesOf(image))(cellSize);
   return { cellSize, offsetX, offsetY };
 }

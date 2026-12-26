@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { referenceBoard as board } from "../data/boards";
 import { cellAt, removeBackground, trimEmptyBorders, type CellGrid } from "./cellGrid";
-import { colorDistance } from "./color";
+import { colorDistance, toHex } from "./color";
 import { mergeSimilarColors } from "./colorMerging";
 import { extractDrawing, placeDrawing, suggestSettings, type PixelArtSettings } from "./conversion";
 import { beadCenter, isSeamBead } from "./geometry";
 import { pureColors } from "./pattern";
 import type { PlacementMode } from "./placement";
-import { cellsFromText, fillEmpty, renderCells, sprite } from "./testing/images";
+import { createRandom, cellsFromText, fillEmpty, renderCells, sprite } from "./testing/images";
 
 const RED = "#d91e2a";
 const solid = (columns: number, rows: number): CellGrid => ({
@@ -138,6 +138,24 @@ describe("cleaning", () => {
     const cells = cellsFromText(["aaab", "accc"], { a: RED, b: "#da1f2b", c: "#1c1c1e" });
     expect(mergeSimilarColors(cells, 0)).toBe(cells);
     expect(new Set(mergeSimilarColors(cells, 0.03).colors)).toEqual(new Set([RED, "#1c1c1e"]));
+  });
+
+  it("gives the same result as comparing every pair", () => {
+    const random = createRandom(3);
+    const channel = () => Math.floor(random() * 256);
+    const colors = Array.from({ length: 400 }, () =>
+      toHex({ red: channel(), green: channel(), blue: channel() }),
+    );
+    for (const threshold of [0.03, 0.1, 0.2]) {
+      const kept: string[] = [];
+      const expected = colors.map((color) => {
+        const similar = kept.find((other) => colorDistance(other, color) <= threshold);
+        if (!similar) kept.push(color);
+        return similar ?? color;
+      });
+      const merged = mergeSimilarColors({ columns: 20, rows: 20, colors }, threshold);
+      expect(merged.colors).toEqual(expected);
+    }
   });
 
   it("measures color distances", () => {

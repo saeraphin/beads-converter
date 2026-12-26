@@ -76,26 +76,22 @@ function multiply(matrix: Matrix, [a, b, c]: Triplet): Triplet {
   return [row(matrix[0]), row(matrix[1]), row(matrix[2])];
 }
 
-const oklabCache = new Map<string, Triplet>();
-
 /** OKLab coordinates, where distances match perceived differences. */
-function oklab(hex: string): Triplet {
-  const cached = oklabCache.get(hex);
-  if (cached) return cached;
+export function toOklab(hex: string): Triplet {
   const { red, green, blue } = parseHex(hex);
   const [long, medium, short] = multiply(LINEAR_RGB_TO_LMS, [
     srgbToLinear(red),
     srgbToLinear(green),
     srgbToLinear(blue),
   ]);
-  const lab = multiply(LMS_TO_OKLAB, [Math.cbrt(long), Math.cbrt(medium), Math.cbrt(short)]);
-  oklabCache.set(hex, lab);
-  return lab;
+  return multiply(LMS_TO_OKLAB, [Math.cbrt(long), Math.cbrt(medium), Math.cbrt(short)]);
+}
+
+export function oklabDistance(a: Triplet, b: Triplet): number {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
 /** Perceived difference between two colors: 0 = identical, 1 = black to white. */
 export function colorDistance(hexA: string, hexB: string): number {
-  const [lightnessA, a1, b1] = oklab(hexA);
-  const [lightnessB, a2, b2] = oklab(hexB);
-  return Math.hypot(lightnessA - lightnessB, a1 - a2, b1 - b2);
+  return oklabDistance(toOklab(hexA), toOklab(hexB));
 }

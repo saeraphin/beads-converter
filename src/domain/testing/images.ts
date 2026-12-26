@@ -68,15 +68,19 @@ export function renderCells(
   const width = Math.round(cells.columns * cellSize) + 2 * paddingX;
   const height = Math.round(cells.rows * cellSize) + 2 * paddingY;
   const data = new Uint8ClampedArray(width * height * BYTES_PER_PIXEL);
+  const bytes = new Map(
+    [...new Set([...cells.colors, paddingColor])].filter(Boolean).map((color) => {
+      const { red, green, blue } = parseHex(color!);
+      return [color, [red, green, blue, OPAQUE]];
+    }),
+  );
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const column = Math.floor((x - paddingX) / cellSize);
       const row = Math.floor((y - paddingY) / cellSize);
       const inside = column >= 0 && column < cells.columns && row >= 0 && row < cells.rows;
       const color = inside ? cells.colors[row * cells.columns + column] : paddingColor;
-      if (!color) continue;
-      const { red, green, blue } = parseHex(color);
-      data.set([red, green, blue, OPAQUE], (y * width + x) * BYTES_PER_PIXEL);
+      if (color) data.set(bytes.get(color)!, (y * width + x) * BYTES_PER_PIXEL);
     }
   }
   return { width, height, data };
