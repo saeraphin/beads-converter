@@ -1,4 +1,4 @@
-import { AppShell, Button, Container, Group, Text } from '@mantine/core';
+import { AppShell, Box, Button, Container, Group, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
 
@@ -25,8 +25,6 @@ function NavButtons({ links, grow }: { links: typeof mainLinks | typeof stepLink
             key={to}
             component={Link}
             to={to}
-            size="md"
-            px="md"
             variant={active ? 'light' : 'subtle'}
             aria-current={active ? 'page' : undefined}
           >
@@ -44,11 +42,7 @@ export function Layout() {
   const inSteps = stepLinks.some(({ to }) => to === pathname);
 
   return (
-    <AppShell
-      header={{ height: 56 }}
-      footer={{ height: { base: 'calc(60px + env(safe-area-inset-bottom))', sm: 0 } }}
-      padding="md"
-    >
+    <AppShell>
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Text component={Link} to="/" fw={700} size="lg" c="inherit" td="none">
@@ -61,11 +55,11 @@ export function Layout() {
       </AppShell.Header>
 
       <AppShell.Main>
-        <Container size="md" p={0}>
+        <Container>
           {inSteps && (
-            <nav aria-label={t('nav.steps')} style={{ marginBottom: 'var(--mantine-spacing-lg)' }}>
+            <Box component="nav" aria-label={t('nav.steps')} mb="lg">
               <NavButtons links={stepLinks} grow />
-            </nav>
+            </Box>
           )}
           <Outlet />
           <Text size="xs" c="dimmed" ta="center" mt="xl">
@@ -74,7 +68,8 @@ export function Layout() {
         </Container>
       </AppShell.Main>
 
-      <AppShell.Footer hiddenFrom="sm" p={8}>
+      {/* No bottom padding: AppShell uses it for the home indicator */}
+      <AppShell.Footer hiddenFrom="sm" px="xs" pt="xs">
         <nav aria-label={t('nav.main')}>
           <NavButtons links={mainLinks} grow />
         </nav>

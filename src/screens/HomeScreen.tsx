@@ -1,7 +1,9 @@
-import { Button, Stack, Text, Title } from '@mantine/core';
+import { Button, Image, rem, Stack, Text, Title } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router';
 import { usePatternStore } from '../store/patternStore';
+
+const LOGO_SIZE = rem(112);
 
 export function HomeScreen() {
   const { t } = useTranslation();
@@ -10,10 +12,10 @@ export function HomeScreen() {
 
   return (
     <Stack align="center" ta="center" py="xl" gap="lg">
-      <img src="./icon.svg" alt="" width={112} height={112} />
-      <Title order={1}>{t('app.name')}</Title>
+      <Image src="./icon.svg" alt="" w={LOGO_SIZE} />
+      <Title size="h1">{t('app.name')}</Title>
       <Text size="lg">{t('app.tagline')}</Text>
-      <Stack w="100%" maw={340}>
+      <Stack>
         <Button size="lg" disabled>
           {t('home.import')} ({t('home.comingSoon')})
         </Button>
@@ -26,7 +28,7 @@ export function HomeScreen() {
         >
           {t('home.blank')}
         </Button>
-        <Button component={Link} to="/colors" size="md" variant="subtle">
+        <Button component={Link} to="/colors" variant="subtle">
           {t('home.viewColors')}
         </Button>
       </Stack>

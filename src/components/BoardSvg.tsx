@@ -1,7 +1,12 @@
 import { beadCenter, beadsInRow, isSeamBead, sizeMm } from '../domain/geometry';
 import type { Board } from '../domain/types';
 
+// Drawing constants, in mm like the rest of the viewBox
 const MARGIN_MM = 3;
+const HOLE_INSET_MM = 0.3;
+const HOLE_STROKE_MM = 0.25;
+const SEAM_DASH_MM = '0.8 0.6';
+const FRAME_STROKE_MM = 0.5;
 
 interface BoardSvgProps {
   board: Board;
@@ -24,8 +29,8 @@ export function BoardSvg({ board, boardsX = 1, boardsY = 1, label }: BoardSvgPro
           key={`${row},${col}`}
           cx={x}
           cy={y}
-          r={radius - 0.3}
-          strokeDasharray={isSeamBead(board, row, col, boardsX) ? '0.8 0.6' : undefined}
+          r={radius - HOLE_INSET_MM}
+          strokeDasharray={isSeamBead(board, row, col, boardsX) ? SEAM_DASH_MM : undefined}
         />,
       );
     }
@@ -44,16 +49,16 @@ export function BoardSvg({ board, boardsX = 1, boardsY = 1, label }: BoardSvgPro
       style={{ display: 'block', width: '100%', height: 'auto' }}
     >
       <rect
-        x={-radius - MARGIN_MM + 0.25}
-        y={-radius - MARGIN_MM + 0.25}
-        width={width + 2 * MARGIN_MM - 0.5}
-        height={height + 2 * MARGIN_MM - 0.5}
-        rx={3}
+        x={-radius - MARGIN_MM + FRAME_STROKE_MM / 2}
+        y={-radius - MARGIN_MM + FRAME_STROKE_MM / 2}
+        width={width + 2 * MARGIN_MM - FRAME_STROKE_MM}
+        height={height + 2 * MARGIN_MM - FRAME_STROKE_MM}
+        rx={MARGIN_MM}
         fill="var(--mantine-color-default)"
         stroke="var(--mantine-color-default-border)"
-        strokeWidth={0.5}
+        strokeWidth={FRAME_STROKE_MM}
       />
-      <g fill="var(--mantine-color-default-hover)" stroke="var(--mantine-color-dimmed)" strokeWidth={0.25}>
+      <g fill="var(--mantine-color-default-hover)" stroke="var(--mantine-color-dimmed)" strokeWidth={HOLE_STROKE_MM}>
         {slots}
       </g>
     </svg>

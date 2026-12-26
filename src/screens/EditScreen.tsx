@@ -1,4 +1,4 @@
-import { Box, Stack, Text, Title } from '@mantine/core';
+import { Container, Stack, Text, Title } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { BoardSvg } from '../components/BoardSvg';
 import { NoPattern } from '../components/NoPattern';
@@ -19,21 +19,19 @@ export function EditScreen() {
 
   return (
     <Stack>
-      <Title order={1} size="h2">
-        {t('edit.title')}
-      </Title>
+      <Title>{t('edit.title')}</Title>
       <Text>
         {t('edit.slots', { count: countSlots(board, boardsX, boardsY) })} ·{' '}
         {t('edit.size', { width: formatMm(width), height: formatMm(height) })}
       </Text>
-      <Box w="100%" maw={620} mx="auto">
+      <Container size="xs">
         <BoardSvg
           board={board}
           boardsX={boardsX}
           boardsY={boardsY}
           label={t('edit.boardLabel', { rows: board.rows * boardsY })}
         />
-      </Box>
+      </Container>
     </Stack>
   );
 }

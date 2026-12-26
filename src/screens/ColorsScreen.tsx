@@ -7,9 +7,7 @@ export function ColorsScreen() {
   const { t } = useTranslation();
   return (
     <Stack>
-      <Title order={1} size="h2">
-        {t('colors.title')}
-      </Title>
+      <Title>{t('colors.title')}</Title>
       <Text>
         {t('colors.count', { count: defaultPalette.length })}. {t('colors.approximate')}
       </Text>

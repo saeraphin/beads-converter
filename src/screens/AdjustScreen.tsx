@@ -10,9 +10,7 @@ export function AdjustScreen() {
 
   return (
     <Stack>
-      <Title order={1} size="h2">
-        {t('adjust.title')}
-      </Title>
+      <Title>{t('adjust.title')}</Title>
       <Text>{t('adjust.placeholder')}</Text>
     </Stack>
   );
