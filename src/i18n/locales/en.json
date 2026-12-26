@@ -1,0 +1,89 @@
+{
+  "app": {
+    "name": "Beads Converter",
+    "shortName": "Beads",
+    "tagline": "Turn images and pixel art into water bead patterns.",
+    "disclaimer": "Unofficial tool, not affiliated with the maker of Aquabeads."
+  },
+  "nav": {
+    "main": "Main navigation",
+    "steps": "Pattern steps",
+    "home": "Home",
+    "creations": "Creations",
+    "adjust": "Adjust",
+    "colors": "Colors",
+    "edit": "Edit"
+  },
+  "home": {
+    "import": "Import an image",
+    "comingSoon": "Coming soon",
+    "blank": "Start with a blank board",
+    "viewColors": "See the bead colors",
+    "privacy": "Your images stay on your device. Nothing is ever uploaded."
+  },
+  "adjust": {
+    "title": "Adjust image",
+    "placeholder": "Cropping, grid detection and size settings will live here."
+  },
+  "colors": {
+    "title": "Bead colors",
+    "approximate": "Approximate colors. Check them against your own beads.",
+    "count_one": "{{count}} color",
+    "count_other": "{{count}} colors"
+  },
+  "edit": {
+    "title": "Edit pattern",
+    "slots_one": "{{count}} slot",
+    "slots_other": "{{count}} slots",
+    "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
+    "boardLabel": "Bead board with {{rows}} staggered rows"
+  },
+  "creations": {
+    "title": "Creations",
+    "empty": "No saved patterns yet.",
+    "placeholder": "Your patterns will be saved here, on this device."
+  },
+  "noPattern": {
+    "title": "No pattern yet",
+    "text": "Start from the home screen to create one.",
+    "action": "Go to home"
+  },
+  "update": {
+    "title": "Update available",
+    "text": "Reload to use the new version. Unsaved work will be lost.",
+    "reload": "Reload",
+    "later": "Later"
+  },
+  "beads": {
+    "white": "White",
+    "cream": "Cream",
+    "light_yellow": "Light yellow",
+    "yellow": "Yellow",
+    "light_orange": "Light orange",
+    "orange": "Orange",
+    "dark_orange": "Dark orange",
+    "red": "Red",
+    "dark_red": "Dark red",
+    "pink": "Pink",
+    "light_pink": "Light pink",
+    "magenta": "Magenta",
+    "purple": "Purple",
+    "lavender": "Lavender",
+    "dark_blue": "Dark blue",
+    "blue": "Blue",
+    "light_blue": "Light blue",
+    "turquoise": "Turquoise",
+    "dark_green": "Dark green",
+    "green": "Green",
+    "light_green": "Light green",
+    "olive": "Olive",
+    "light_brown": "Light brown",
+    "brown": "Brown",
+    "dark_brown": "Dark brown",
+    "light_grey": "Light grey",
+    "grey": "Grey",
+    "black": "Black",
+    "gold": "Gold",
+    "silver": "Silver"
+  }
+}
