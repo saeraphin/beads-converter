@@ -20,6 +20,34 @@
   },
   "overrides": [
     {
+      "files": ["src/**"],
+      "rules": {
+        "no-restricted-globals": [
+          "error",
+          {
+            "name": "indexedDB",
+            "message": "Browser services go through src/platform. See CLAUDE.md."
+          },
+          {
+            "name": "localStorage",
+            "message": "Browser services go through src/platform. See CLAUDE.md."
+          },
+          {
+            "name": "sessionStorage",
+            "message": "Browser services go through src/platform. See CLAUDE.md."
+          },
+          {
+            "name": "createImageBitmap",
+            "message": "Browser services go through src/platform. See CLAUDE.md."
+          },
+          {
+            "name": "fetch",
+            "message": "Browser services go through src/platform. See CLAUDE.md."
+          }
+        ]
+      }
+    },
+    {
       "files": ["src/{app,components,screens,store,theme,i18n}/**/*.{ts,tsx}"],
       "rules": {
         "beads/no-raw-ui-values": "error"
@@ -63,6 +91,7 @@
               },
               {
                 "group": [
+                  "**/platform/**",
                   "**/data/**",
                   "**/store/**",
                   "**/theme/**",
@@ -81,6 +110,43 @@
     {
       "files": ["src/data/**"],
       "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "react-router",
+                  "react-i18next",
+                  "i18next",
+                  "zustand",
+                  "@mantine/*"
+                ],
+                "message": "Keep this layer free of UI libraries. See CLAUDE.md, Architecture."
+              },
+              {
+                "group": [
+                  "**/platform/**",
+                  "**/store/**",
+                  "**/theme/**",
+                  "**/i18n/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/platform/**"],
+      "rules": {
+        "no-restricted-globals": "off",
         "no-restricted-imports": [
           "error",
           {
@@ -148,6 +214,7 @@
             "patterns": [
               {
                 "group": [
+                  "**/platform/**",
                   "**/domain/**",
                   "**/data/**",
                   "**/store/**",
@@ -172,6 +239,7 @@
             "patterns": [
               {
                 "group": [
+                  "**/platform/**",
                   "**/data/**",
                   "**/store/**",
                   "**/theme/**",
@@ -194,7 +262,13 @@
           {
             "patterns": [
               {
-                "group": ["**/store/**", "**/screens/**", "**/app/**", "!**/app/paths"],
+                "group": [
+                  "**/platform/**",
+                  "**/store/**",
+                  "**/screens/**",
+                  "**/app/**",
+                  "!**/app/paths"
+                ],
                 "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
               }
             ]
@@ -210,7 +284,7 @@
           {
             "patterns": [
               {
-                "group": ["**/app/**", "!**/app/paths"],
+                "group": ["**/platform/**", "**/app/**", "!**/app/paths"],
                 "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
               }
             ]
@@ -219,16 +293,22 @@
       }
     },
     {
-      "files": ["src/data/**", "src/theme/tokens.ts"],
+      "files": ["src/data/**", "src/theme/tokens.ts", "src/domain/oklabMatrices.ts"],
       "rules": {
         "no-magic-numbers": "off"
       }
     },
     {
-      "files": ["**/*.test.ts"],
+      "files": ["**/*.test.ts", "src/**/testing/**"],
       "rules": {
         "no-magic-numbers": "off",
         "no-restricted-imports": "off",
+        "beads/no-raw-ui-values": "off"
+      }
+    },
+    {
+      "files": ["src/theme/tokens.ts"],
+      "rules": {
         "beads/no-raw-ui-values": "off"
       }
     }

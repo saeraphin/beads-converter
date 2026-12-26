@@ -15,15 +15,58 @@
     "edit": "Edit"
   },
   "home": {
-    "import": "Import an image",
-    "comingSoon": "Coming soon",
+    "mode": "Image type",
+    "pixelArt": "Pixel art",
+    "photo": "Photo (coming soon)",
+    "dropTitle": "Import pixel art",
+    "dropHint": "Choose a file, drop it here or paste it. PNG, JPEG, WebP or GIF.",
     "blank": "Start with a blank board",
     "viewColors": "See the bead colors",
     "privacy": "Your images stay on your device. Nothing is ever uploaded."
   },
   "adjust": {
     "title": "Adjust image",
-    "placeholder": "Cropping, grid detection and size settings will live here."
+    "noImage": "This pattern has no image to adjust.",
+    "grid": "Grid",
+    "gridHelp": "Each cell of the grid becomes one bead. Lines should follow the pixels of the drawing.",
+    "gridUnreliable": "No clear grid was found. Set the cell size by hand until the lines match the drawing.",
+    "gridLabel": "Imported image with its grid",
+    "cellSize": "Cell size (px)",
+    "offsetX": "Horizontal offset",
+    "offsetY": "Vertical offset",
+    "cleanup": "Colors",
+    "removeBackground": "Remove the plain background",
+    "mergeThreshold": "Merge similar colors",
+    "mergeHelp": "At 0, every original color is kept.",
+    "colorCount_one": "{{count}} color",
+    "colorCount_other": "{{count}} colors",
+    "placement": "Placement",
+    "size": "Drawing: {{columns}} × {{rows}} pixels",
+    "mode": "Placement style",
+    "modes": {
+      "pixels": {
+        "title": "True to pixels",
+        "text": "1 pixel = 1 bead. Every detail stays, but the drawing is about 13% shorter."
+      },
+      "proportions": {
+        "title": "True to proportions",
+        "text": "The shape is right, but some rows are doubled."
+      }
+    },
+    "boardCount_one": "{{count}} board ({{x}} × {{y}})",
+    "boardCount_other": "{{count}} boards ({{x}} × {{y}})",
+    "autoBoards": "Use as many boards as needed",
+    "boardsX": "Boards across",
+    "boardsY": "Boards down",
+    "move": "Move the drawing",
+    "moveLeft": "Move left",
+    "moveRight": "Move right",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "center": "Center",
+    "lost_one": "{{count}} pixel has no bead",
+    "lost_other": "{{count}} pixels have no bead",
+    "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards."
   },
   "colors": {
     "title": "Bead colors",
@@ -36,7 +79,11 @@
     "slots_one": "{{count}} slot",
     "slots_other": "{{count}} slots",
     "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
-    "boardLabel": "Bead board with {{rows}} staggered rows"
+    "boardLabel": "Bead board with {{rows}} staggered rows",
+    "beads_one": "{{count}} bead",
+    "beads_other": "{{count}} beads",
+    "seams_one": "Includes {{count}} bead to add between boards, shown with a dashed outline.",
+    "seams_other": "Includes {{count}} beads to add between boards, shown with a dashed outline."
   },
   "creations": {
     "title": "Creations",
@@ -45,7 +92,7 @@
   },
   "noPattern": {
     "title": "No pattern yet",
-    "text": "Start from the home screen to create one.",
+    "text": "Import an image or start with a blank board.",
     "action": "Go to home"
   },
   "update": {
@@ -85,5 +132,11 @@
     "black": "Black",
     "gold": "Gold",
     "silver": "Silver"
+  },
+  "importError": {
+    "title": "This image could not be imported",
+    "unsupported": "Use a PNG, JPEG, WebP or GIF file.",
+    "unreadable": "The file seems damaged. Try another one.",
+    "tooLarge": "The image is larger than {{megapixels, number}} megapixels. Reduce it, then try again."
   }
 }

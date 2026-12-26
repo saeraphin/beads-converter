@@ -24,18 +24,22 @@ commits.
 
 ## Architecture
 
-| Folder           | Role                                 | May import                     |
-| ---------------- | ------------------------------------ | ------------------------------ |
-| `src/domain`     | Types and pure functions             | `domain` only                  |
-| `src/data`       | Boards, bead palette                 | `domain`                       |
-| `src/store`      | Zustand state; actions call `domain` | `domain`, `data`               |
-| `src/theme`      | Design tokens, Mantine defaults      | Mantine                        |
-| `src/i18n`       | Texts and translation setup          | `domain` types                 |
-| `src/components` | Reusable interface pieces            | all of the above, `app/paths`  |
-| `src/screens`    | One component per route              | all of the above, `components` |
-| `src/app`        | Providers, routes, layout            | everything                     |
+| Folder           | Role                                                | May import                                     |
+| ---------------- | --------------------------------------------------- | ---------------------------------------------- |
+| `src/domain`     | Types and pure functions                            | `domain` only                                  |
+| `src/data`       | Boards, bead palette                                | `domain`                                       |
+| `src/platform`   | Browser services: image decoding, storage           | `domain`, `data`                               |
+| `src/store`      | Zustand state; actions call `domain` and `platform` | `domain`, `data`, `platform`                   |
+| `src/theme`      | Design tokens, Mantine defaults                     | Mantine                                        |
+| `src/i18n`       | Texts and translation setup                         | `domain` types                                 |
+| `src/components` | Reusable interface pieces                           | `domain`, `data`, `theme`, `i18n`, `app/paths` |
+| `src/screens`    | One component per route                             | the above, `store`, `components`               |
+| `src/app`        | Providers, routes, layout                           | everything                                     |
 
 - `domain` and `data` never import React, Mantine, Zustand or browser globals.
+- Browser services that a native app would replace (files, storage, printing) live in
+  `src/platform` from their first use. Only the store calls them. Export plain
+  functions; add an interface only with a second implementation.
 - No conversion, geometry or color math in components or in the store. Write a
   tested function in `domain` and call it.
 - Components receive data through props; screens connect them to the store.

@@ -1,9 +1,10 @@
 import { Container, Stack, Text, Title } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { BoardSvg } from "../components/BoardSvg";
 import { NoPattern } from "../components/NoPattern";
+import { PatternBoard } from "../components/PatternBoard";
 import { findBoard } from "../data/boards";
 import { countSlots, sizeMm } from "../domain/geometry";
+import { countBeads, countSeamBeads } from "../domain/pattern";
 import { usePatternStore } from "../store/patternStore";
 
 export function EditScreen() {
@@ -14,21 +15,21 @@ export function EditScreen() {
 
   const { boardsX, boardsY } = pattern;
   const { width, height } = sizeMm(board, boardsX, boardsY);
+  const beads = countBeads(pattern);
+  const seams = countSeamBeads(pattern, board);
 
   return (
     <Stack>
       <Title>{t("edit.title")}</Title>
       <Text>
-        {t("edit.slots", { count: countSlots(board, boardsX, boardsY) })} ·{" "}
-        {t("edit.size", { width, height })}
+        {beads > 0
+          ? t("edit.beads", { count: beads })
+          : t("edit.slots", { count: countSlots(board, boardsX, boardsY) })}{" "}
+        · {t("edit.size", { width, height })}
       </Text>
-      <Container size="xs">
-        <BoardSvg
-          board={board}
-          boardsX={boardsX}
-          boardsY={boardsY}
-          label={t("edit.boardLabel", { rows: board.rows * boardsY })}
-        />
+      {seams > 0 && <Text size="sm">{t("edit.seams", { count: seams })}</Text>}
+      <Container size={boardsX > 1 ? "md" : "xs"}>
+        <PatternBoard pattern={pattern} />
       </Container>
     </Stack>
   );

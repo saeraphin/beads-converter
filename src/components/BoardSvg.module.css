@@ -12,13 +12,18 @@
   stroke-width: 0.5;
 }
 
-.hole {
-  fill: var(--mantine-color-default-hover);
+.slot {
   stroke: var(--mantine-color-dimmed);
   stroke-width: 0.25;
 }
 
+.empty {
+  fill: var(--mantine-color-default-hover);
+}
+
 /* Bead to add by hand between two boards */
 .seam {
+  stroke: var(--mantine-color-text);
+  stroke-width: 0.5;
   stroke-dasharray: 0.8 0.6;
 }

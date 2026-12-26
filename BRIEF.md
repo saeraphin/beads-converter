@@ -177,8 +177,14 @@ Accounts, online gallery, sharing patterns between users, AI image generation, n
 Stop after each step for validation.
 
 1. **Foundation**: project, board and color configuration, app shell and screens, tests, deployment.
-2. **Pixel art**: import, grid detection, pure color rendering, then the bead mapping table. Local Creations.
+2. **Pixel art**: import, grid detection, several boards, pure color rendering, then the bead mapping table. Local Creations.
 3. **Output**: 1:1 printing, legend, exports. Real test with a board and beads.
 4. **Image**: crop, downscale, settings.
-5. **Editor**: edits, undo/redo, several boards.
+5. **Editor**: edits, undo/redo.
 6. **Publication**: README with screenshots, license, guide for proposing a palette or a board.
+
+Ideas for later steps, to be specified:
+
+- **Official color references**: find out whether the maker publishes a color list with reference codes, and add them to the palette.
+- **Other bead shapes**: faceted (polyhedron) and star beads.
+- **Translucent colors**.
