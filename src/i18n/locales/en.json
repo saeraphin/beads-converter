@@ -1,6 +1,7 @@
 {
   "app": {
     "name": "Beads Converter",
+    "shortName": "Beads",
     "tagline": "Turn images and pixel art into water bead patterns.",
     "disclaimer": "Unofficial tool, not affiliated with the maker of Aquabeads."
   },
@@ -34,7 +35,7 @@
     "title": "Edit pattern",
     "slots_one": "{{count}} slot",
     "slots_other": "{{count}} slots",
-    "size": "{{width}} × {{height}} mm",
+    "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
     "boardLabel": "Bead board with {{rows}} staggered rows"
   },
   "creations": {

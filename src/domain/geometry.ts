@@ -35,11 +35,28 @@ export function beadCenter(board: Board, row: number, col: number): { x: number;
 }
 
 export function countSlots(board: Board, boardsX = 1, boardsY = 1): number {
-  let total = 0;
-  for (let row = 0; row < board.rows * boardsY; row++) {
-    total += beadsInRow(board, row, boardsX);
-  }
-  return total;
+  return listSlots(board, boardsX, boardsY).length;
+}
+
+export interface Slot {
+  row: number;
+  col: number;
+  /** Bead center in mm, see `beadCenter`. */
+  x: number;
+  y: number;
+  isSeam: boolean;
+}
+
+/** Every slot, row by row, seam beads included. */
+export function listSlots(board: Board, boardsX = 1, boardsY = 1): Slot[] {
+  return Array.from({ length: board.rows * boardsY }, (_, row) =>
+    Array.from({ length: beadsInRow(board, row, boardsX) }, (_, col) => ({
+      row,
+      col,
+      ...beadCenter(board, row, col),
+      isSeam: isSeamBead(board, row, col, boardsX),
+    })),
+  ).flat();
 }
 
 /** Area covered by the beads, outer edge to outer edge. */

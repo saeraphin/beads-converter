@@ -1,64 +1,35 @@
-import { AppShell, Box, Button, Container, Group, Text } from '@mantine/core';
+import { AppShell, Box, Container, Group, Text } from '@mantine/core';
 import { useTranslation } from 'react-i18next';
 import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { NavLinks, type NavKey } from '../components/NavLinks';
+import { paths } from './paths';
 
-const mainLinks = [
-  { to: '/', key: 'nav.home' },
-  { to: '/creations', key: 'nav.creations' },
-] as const;
-
-const stepLinks = [
-  { to: '/adjust', key: 'nav.adjust' },
-  { to: '/colors', key: 'nav.colors' },
-  { to: '/edit', key: 'nav.edit' },
-] as const;
-
-function NavButtons({ links, grow }: { links: typeof mainLinks | typeof stepLinks; grow?: boolean }) {
-  const { t } = useTranslation();
-  const { pathname } = useLocation();
-  return (
-    <Group gap="xs" grow={grow} wrap="nowrap">
-      {links.map(({ to, key }) => {
-        const active = pathname === to;
-        return (
-          <Button
-            key={to}
-            component={Link}
-            to={to}
-            variant={active ? 'light' : 'subtle'}
-            aria-current={active ? 'page' : undefined}
-          >
-            {t(key)}
-          </Button>
-        );
-      })}
-    </Group>
-  );
-}
+const MAIN_NAV: readonly NavKey[] = ['home', 'creations'];
+const PATTERN_STEPS: readonly NavKey[] = ['adjust', 'colors', 'edit'];
 
 export function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const inSteps = stepLinks.some(({ to }) => to === pathname);
+  const inPatternSteps = PATTERN_STEPS.some((step) => paths[step] === pathname);
 
   return (
     <AppShell>
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Text component={Link} to="/" fw={700} size="lg" c="inherit" td="none">
+          <Text component={Link} to={paths.home} fw="bold" size="lg" c="inherit" td="none">
             {t('app.name')}
           </Text>
-          <Group component="nav" aria-label={t('nav.main')} visibleFrom="sm">
-            <NavButtons links={mainLinks} />
-          </Group>
+          <Box component="nav" aria-label={t('nav.main')} visibleFrom="sm">
+            <NavLinks items={MAIN_NAV} />
+          </Box>
         </Group>
       </AppShell.Header>
 
       <AppShell.Main>
         <Container>
-          {inSteps && (
+          {inPatternSteps && (
             <Box component="nav" aria-label={t('nav.steps')} mb="lg">
-              <NavButtons links={stepLinks} grow />
+              <NavLinks items={PATTERN_STEPS} grow />
             </Box>
           )}
           <Outlet />
@@ -71,7 +42,7 @@ export function Layout() {
       {/* No bottom padding: AppShell uses it for the home indicator */}
       <AppShell.Footer hiddenFrom="sm" px="xs" pt="xs">
         <nav aria-label={t('nav.main')}>
-          <NavButtons links={mainLinks} grow />
+          <NavLinks items={MAIN_NAV} grow />
         </nav>
       </AppShell.Footer>
       <ScrollRestoration />

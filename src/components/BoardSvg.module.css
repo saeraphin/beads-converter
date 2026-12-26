@@ -1,0 +1,24 @@
+/* Lengths are in viewBox units, i.e. millimetres. */
+
+.board {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.frame {
+  fill: var(--mantine-color-default);
+  stroke: var(--mantine-color-default-border);
+  stroke-width: 0.5;
+}
+
+.hole {
+  fill: var(--mantine-color-default-hover);
+  stroke: var(--mantine-color-dimmed);
+  stroke-width: 0.25;
+}
+
+/* Bead to add by hand between two boards */
+.seam {
+  stroke-dasharray: 0.8 0.6;
+}

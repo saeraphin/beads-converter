@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { referenceBoard as board } from '../data/boards';
-import { beadCenter, beadsInRow, countSlots, isSeamBead, sizeMm } from './geometry';
+import { beadCenter, beadsInRow, countSlots, isSeamBead, listSlots, sizeMm } from './geometry';
 
 const distance = (a: [number, number], b: [number, number]) => {
   const p = beadCenter(board, ...a);
@@ -8,15 +8,8 @@ const distance = (a: [number, number], b: [number, number]) => {
   return Math.hypot(p.x - q.x, p.y - q.y);
 };
 
-const countSeams = (boardsX: number) => {
-  let seams = 0;
-  for (let row = 0; row < board.rows; row++) {
-    for (let col = 0; col < beadsInRow(board, row, boardsX); col++) {
-      if (isSeamBead(board, row, col, boardsX)) seams++;
-    }
-  }
-  return seams;
-};
+const countSeams = (boardsX: number) =>
+  listSlots(board, boardsX).filter((slot) => slot.isSeam).length;
 
 describe('reference board', () => {
   it('alternates rows of 22 and 21 beads, 559 in total', () => {

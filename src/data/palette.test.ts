@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { readableTextColor } from '../domain/color';
 import en from '../i18n/locales/en.json';
 import { defaultPalette } from './palette';
 
@@ -19,12 +18,5 @@ describe('default palette', () => {
 
   it('has exactly one translated name per color', () => {
     expect(Object.keys(en.beads).sort()).toEqual(defaultPalette.map((color) => color.id).sort());
-  });
-});
-
-describe('readableTextColor', () => {
-  it('picks the most contrasting text color', () => {
-    expect(readableTextColor('#FAFAF7')).toBe('#000000');
-    expect(readableTextColor('#1C1C1E')).toBe('#FFFFFF');
   });
 });

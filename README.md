@@ -30,6 +30,7 @@ Pushes to `main` are tested, then deployed to GitHub Pages.
 | `src/data/palette.ts` | Bead colors and symbols |
 | `src/store` | Current pattern (Zustand) |
 | `src/i18n/locales` | Interface texts and color names |
+| `src/theme` | Design tokens and Mantine defaults |
 | `src/screens`, `src/components`, `src/app` | Interface (React, Mantine) |
 
 Board dimensions and colors marked `provisional: true` are approximate.
@@ -37,6 +38,8 @@ Corrections are welcome.
 
 To add a language, copy `src/i18n/locales/en.json`, translate it, and register
 it in `src/i18n/index.ts`.
+
+Code conventions are in [CLAUDE.md](CLAUDE.md).
 
 ## License
 

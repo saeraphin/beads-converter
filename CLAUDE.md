@@ -1,0 +1,81 @@
+# Beads Converter
+
+Static PWA that turns images and pixel art into water bead patterns.
+Requirements and roadmap: [BRIEF.md](BRIEF.md). Work on one step at a time and
+stop for validation after each.
+
+## Commands
+
+```bash
+npm run dev
+npm test
+npm run build   # type check + production build
+```
+
+Run `npm test` and `npm run build` before every commit. For interface changes,
+also look at the result at phone and desktop widths, in light and dark mode.
+
+## Language
+
+Everything in the repository is in English: code, comments, interface, docs,
+commits.
+
+## Architecture
+
+| Folder | Role | May import |
+|---|---|---|
+| `src/domain` | Types and pure functions | `domain` only |
+| `src/data` | Boards, bead palette | `domain` |
+| `src/store` | Zustand state; actions call `domain` | `domain`, `data` |
+| `src/theme` | Design tokens, Mantine defaults | Mantine |
+| `src/i18n` | Texts and translation setup | `domain` types |
+| `src/components` | Reusable interface pieces | all of the above, `app/paths` |
+| `src/screens` | One component per route | all of the above, `components` |
+| `src/app` | Providers, routes, layout | everything |
+
+- `domain` and `data` never import React, Mantine, Zustand or browser globals.
+- No conversion, geometry or color math in components or in the store. Write a
+  tested function in `domain` and call it.
+- Components receive data through props; screens connect them to the store.
+- One exported component per file. Extract a component once it is reused or has
+  its own responsibility.
+- Routes come from `src/app/paths.ts`. No path strings elsewhere.
+- Every user-visible text goes through `t()`, including `aria-label`s. Format
+  numbers in the locale file (`{{value, number}}`).
+
+## No magic values
+
+This rule is strict. It applies from the first draft, not as later cleanup.
+
+**Styling**
+
+- Use Mantine tokens for spacing, font size, weight, radius, shadow, breakpoint
+  and container width: `p="md"`, `fw="bold"`, `size="xs"`.
+- No raw pixel, rem or hex value in a component. `0` and `100%` are fine.
+- A default shared by all uses of a Mantine component goes in
+  `src/theme/theme.ts`, not on each usage.
+- A size Mantine does not cover becomes a named token in `src/theme/tokens.ts`,
+  the only file with raw interface sizes.
+- Interface colors are Mantine color names (`c="dimmed"`) or CSS variables
+  (`var(--mantine-color-default-border)`). Never hex, `rgb()` or CSS color names.
+  They must work in light and dark mode.
+- Hex values are allowed only for bead colors in `src/data/palette.ts`, in tests,
+  and in the icon artwork in `public/`.
+- Prefer, in this order: an existing Mantine component, its style props, a CSS
+  module next to the component. No inline `style`, except for values computed at
+  runtime.
+
+**Logic**
+
+- Name every constant that carries meaning, with its unit: `FRAME_PADDING_MM`.
+  Add a comment with the source or reason when it is not obvious.
+- Physical dimensions come from the `Board` object. Never write 22, 26 or 559
+  outside `src/data` and tests.
+- Drawing constants for the board are in millimetres: in the component when used
+  in calculations, in its CSS module when purely visual.
+- Plain `0`, `1`, `2` in obvious arithmetic (index, half, both sides) and
+  published formulas with a link to their source do not need a name.
+- Derive values instead of repeating them. A fact lives in one place.
+
+Before committing, reread the diff looking only for unnamed numbers, raw colors
+and duplicated values.
