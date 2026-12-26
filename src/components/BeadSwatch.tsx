@@ -1,6 +1,6 @@
-import { ColorSwatch, Text } from '@mantine/core';
-import { readableTextTone } from '../domain/color';
-import type { BeadColor } from '../domain/types';
+import { ColorSwatch, Text } from "@mantine/core";
+import { readableTextTone } from "../domain/color";
+import type { BeadColor } from "../domain/types";
 
 /** Bead color with its symbol, readable without the color. */
 export function BeadSwatch({ color }: { color: BeadColor }) {

@@ -1,7 +1,7 @@
-import { Button, Group } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router';
-import { paths } from '../app/paths';
+import { Button, Group } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import { Link, useLocation } from "react-router";
+import { paths } from "../app/paths";
 
 export type NavKey = keyof typeof paths;
 
@@ -24,8 +24,8 @@ export function NavLinks({ items, grow }: NavLinksProps) {
             key={item}
             component={Link}
             to={paths[item]}
-            variant={active ? 'light' : 'subtle'}
-            aria-current={active ? 'page' : undefined}
+            variant={active ? "light" : "subtle"}
+            aria-current={active ? "page" : undefined}
           >
             {t(`nav.${item}`)}
           </Button>

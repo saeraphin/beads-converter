@@ -1,9 +1,9 @@
-import { Group, SimpleGrid, Text } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import type { BeadColor } from '../domain/types';
-import { beadName } from '../i18n';
-import { BeadSwatch } from './BeadSwatch';
-import classes from './PaletteList.module.css';
+import { Group, SimpleGrid, Text } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import type { BeadColor } from "../domain/types";
+import { beadName } from "../i18n";
+import { BeadSwatch } from "./BeadSwatch";
+import classes from "./PaletteList.module.css";
 
 const COLUMNS = { base: 2, sm: 3, md: 4 };
 

@@ -37,16 +37,16 @@ The conversion logic is made of pure functions, separate from the interface and 
 
 Reference board: 26 **staggered** rows, 22 beads on long rows.
 
-| Data | Value | Reliability |
-|---|---|---|
-| Rows | 26 | Confirmed by the user |
-| Rows 1, 3, 5… | 22 beads | Confirmed by the user and two sources |
-| Rows 2, 4, 6… | 21 beads, shifted half a pitch to the right | Two sources [1][2] |
-| Total | 13 × 22 + 13 × 21 = **559 beads** | Calculated, matches [2] |
-| Horizontal pitch | **5.0 mm** | Measured on the template [1] |
-| Vertical pitch | **5 × √3 / 2 ≈ 4.33 mm** | Calculated: beads touch and form equilateral triangles. Matches the frame height in [1] |
-| Bead diameter | **5 mm** | Usual value for water beads; not published by the maker in the sources consulted |
-| Area covered | 110 × 113.3 mm | Calculated |
+| Data             | Value                                       | Reliability                                                                             |
+| ---------------- | ------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Rows             | 26                                          | Confirmed by the user                                                                   |
+| Rows 1, 3, 5…    | 22 beads                                    | Confirmed by the user and two sources                                                   |
+| Rows 2, 4, 6…    | 21 beads, shifted half a pitch to the right | Two sources [1][2]                                                                      |
+| Total            | 13 × 22 + 13 × 21 = **559 beads**           | Calculated, matches [2]                                                                 |
+| Horizontal pitch | **5.0 mm**                                  | Measured on the template [1]                                                            |
+| Vertical pitch   | **5 × √3 / 2 ≈ 4.33 mm**                    | Calculated: beads touch and form equilateral triangles. Matches the frame height in [1] |
+| Bead diameter    | **5 mm**                                    | Usual value for water beads; not published by the maker in the sources consulted        |
+| Area covered     | 110 × 113.3 mm                              | Calculated                                                                              |
 
 Sources:
 
@@ -136,8 +136,8 @@ This is the heart of the project: pixel art is square, the board is not.
 - **Bead position** (row `r` and column `c`, from 0): `x = (c + 0.5 × (r mod 2)) × pitchX`; `y = r × pitchY`.
 - **Image mode:** sample the color around the actual center of each bead, never on a square grid shifted afterwards. Proportions are then preserved.
 - **Pixel art mode, two options with a side-by-side preview:**
-  - *True to pixels* (default): 1 pixel = 1 bead, every other row shifted. All details remain, but the pattern is about 13% shorter and vertical lines wobble.
-  - *True to proportions*: the drawing is resampled at the bead centers. The shape is right, but one-pixel details may change.
+  - _True to pixels_ (default): 1 pixel = 1 bead, every other row shifted. All details remain, but the pattern is about 13% shorter and vertical lines wobble.
+  - _True to proportions_: the drawing is resampled at the bead centers. The shape is right, but one-pixel details may change.
 - **Width:** up to 21 pixels, everything fits. At 22 pixels, the last pixel of short rows has no hole: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
 - **Several boards side by side:** each short row leaves a missing hole at the junction. Show these beads as "to add during assembly" and count them in the legend. Vertically, since 26 is even, the alternation continues unbroken.
 - **Editor:** fill uses a bead's 6 neighbors, not 4.

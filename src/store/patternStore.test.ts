@@ -1,7 +1,7 @@
-import { expect, it } from 'vitest';
-import { usePatternStore } from './patternStore';
+import { expect, it } from "vitest";
+import { usePatternStore } from "./patternStore";
 
-it('starts a blank pattern, then clears it', () => {
+it("starts a blank pattern, then clears it", () => {
   const { startBlank, clear } = usePatternStore.getState();
   expect(usePatternStore.getState().pattern).toBeNull();
 

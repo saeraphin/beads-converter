@@ -1,4 +1,4 @@
-import type { Board } from './types';
+import type { Board } from "./types";
 
 /*
  * Rows and columns are 0-based. Even indices are long rows.
@@ -49,8 +49,8 @@ export interface Slot {
 
 /** Every slot, row by row, seam beads included. */
 export function listSlots(board: Board, boardsX = 1, boardsY = 1): Slot[] {
-  return Array.from({ length: board.rows * boardsY }, (_, row) =>
-    Array.from({ length: beadsInRow(board, row, boardsX) }, (_, col) => ({
+  return Array.from({ length: board.rows * boardsY }, (_row, row) =>
+    Array.from({ length: beadsInRow(board, row, boardsX) }, (_col, col) => ({
       row,
       col,
       ...beadCenter(board, row, col),

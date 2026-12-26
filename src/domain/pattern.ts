@@ -1,5 +1,5 @@
-import { beadsInRow } from './geometry';
-import type { Board, Pattern } from './types';
+import { beadsInRow } from "./geometry";
+import type { Board, Pattern } from "./types";
 
 export function createBlankPattern(board: Board, boardsX = 1, boardsY = 1): Pattern {
   return {

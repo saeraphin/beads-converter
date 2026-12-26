@@ -1,6 +1,6 @@
-import { Affix, Button, Container, Group, Paper, Text } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { useRegisterSW } from 'virtual:pwa-register/react';
+import { Affix, Button, Container, Group, Paper, Text } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import { useRegisterSW } from "virtual:pwa-register/react";
 
 export function UpdatePrompt() {
   const { t } = useTranslation();
@@ -15,13 +15,13 @@ export function UpdatePrompt() {
     <Affix>
       <Container size="xs">
         <Paper role="status">
-          <Text fw="bold">{t('update.title')}</Text>
-          <Text size="sm">{t('update.text')}</Text>
+          <Text fw="bold">{t("update.title")}</Text>
+          <Text size="sm">{t("update.text")}</Text>
           <Group mt="sm" justify="flex-end">
             <Button variant="subtle" onClick={() => setNeedRefresh(false)}>
-              {t('update.later')}
+              {t("update.later")}
             </Button>
-            <Button onClick={() => void updateServiceWorker(true)}>{t('update.reload')}</Button>
+            <Button onClick={() => void updateServiceWorker(true)}>{t("update.reload")}</Button>
           </Group>
         </Paper>
       </Container>

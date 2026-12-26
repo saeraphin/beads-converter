@@ -7,19 +7,29 @@ const CONTRAST_FLARE = 0.05;
 const BLACK_LUMINANCE = 0;
 const WHITE_LUMINANCE = 1;
 
+/** sRGB transfer function: linear near black, then a power curve. */
+const SRGB = { linearLimit: 0.04045, linearSlope: 12.92, offset: 0.055, gamma: 2.4 };
 const MAX_CHANNEL = 255;
+
+const HEX_COLOR = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
 
 /** Decodes one sRGB channel (0 to 255) into linear light (0 to 1). */
 export function srgbToLinear(channel: number): number {
   const value = channel / MAX_CHANNEL;
-  return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  return value <= SRGB.linearLimit
+    ? value / SRGB.linearSlope
+    : ((value + SRGB.offset) / (1 + SRGB.offset)) ** SRGB.gamma;
 }
 
 /** Splits a #RRGGBB color into channels from 0 to 255. */
 export function parseHex(hex: string): { red: number; green: number; blue: number } {
-  const [red, green, blue] = [hex.slice(1, 3), hex.slice(3, 5), hex.slice(5, 7)].map((part) =>
-    parseInt(part, 16),
-  ) as [number, number, number];
+  const match = HEX_COLOR.exec(hex);
+  if (!match) throw new Error(`Invalid color: ${hex}`);
+  const [red, green, blue] = match.slice(1).map((part) => parseInt(part, 16)) as [
+    number,
+    number,
+    number,
+  ];
   return { red, green, blue };
 }
 
@@ -40,9 +50,9 @@ function contrastRatio(luminanceA: number, luminanceB: number): number {
 }
 
 /** Text tone that contrasts most with a #RRGGBB background. */
-export function readableTextTone(background: string): 'black' | 'white' {
+export function readableTextTone(background: string): "black" | "white" {
   const luminance = relativeLuminance(background);
   return contrastRatio(luminance, BLACK_LUMINANCE) >= contrastRatio(luminance, WHITE_LUMINANCE)
-    ? 'black'
-    : 'white';
+    ? "black"
+    : "white";
 }

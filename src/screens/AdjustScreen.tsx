@@ -1,7 +1,7 @@
-import { Stack, Text, Title } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { NoPattern } from '../components/NoPattern';
-import { usePatternStore } from '../store/patternStore';
+import { Stack, Text, Title } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import { NoPattern } from "../components/NoPattern";
+import { usePatternStore } from "../store/patternStore";
 
 export function AdjustScreen() {
   const { t } = useTranslation();
@@ -10,8 +10,8 @@ export function AdjustScreen() {
 
   return (
     <Stack>
-      <Title>{t('adjust.title')}</Title>
-      <Text>{t('adjust.placeholder')}</Text>
+      <Title>{t("adjust.title")}</Title>
+      <Text>{t("adjust.placeholder")}</Text>
     </Stack>
   );
 }

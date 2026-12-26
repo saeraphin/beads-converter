@@ -1,0 +1,236 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "react", "jsx-a11y", "vitest"],
+  "jsPlugins": ["./lint/no-raw-ui-values.js"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error"
+  },
+  "ignorePatterns": ["dist"],
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "no-magic-numbers": [
+      "error",
+      {
+        "ignore": [-1, 0, 1, 2],
+        "enforceConst": true
+      }
+    ],
+    "jsx-a11y/prefer-tag-over-role": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/{app,components,screens,store,theme,i18n}/**/*.{ts,tsx}"],
+      "rules": {
+        "beads/no-raw-ui-values": "error"
+      }
+    },
+    {
+      "files": ["src/**/*.tsx"],
+      "rules": {
+        "react/forbid-dom-props": [
+          "error",
+          {
+            "forbid": ["style"]
+          }
+        ],
+        "react/forbid-component-props": [
+          "error",
+          {
+            "forbid": ["style"]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/domain/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "react-router",
+                  "react-i18next",
+                  "i18next",
+                  "zustand",
+                  "@mantine/*"
+                ],
+                "message": "Keep this layer free of UI libraries. See CLAUDE.md, Architecture."
+              },
+              {
+                "group": [
+                  "**/data/**",
+                  "**/store/**",
+                  "**/theme/**",
+                  "**/i18n/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/data/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "react",
+                  "react-dom",
+                  "react-router",
+                  "react-i18next",
+                  "i18next",
+                  "zustand",
+                  "@mantine/*"
+                ],
+                "message": "Keep this layer free of UI libraries. See CLAUDE.md, Architecture."
+              },
+              {
+                "group": [
+                  "**/store/**",
+                  "**/theme/**",
+                  "**/i18n/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/store/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["react", "react-dom", "react-router", "react-i18next", "@mantine/*"],
+                "message": "Keep this layer free of UI libraries. See CLAUDE.md, Architecture."
+              },
+              {
+                "group": [
+                  "**/theme/**",
+                  "**/i18n/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/theme/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/domain/**",
+                  "**/data/**",
+                  "**/store/**",
+                  "**/i18n/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/i18n/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": [
+                  "**/data/**",
+                  "**/store/**",
+                  "**/theme/**",
+                  "**/components/**",
+                  "**/screens/**",
+                  "**/app/**"
+                ],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/components/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/store/**", "**/screens/**", "**/app/**", "!**/app/paths"],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/screens/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/app/**", "!**/app/paths"],
+                "message": "This layer cannot depend on the one imported. See CLAUDE.md, Architecture."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/data/**", "src/theme/tokens.ts"],
+      "rules": {
+        "no-magic-numbers": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.ts"],
+      "rules": {
+        "no-magic-numbers": "off",
+        "no-restricted-imports": "off",
+        "beads/no-raw-ui-values": "off"
+      }
+    }
+  ]
+}

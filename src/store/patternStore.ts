@@ -1,7 +1,7 @@
-import { create } from 'zustand';
-import { referenceBoard } from '../data/boards';
-import { createBlankPattern } from '../domain/pattern';
-import type { Board, Pattern } from '../domain/types';
+import { create } from "zustand";
+import { referenceBoard } from "../data/boards";
+import { createBlankPattern } from "../domain/pattern";
+import type { Board, Pattern } from "../domain/types";
 
 interface PatternState {
   /** The pattern being worked on, or null before one is started. */

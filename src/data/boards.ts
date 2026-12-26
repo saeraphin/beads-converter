@@ -1,4 +1,4 @@
-import type { Board } from '../domain/types';
+import type { Board } from "../domain/types";
 
 const PITCH_X_MM = 5;
 
@@ -16,8 +16,8 @@ const PITCH_Y_MM = (PITCH_X_MM * Math.sqrt(3)) / 2;
  * Bead diameter: usual value for water beads, not published by the maker.
  */
 export const referenceBoard: Board = {
-  id: 'reference-26x22',
-  name: '26 × 22',
+  id: "reference-26x22",
+  name: "26 × 22",
   rows: 26,
   longRowBeads: 22,
   shortRowBeads: 21,

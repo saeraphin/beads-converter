@@ -8,11 +8,13 @@ stop for validation after each.
 
 ```bash
 npm run dev
+npm run format  # oxfmt, default settings
+npm run lint    # oxlint, warnings fail
 npm test
 npm run build   # type check + production build
 ```
 
-Run `npm test` and `npm run build` before every commit. For interface changes,
+Run all four before every commit; CI does too. For interface changes,
 also look at the result at phone and desktop widths, in light and dark mode.
 
 ## Language
@@ -22,16 +24,16 @@ commits.
 
 ## Architecture
 
-| Folder | Role | May import |
-|---|---|---|
-| `src/domain` | Types and pure functions | `domain` only |
-| `src/data` | Boards, bead palette | `domain` |
-| `src/store` | Zustand state; actions call `domain` | `domain`, `data` |
-| `src/theme` | Design tokens, Mantine defaults | Mantine |
-| `src/i18n` | Texts and translation setup | `domain` types |
-| `src/components` | Reusable interface pieces | all of the above, `app/paths` |
-| `src/screens` | One component per route | all of the above, `components` |
-| `src/app` | Providers, routes, layout | everything |
+| Folder           | Role                                 | May import                     |
+| ---------------- | ------------------------------------ | ------------------------------ |
+| `src/domain`     | Types and pure functions             | `domain` only                  |
+| `src/data`       | Boards, bead palette                 | `domain`                       |
+| `src/store`      | Zustand state; actions call `domain` | `domain`, `data`               |
+| `src/theme`      | Design tokens, Mantine defaults      | Mantine                        |
+| `src/i18n`       | Texts and translation setup          | `domain` types                 |
+| `src/components` | Reusable interface pieces            | all of the above, `app/paths`  |
+| `src/screens`    | One component per route              | all of the above, `components` |
+| `src/app`        | Providers, routes, layout            | everything                     |
 
 - `domain` and `data` never import React, Mantine, Zustand or browser globals.
 - No conversion, geometry or color math in components or in the store. Write a
@@ -76,6 +78,15 @@ This rule is strict. It applies from the first draft, not as later cleanup.
 - Plain `0`, `1`, `2` in obvious arithmetic (index, half, both sides) and
   published formulas with a link to their source do not need a name.
 - Derive values instead of repeating them. A fact lives in one place.
+
+Tooling stays on presets: oxfmt has no config file, and oxlint uses its built-in
+`correctness` and `suspicious` categories. Add a single rule to `.oxlintrc.json` only
+for a project convention that no category covers.
+
+Lint enforces most of this: layer imports, unnamed numbers, raw colors and sizes
+(`lint/no-raw-ui-values.js`, also run on CSS files by its test), inline styles.
+Fix the cause instead of disabling a rule. A justified exception is limited to one
+line, with the reason in the comment.
 
 Before committing, reread the diff looking only for unnamed numbers, raw colors
 and duplicated values.

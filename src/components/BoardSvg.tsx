@@ -1,6 +1,6 @@
-import { listSlots, sizeMm } from '../domain/geometry';
-import type { Board } from '../domain/types';
-import classes from './BoardSvg.module.css';
+import { listSlots, sizeMm } from "../domain/geometry";
+import type { Board } from "../domain/types";
+import classes from "./BoardSvg.module.css";
 
 /** Space between the beads and the frame. */
 const FRAME_PADDING_MM = 3;
@@ -29,7 +29,7 @@ export function BoardSvg({ board, boardsX = 1, boardsY = 1, label }: BoardSvgPro
     frameStart - OUTER_MARGIN_MM,
     frameWidth + 2 * OUTER_MARGIN_MM,
     frameHeight + 2 * OUTER_MARGIN_MM,
-  ].join(' ');
+  ].join(" ");
   const holeRadius = (board.beadDiameterMm - HOLE_GAP_MM) / 2;
 
   return (

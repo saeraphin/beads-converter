@@ -1,11 +1,11 @@
-import { AppShell, Box, Container, Group, Text } from '@mantine/core';
-import { useTranslation } from 'react-i18next';
-import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router';
-import { NavLinks, type NavKey } from '../components/NavLinks';
-import { paths } from './paths';
+import { AppShell, Box, Container, Group, Text } from "@mantine/core";
+import { useTranslation } from "react-i18next";
+import { Link, Outlet, ScrollRestoration, useLocation } from "react-router";
+import { NavLinks, type NavKey } from "../components/NavLinks";
+import { paths } from "./paths";
 
-const MAIN_NAV: readonly NavKey[] = ['home', 'creations'];
-const PATTERN_STEPS: readonly NavKey[] = ['adjust', 'colors', 'edit'];
+const MAIN_NAV: readonly NavKey[] = ["home", "creations"];
+const PATTERN_STEPS: readonly NavKey[] = ["adjust", "colors", "edit"];
 
 export function Layout() {
   const { t } = useTranslation();
@@ -17,9 +17,9 @@ export function Layout() {
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Text component={Link} to={paths.home} fw="bold" size="lg" c="inherit" td="none">
-            {t('app.name')}
+            {t("app.name")}
           </Text>
-          <Box component="nav" aria-label={t('nav.main')} visibleFrom="sm">
+          <Box component="nav" aria-label={t("nav.main")} visibleFrom="sm">
             <NavLinks items={MAIN_NAV} />
           </Box>
         </Group>
@@ -28,20 +28,20 @@ export function Layout() {
       <AppShell.Main>
         <Container>
           {inPatternSteps && (
-            <Box component="nav" aria-label={t('nav.steps')} mb="lg">
+            <Box component="nav" aria-label={t("nav.steps")} mb="lg">
               <NavLinks items={PATTERN_STEPS} grow />
             </Box>
           )}
           <Outlet />
           <Text size="xs" c="dimmed" ta="center" mt="xl">
-            {t('app.disclaimer')}
+            {t("app.disclaimer")}
           </Text>
         </Container>
       </AppShell.Main>
 
       {/* No bottom padding: AppShell uses it for the home indicator */}
       <AppShell.Footer hiddenFrom="sm" px="xs" pt="xs">
-        <nav aria-label={t('nav.main')}>
+        <nav aria-label={t("nav.main")}>
           <NavLinks items={MAIN_NAV} grow />
         </nav>
       </AppShell.Footer>
