@@ -4,13 +4,7 @@ import { mergeSimilarColors } from "./colorMerging";
 import { detectGrid, type Grid } from "./gridDetection";
 import { createPattern } from "./pattern";
 import type { PixelImage } from "./pixelImage";
-import {
-  boardsNeeded,
-  placeCells,
-  type BoardCount,
-  type MiddlePixels,
-  type PlacementMode,
-} from "./placement";
+import { boardsNeeded, placeCells, type BoardCount, type PlacementMode } from "./placement";
 import type { Board, Pattern } from "./types";
 
 export interface PixelArtSettings {
@@ -19,8 +13,6 @@ export interface PixelArtSettings {
   /** OKLab distance under which colors are merged; 0 = keep all. */
   mergeThreshold: number;
   mode: PlacementMode;
-  /** Used by the centered mode only. */
-  middlePixels: MiddlePixels;
   /** null = as many as needed. */
   boards: BoardCount | null;
   shiftColumns: number;
@@ -53,8 +45,7 @@ export function suggestSettings(
       grid,
       removeBackground: false,
       mergeThreshold: lossy ? LOSSY_MERGE_THRESHOLD : 0,
-      mode: "balanced",
-      middlePixels: "spread",
+      mode: "merge",
       boards: null,
       shiftColumns: 0,
       shiftRows: 0,

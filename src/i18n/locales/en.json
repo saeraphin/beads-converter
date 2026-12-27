@@ -45,26 +45,20 @@
     "size": "Drawing: {{columns}} × {{rows}} pixels",
     "mode": "Placement style",
     "modes": {
+      "merge": {
+        "title": "Merge center",
+        "text": "Every other row turns the 2 middle pixels into 1 bead."
+      },
+      "spread": {
+        "title": "Spread center",
+        "text": "Every other row turns the 2 middle pixels into 3 beads. No pixel is skipped."
+      },
       "balanced": {
         "title": "Balanced",
-        "text": "Even outlines: every other row skips a repeated pixel, wherever it shows least."
-      },
-      "centered": {
-        "title": "Centered",
-        "text": "Even outlines: every other row is adjusted in the middle of the drawing."
-      },
-      "pixels": {
-        "title": "True to pixels",
-        "text": "1 pixel = 1 bead. Every detail stays, but every other row shifts to the right."
+        "text": "Every other row skips a repeated pixel, wherever it shows least."
       }
     },
     "shorter": "Bead rows are closer together than pixels, so drawings get about 13% shorter.",
-    "middle": "Middle pixel(s)",
-    "middleHelp": "For the Centered style. Spread turns 2 middle pixels into 3 on every other row, merge turns them into 1.",
-    "middleOptions": {
-      "spread": "Spread",
-      "merge": "Merge"
-    },
     "boardCount_one": "{{count}} board ({{x}} × {{y}})",
     "boardCount_other": "{{count}} boards ({{x}} × {{y}})",
     "autoBoards": "Use as many boards as needed",
@@ -81,7 +75,7 @@
     "lost_one": "{{count}} pixel has no bead",
     "lost_other": "{{count}} pixels have no bead",
     "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards.",
-    "lostSpread": "Merging the middle pixels also makes the drawing narrower."
+    "lostSpread": "“Merge center” also makes the drawing narrower."
   },
   "colors": {
     "title": "Bead colors",

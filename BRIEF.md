@@ -97,7 +97,7 @@ Home (import) → Adjust image (crop, grid, size) → Colors (mapping) → Edit 
 - Automatic detection of cell size and grid offset.
 - Detected grid shown over the image, adjustable by hand (cell size and X/Y offset).
 - One color per cell: the dominant color of the central area, to ignore blurry edges and JPEG artifacts.
-- **No resampling by default: 1 original pixel = 1 bead**, except for repeated pixels skipped on short rows, with the staggering adaptations of section 5.6.
+- **No resampling: 1 original pixel = 1 bead**, except in the middle of short rows, with the staggering adaptations of section 5.6.
 - If the pattern exceeds the board, offer several boards or a crop. Never shrink it without saying so.
 
 ### 5.4 Colors: two separate steps
@@ -137,11 +137,11 @@ This is the heart of the project: pixel art is square, the board is not.
 - **Image mode:** sample the color around the actual center of each bead, never on a square grid shifted afterwards. Proportions are then preserved.
 - **Vocabulary:** a "beadxel" is a pixel turned into a bead. Used as a wink in the interface; the app keeps its name.
 - **Pixel art mode, three options with a side-by-side preview:**
-  - _Balanced_ (default): short rows skip a repeated pixel. A symmetric row merges its two central pixels, so it stays symmetric; in other rows, each shape does the same if it is symmetric, or skips one pixel of its longest plain run (3 pixels or more).
-  - _Centered_: short rows are always adjusted in the middle of the drawing, symmetric or not. "Middle pixel(s)" sets how. _Spread_ (default) turns 2 pixels into 3, or 1 into 2: every detail stays, but one board only fits 20 pixels. _Merge_ turns 2 identical pixels into 1, using the closest identical pair if the middle ones differ.
-  - _True to pixels_: 1 pixel = 1 bead, every other row shifted. All details remain, but vertical lines wobble.
-- In all three, no color is invented, skipped pixels are counted, and the pattern is about 13% shorter. A fourth option that resampled rows to keep proportions was dropped: doubled rows looked bad.
-- **Width:** in _True to pixels_, everything fits up to 21 pixels. At 22 pixels, the last pixel of short rows has no hole: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
+  - _Merge center_ (default): on short rows, the 2 middle pixels of the drawing become 1 bead. If they differ, the closest identical pair is merged instead, so no detail disappears.
+  - _Spread center_: on short rows, the 2 middle pixels become 3 beads, or a single one becomes 2. No pixel is skipped, but one board only fits 20 pixels.
+  - _Balanced_: short rows skip a repeated pixel where it shows least. A symmetric row merges its two central pixels; in other rows, each shape does the same if it is symmetric, or skips one pixel of its longest plain run (3 pixels or more).
+- In all three, no color is invented, skipped pixels are counted, and the pattern is about 13% shorter. Two options were dropped: shifting short rows without adjusting them (wobbly outlines) and resampling rows to keep proportions (doubled rows).
+- **Width:** a pixel at the edge of a short row may have no hole, from 21 pixels with _Spread center_: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
 - **Several boards side by side:** each short row leaves a missing hole at the junction. Show these beads as "to add during assembly" and count them in the legend. Vertically, since 26 is even, the alternation continues unbroken.
 - **Editor:** fill uses a bead's 6 neighbors, not 4.
 
@@ -159,11 +159,11 @@ Accounts, online gallery, sharing patterns between users, AI image generation, n
 
 ## 7. Acceptance criteria
 
-- [ ] A 16 × 16 pixel art enlarged 20 times, as PNG, converted in "True to pixels" mode, gives back exactly 16 × 16 beads and the right colors.
+- [ ] A 16 × 16 pixel art enlarged 20 times, as PNG, is read as exactly 16 × 16 pixels with the right colors. Long rows match it bead for bead, and "Spread center" shows every pixel.
 - [ ] The same, saved as JPEG, gives the same result, after manual grid correction if needed.
 - [ ] The reference board has 559 slots, with alternating rows of 22 and 21.
 - [ ] A circle converted in Image mode keeps its proportions on paper (± 1 bead).
-- [ ] A 22-pixel-wide pattern flags the lost pixels on short rows.
+- [ ] A 22-pixel-wide pattern in "Spread center" flags the lost pixels on short rows.
 - [ ] An unticked color never appears in the "Beads" rendering.
 - [ ] In Pixel art mode, the "Pure colors" rendering of a PNG contains exactly the original colors, with a merge threshold of 0.
 - [ ] Changing the palette changes neither the pure colors nor the locked mappings still available.

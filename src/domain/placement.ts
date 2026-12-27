@@ -7,16 +7,12 @@ import type { Board } from "./types";
 /**
  * How square cells land on staggered rows. One cell row is always one bead row,
  * so drawings get about 13% shorter. The styles differ on short rows:
- * - "balanced": skips a repeated cell, chosen in each row, to stay centered;
- * - "centered": adjusts the middle of the drawing, see `MiddlePixels`;
- * - "pixels": 1 cell = 1 bead, shifted half a bead to the right.
+ * - "merge": one bead less in the middle of the drawing, see `mergeRow`;
+ * - "spread": one bead more in the middle of the drawing, see `spreadRow`;
+ * - "balanced": one bead less per shape, where it shows least, see `balanceRow`.
  */
-export const PLACEMENT_MODES = ["balanced", "centered", "pixels"] as const;
+export const PLACEMENT_MODES = ["merge", "spread", "balanced"] as const;
 export type PlacementMode = (typeof PLACEMENT_MODES)[number];
-
-/** Middle of short rows in "centered" mode: one more bead, or one less. */
-export const MIDDLE_PIXELS = ["spread", "merge"] as const;
-export type MiddlePixels = (typeof MIDDLE_PIXELS)[number];
 
 export interface BoardCount {
   boardsX: number;
@@ -25,7 +21,6 @@ export interface BoardCount {
 
 export interface PlacementOptions extends BoardCount {
   mode: PlacementMode;
-  middlePixels: MiddlePixels;
   /** Shift from the centered position, in beads. */
   shiftColumns: number;
   shiftRows: number;
@@ -57,17 +52,14 @@ export function boardsNeeded(cells: CellGrid, board: Board): BoardCount {
 }
 
 /** Cell shown by the bead just before each cell, plus one after the last cell. */
-function fitShortRow(
-  colors: (string | null)[],
-  { mode, middlePixels }: PlacementOptions,
-): (number | null)[] {
-  if (mode === "balanced") return [null, ...balanceRow(colors)];
-  if (mode === "centered") return middlePixels === "spread" ? spreadRow(colors) : mergeRow(colors);
-  return [null, ...colors.keys()];
-}
+const FIT_SHORT_ROW: Record<PlacementMode, (colors: (string | null)[]) => (number | null)[]> = {
+  merge: mergeRow,
+  spread: spreadRow,
+  balanced: (colors) => [null, ...balanceRow(colors)],
+};
 
 export function placeCells(cells: CellGrid, board: Board, options: PlacementOptions): Placement {
-  const { boardsX, boardsY, shiftColumns, shiftRows } = options;
+  const { mode, boardsX, boardsY, shiftColumns, shiftRows } = options;
   const firstColumn = Math.floor((board.longRowBeads * boardsX - cells.columns) / 2) + shiftColumns;
   const firstRow = Math.floor((board.rows * boardsY - cells.rows) / 2) + shiftRows;
   const indexOf = ({ row, column }: CellPosition) => row * cells.columns + column;
@@ -76,7 +68,7 @@ export function placeCells(cells: CellGrid, board: Board, options: PlacementOpti
   const shortRows = new Map(
     Array.from(rows.keys())
       .filter(isShortRow)
-      .map((row) => [row, fitShortRow(rowColors(cells, row - firstRow), options)]),
+      .map((row) => [row, FIT_SHORT_ROW[mode](rowColors(cells, row - firstRow))]),
   );
   const used = new Set<number>();
   for (const { row, col } of listSlots(board, boardsX, boardsY)) {
