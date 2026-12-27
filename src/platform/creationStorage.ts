@@ -62,7 +62,7 @@ function writeAll(entries: Entry[]): Promise<void> {
 function toRecord({ pattern, ...details }: Creation): CreationRecord {
   const board = findBoard(pattern.boardId);
   if (!board) throw new Error(`Unknown board: ${pattern.boardId}`);
-  const { boardId, boardsX, boardsY, colorMapping, overrides } = pattern;
+  const { boardId, boardsX, boardsY, colorMapping, checkedColors, overrides } = pattern;
   return {
     ...details,
     version: CREATION_VERSION,
@@ -70,6 +70,7 @@ function toRecord({ pattern, ...details }: Creation): CreationRecord {
     boardsX,
     boardsY,
     colorMapping,
+    checkedColors,
     overrides,
     beads: encodePng(patternToImage(pattern, board)),
   };
@@ -82,8 +83,9 @@ export async function readRecord(record: unknown): Promise<Creation | null> {
   const { image } = await decodeImage(new Blob([record.beads], { type: "image/png" }));
   const rows = board && image && imageToRows(image, board, record);
   if (!rows) return null;
-  const { id, name, createdAt, updatedAt, source, colorMapping, overrides } = record;
-  const pattern = { ...createPattern(board, record, rows), colorMapping, overrides };
+  const { id, name, createdAt, updatedAt, source, overrides } = record;
+  const { colorMapping, checkedColors = [] } = record;
+  const pattern = { ...createPattern(board, record, rows), colorMapping, checkedColors, overrides };
   return { id, name, createdAt, updatedAt, source, pattern };
 }
 

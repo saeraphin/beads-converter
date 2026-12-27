@@ -120,6 +120,7 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 - Automatic suggestion: the closest bead in OKLab (with its dark tone correction, otherwise near-blacks look far apart), among the colors the user has ticked.
 - Each line shows the pure color, the suggested bead, the difference and the number of beads. A large difference is flagged.
 - Each line can be changed by hand, and can also be set to "no bead". A manual choice is locked: a new automatic calculation does not overwrite it.
+- Each line can be checked, like a reviewed file on GitHub: it shrinks to one line and its bead is locked. Unchecking keeps the bead. A checked line opens again if its bead is no longer available.
 - If a locked bead is later unticked, ask for a replacement.
 - If two pure colors give the same bead, flag it: an outline or a shadow may disappear. Suggest the next available bead, without imposing it.
 - Changing the palette only reruns step 2: geometry and pure colors do not move.

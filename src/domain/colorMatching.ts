@@ -20,6 +20,8 @@ export interface ColorMatch {
    * - "unavailable": picked by hand but no longer ticked, so the closest one stands in.
    */
   status: "suggested" | "chosen" | "unavailable";
+  /** Approved by the user. Never true when the approved bead is unavailable. */
+  checked: boolean;
   /** The unavailable choice, unless the bead was deleted. */
   unavailableBead: PaletteBead | null;
   /** True when another color uses the same bead, which can hide an outline or a shadow. */
@@ -30,7 +32,7 @@ export interface ColorMatch {
   ranking: RankedBead[];
 }
 
-export type MatchQuality = "close" | "approximate" | "far";
+export type MatchQuality = "close" | "similar" | "far";
 
 /*
  * Perceived distances, see `toPerceptual`, set by eye. About 0.02 is the smallest visible difference;
@@ -38,11 +40,11 @@ export type MatchQuality = "close" | "approximate" | "far";
  */
 const CLOSE_DISTANCE = 0.05;
 /** Pure black is 0.124 away from the black bead of the default palette. */
-const APPROXIMATE_DISTANCE = 0.15;
+const SIMILAR_DISTANCE = 0.15;
 
 export function matchQuality(distance: number): MatchQuality {
   if (distance <= CLOSE_DISTANCE) return "close";
-  return distance <= APPROXIMATE_DISTANCE ? "approximate" : "far";
+  return distance <= SIMILAR_DISTANCE ? "similar" : "far";
 }
 
 /** Beads from closest to furthest. At equal distance, palette order wins. */
@@ -64,6 +66,7 @@ function createRanker(beads: readonly PaletteBead[]): (hex: string) => RankedBea
 /** One line per source color, in the same order. */
 export function matchColors(pattern: Pattern, palette: readonly PaletteBead[]): ColorMatch[] {
   const rank = createRanker(palette.filter(({ ticked }) => ticked));
+  const checkedColors = new Set(pattern.checkedColors);
   const lines = pattern.sourceColors.map((color) => {
     const ranking = rank(color.hex);
     return { color, ranking, ...pickBead(pattern.colorMapping[color.id], ranking, palette) };
@@ -77,6 +80,7 @@ export function matchColors(pattern: Pattern, palette: readonly PaletteBead[]): 
     const shared = used !== null && uses.get(used.bead.id)! > 1;
     return {
       ...line,
+      checked: line.status === "chosen" && checkedColors.has(line.color.id),
       bead: used?.bead ?? null,
       distance: used?.distance ?? null,
       shared,

@@ -40,7 +40,7 @@ export function NavLinks({ label, items }: { label: string; items: readonly NavI
                 {text}
               </Text>
               {lockedLabel && (
-                <IconLock size={sizes.lockIcon} role="img" aria-label={lockedLabel} />
+                <IconLock size={sizes.inlineIcon} role="img" aria-label={lockedLabel} />
               )}
             </Group>
           </Flex>

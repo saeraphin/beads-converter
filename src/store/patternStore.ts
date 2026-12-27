@@ -11,7 +11,16 @@ import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/his
 import { alignGrid } from "../domain/gridDetection";
 import type { Creation, ImageSource } from "../domain/creation";
 import type { Drawing } from "../domain/drawing";
-import { createBlankPattern, reusableChoices, withDrawing } from "../domain/pattern";
+import {
+  checkColor,
+  chooseBead,
+  createBlankPattern,
+  reusableChoices,
+  uncheckColor,
+  unlockColor,
+  withChoices,
+  withDrawing,
+} from "../domain/pattern";
 import type { PixelImage } from "../domain/pixelImage";
 import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import type { Board, Pattern } from "../domain/types";
@@ -60,6 +69,9 @@ interface PatternState {
   chooseBead: (colorId: string, beadId: string | null) => void;
   /** Goes back to the suggested bead. */
   unlockColor: (colorId: string) => void;
+  /** Approves the bead shown for a color, which locks it. */
+  checkColor: (colorId: string, beadId: string | null) => void;
+  uncheckColor: (colorId: string) => void;
   /** Takes the choices of another pattern for the colors that have none. */
   reuseChoices: (other: Pattern) => void;
   openCreation: (creation: Creation) => void;
@@ -94,9 +106,8 @@ function travel(state: PatternState, move: typeof undo | typeof redo): Partial<P
   const { pattern, source, history } = state;
   const moved = move<DrawingStep>(history, { pattern, source });
   if (!pattern || !moved?.present.pattern) return {};
-  const { colorMapping } = pattern;
   return {
-    pattern: { ...moved.present.pattern, colorMapping },
+    pattern: withChoices(moved.present.pattern, pattern),
     source: moved.present.source,
     history: moved.history,
   };
@@ -138,9 +149,8 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     const { image } = openedImage;
     const settings = { ...source.settings, ...changes };
     const { pattern, conversions } = convert(image, settings, referenceBoard);
-    const { colorMapping } = previous;
     set({
-      pattern: { ...pattern, colorMapping },
+      pattern: withChoices(pattern, previous),
       source: { ...source, settings },
       openedImage: { image, conversions },
       history: EMPTY_HISTORY,
@@ -170,9 +180,8 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     const { pattern, source, openedImage, history } = get();
     if (!pattern || !source?.edited || !openedImage) return;
     const { edited: _edited, ...converted } = source;
-    const { colorMapping } = pattern;
     set({
-      pattern: { ...openedImage.conversions[source.settings.mode].pattern, colorMapping },
+      pattern: withChoices(openedImage.conversions[source.settings.mode].pattern, pattern),
       source: converted,
       history: remember(history, { pattern, source }),
     });
@@ -180,15 +189,22 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
 
   chooseBead: (colorId, beadId) => {
     const { pattern } = get();
-    if (!pattern) return;
-    set({ pattern: { ...pattern, colorMapping: { ...pattern.colorMapping, [colorId]: beadId } } });
+    if (pattern) set({ pattern: chooseBead(pattern, colorId, beadId) });
   },
 
   unlockColor: (colorId) => {
     const { pattern } = get();
-    if (!pattern) return;
-    const { [colorId]: _unlocked, ...colorMapping } = pattern.colorMapping;
-    set({ pattern: { ...pattern, colorMapping } });
+    if (pattern) set({ pattern: unlockColor(pattern, colorId) });
+  },
+
+  checkColor: (colorId, beadId) => {
+    const { pattern } = get();
+    if (pattern) set({ pattern: checkColor(pattern, colorId, beadId) });
+  },
+
+  uncheckColor: (colorId) => {
+    const { pattern } = get();
+    if (pattern) set({ pattern: uncheckColor(pattern, colorId) });
   },
 
   reuseChoices: (other) => {

@@ -133,13 +133,14 @@
     "title": "Bead colors",
     "approximate": "Colors are approximate: edit them to match your real beads.",
     "matches": "Matches",
-    "matchesHelp": "Each color of the drawing gets the closest bead you own. Change any of them.",
-    "bead": "Bead",
-    "beadFor": "Bead for {{name}} ({{hex}})",
+    "matchesHelp": "Each color of the drawing gets the closest bead you own. Change any of them, and check the ones that suit you.",
+    "beadFor": "Bead for {{name}} ({{hex}}): {{bead}}",
+    "check": "Mark {{name}} ({{hex}}) as checked",
+    "checkedCount": "{{count, number}} of {{total, number}} checked",
     "noBead": "No bead",
     "quality": {
       "close": "Close",
-      "approximate": "Approximate",
+      "similar": "Similar",
       "far": "Far"
     },
     "locked": "Chosen by you",

@@ -33,7 +33,16 @@ it("keeps bead choices when the settings change, not with a new image", async ()
   state().setCellSize(20);
   expect(state().pattern!.colorMapping).toEqual({ [first]: "blue", [second]: null });
 
+  state().checkColor(first, "blue");
+  state().checkColor(second, null);
+  state().updateSettings({ mode: "merge" });
+  expect(state().pattern!.checkedColors).toEqual([first, second]);
+  state().uncheckColor(first);
+  expect(state().pattern!.colorMapping).toEqual({ [first]: "blue", [second]: null });
+  expect(state().pattern!.checkedColors).toEqual([second]);
+
   state().unlockColor(second);
+  expect(state().pattern!.checkedColors).toEqual([]);
   expect(state().pattern!.colorMapping).toEqual({ [first]: "blue" });
   await state().importImage(new Blob());
   expect(state().pattern!.colorMapping).toEqual({});
@@ -52,7 +61,7 @@ it("never loses hand-made changes, unless asked", async () => {
 
   const edited = paintSlots(converted.rows, [{ row: 0, col: 0 }], "#123456");
   state().draw(edited);
-  state().chooseBead(color, "blue");
+  state().checkColor(color, "blue");
   state().updateSettings({ mode: "spread" });
   state().setCellSize(40);
   expect(state().pattern!.rows).toBe(edited);
@@ -70,6 +79,7 @@ it("never loses hand-made changes, unless asked", async () => {
   expect(state().pattern!.colorMapping).toEqual({ [color]: "blue" });
   state().undoDrawing();
   expect(state().pattern!.rows).toBe(edited);
+  expect(state().pattern!.checkedColors).toEqual([color]);
 
   state().removeEdits();
   state().updateSettings({ shiftRows: 1 });

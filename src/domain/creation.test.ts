@@ -81,11 +81,13 @@ it("recognizes valid saved data only", () => {
   };
   expect(isCreationRecord(record)).toBe(true);
   expect(isCreationRecord({ ...record, source: null })).toBe(true);
+  expect(isCreationRecord({ ...record, checkedColors: ["#000000"] })).toBe(true);
   const settings = { ...source.settings, mode: "pixels" };
   for (const changes of [
     { version: 2 },
     { boardsX: 0 },
     { colorMapping: [] },
+    { checkedColors: [3] },
     { overrides: { "0,0": 3 } },
     { source: { ...source, settings } },
     { source: {} },
