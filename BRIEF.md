@@ -85,7 +85,8 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 
 - File, drag and drop, or paste; PNG, JPEG, WebP and GIF (first frame).
 - Mode choice: "Image" or "Pixel art".
-- Transparent areas = empty slots. Option to remove a solid background.
+- Drawings are centered, or one row lower when that avoids a bump in the outline.
+- Transparent areas = empty slots. A solid background, or a transparency checkerboard painted in the image, is removed by default; an option keeps it.
 
 ### 5.2 Image mode
 

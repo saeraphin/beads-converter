@@ -3,7 +3,13 @@ import { referenceBoard as board } from "../data/boards";
 import { cellAt, removeBackground, trimEmptyBorders, type CellGrid } from "./cellGrid";
 import { colorDistance, toHex } from "./color";
 import { mergeSimilarColors } from "./colorMerging";
-import { extractDrawing, placeDrawing, suggestSettings, type PixelArtSettings } from "./conversion";
+import {
+  extractDrawing,
+  placeDrawing,
+  suggestSettings,
+  type Conversion,
+  type PixelArtSettings,
+} from "./conversion";
 import { beadCenter, isSeamBead } from "./geometry";
 import { pureColors } from "./pattern";
 import { PLACEMENT_MODES, type PlacementMode } from "./placement";
@@ -21,6 +27,7 @@ function convert(cells: CellGrid, changes: Partial<PixelArtSettings> = {}) {
   const settings = {
     ...suggestSettings(image, board, false).settings,
     grid: { cellSize: 20, offsetX: 0, offsetY: 0 },
+    removeBackground: false,
     ...changes,
   };
   return placeDrawing(extractDrawing(image, settings), settings, board);
@@ -164,6 +171,35 @@ describe("merge and spread", () => {
   });
 });
 
+const firstRowOf = ({ pattern }: Conversion) =>
+  pattern.rows.findIndex((row) => row.some((color) => color !== null));
+
+describe("rows without identical neighbors", () => {
+  const colors = { a: "#d91e2a", b: "#ffffff" };
+  // On a short row, the middle row would stick out on the right
+  const bumpy = cellsFromText(["aaaaaaaa", "abababab", "aaaaaaaa"], colors);
+  const centered = Math.floor((board.rows - bumpy.rows) / 2);
+
+  it.each(["merge", "balanced"] as const)("land on a long row in style %s", (mode) => {
+    const { pattern, lostCells } = convert(bumpy, { mode });
+    const widths = pattern.rows.map((row) => countBeads([row])).filter(Boolean);
+    expect(widths).toEqual([7, 8, 7]);
+    expect(lostCells).toEqual([]);
+  });
+
+  it("do not move a drawing that is as tall as the board", () => {
+    const tall = { ...bumpy, rows: 27, colors: Array(9).fill(bumpy.colors).flat() };
+    const { rows } = board;
+    const full = { ...tall, rows, colors: tall.colors.slice(0, rows * tall.columns) };
+    expect(convert(full).lostCells).toEqual([]);
+    expect(firstRowOf(convert(full))).toBe(0);
+  });
+
+  it("leave other drawings centered", () => {
+    expect(firstRowOf(convert(solid(8, 3)))).toBe(centered);
+  });
+});
+
 describe("cleaning", () => {
   it("removes the background around the drawing, not inside", () => {
     const cells = cellsFromText(["wwwww", "wkkkw", "wkwkw", "wkkkw", "wwwww"], {
@@ -177,9 +213,20 @@ describe("cleaning", () => {
   });
 
   it("handles a fully empty drawing", () => {
-    const { pattern, lostCells } = convert(solid(5, 5), { removeBackground: true });
+    const empty = cellsFromText(["....", "...."], {});
+    const { pattern, lostCells } = convert(empty, {});
     expect(pattern.sourceColors).toEqual([]);
     expect(lostCells).toEqual([]);
+  });
+
+  it.each([
+    ["a transparent border", ["kkkk", "kwwk", "kkk."]],
+    ["no color that fills most of the border", ["kkgg", "kwwg", "rrbb"]],
+    ["a single color", ["kkkk", "kkkk"]],
+  ])("keeps a drawing with %s", (_name, lines) => {
+    const colors = { k: "#000000", w: "#ffffff", g: "#00aa00", r: "#d91e2a", b: "#2f6fe0" };
+    const cells = cellsFromText(lines, colors);
+    expect(removeBackground(cells)).toEqual(cells);
   });
 
   it("merges compressed blacks into the most frequent one by default", () => {

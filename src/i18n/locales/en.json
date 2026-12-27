@@ -39,7 +39,7 @@
     "offsetX": "Horizontal offset",
     "offsetY": "Vertical offset",
     "cleanup": "Colors",
-    "removeBackground": "Remove the plain background",
+    "removeBackground": "Remove the background",
     "mergeThreshold": "Merge similar colors",
     "mergeHelp": "At 0, every original color is kept.",
     "colorCount_one": "{{count}} color",
