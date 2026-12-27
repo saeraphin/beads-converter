@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { paths } from "../app/paths";
 import { EditedNotice } from "../components/EditedNotice";
+import { ImageKindSwitch } from "../components/ImageKindSwitch";
+import { kindOf } from "../domain/creation";
 import { NoPattern } from "./NoPattern";
 import { PhotoAdjustment } from "./PhotoAdjustment";
 import { PixelArtAdjustment } from "./PixelArtAdjustment";
@@ -18,6 +20,7 @@ export function AdjustScreen() {
   const openedImage = usePatternStore((state) => state.openedImage);
   const imageMissing = usePatternStore((state) => state.imageMissing);
   const openImage = usePatternStore((state) => state.openImage);
+  const changeKind = usePatternStore((state) => state.changeKind);
   const removeEdits = usePatternStore((state) => state.removeEdits);
 
   useEffect(() => {
@@ -49,6 +52,7 @@ export function AdjustScreen() {
 
       <Box inert={edited} opacity={edited ? LOCKED_OPACITY : undefined}>
         <Stack gap="xl">
+          <ImageKindSwitch kind={kindOf(source)} onChange={(kind) => void changeKind(kind)} />
           {source.kind === "photo" ? <PhotoAdjustment /> : <PixelArtAdjustment />}
         </Stack>
       </Box>

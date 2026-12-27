@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { referenceBoard as board } from "../data/boards";
 import { colorDistance, parseHex } from "./color";
+import { dominantColor } from "./dominantColor";
 import { reduceColors } from "./colorReduction";
 import { beadCenter, sizeMm } from "./geometry";
 import { averageArea, createLevels } from "./imageLevels";
@@ -104,6 +105,45 @@ describe("converting an image", () => {
     expect(pattern.rows).toHaveLength(52);
     expect(pattern.rows.flat().every((color) => color === BLUE)).toBe(true);
   });
+});
+
+describe("sharp outlines", () => {
+  it("creates no color between two plain areas", () => {
+    const { pattern } = convert(disc(WHITE!), { removeBackground: false });
+    expect(new Set(pattern.rows.flat())).toEqual(new Set([WHITE, RED]));
+  });
+
+  it("can be replaced by the average, as in the first creations", () => {
+    const sharpOutlines = false;
+    const { pattern } = convert(disc(WHITE!), { removeBackground: false, sharpOutlines });
+    expect(pattern.sourceColors.length).toBeGreaterThan(2);
+    const { photo, settings } = convert(disc(WHITE!), { removeBackground: false });
+    const { light: _light, sharpOutlines: _sharp, mergeIsolated: _merge, ...older } = settings;
+    expect(convertPhoto(photo, older, board).rows).toEqual(pattern.rows);
+  });
+
+  it("reads the main color, transparent pixels aside", () => {
+    const area = { left: 0, top: 0, right: 8, bottom: 8 };
+    const parts = paint(8, 8, (x) => (x < 2 ? null : x < 5 ? BLUE! : x < 7 ? RED! : WHITE!));
+    expect(dominantColor(parts, area)).toEqual({ ...parseHex(BLUE!), coverage: 0.75 });
+    expect(
+      dominantColor(
+        paint(8, 8, () => null),
+        area,
+      ).coverage,
+    ).toBe(0);
+  });
+});
+
+it("applies light and isolated beads settings", () => {
+  const speckled = paint(440, 440, (x, y) => (Math.hypot(x - 200, y - 200) < 12 ? RED! : BLUE!));
+  const kept = { removeBackground: false };
+  expect(convert(speckled, kept).pattern.sourceColors).toHaveLength(2);
+  const merged = convert(speckled, { ...kept, mergeIsolated: true }).pattern;
+  expect(new Set(merged.rows.flat())).toEqual(new Set([BLUE]));
+  const light = { brightness: 0, contrast: 0, saturation: -1 };
+  const gray = parseHex(convert(speckled, { ...kept, light }).pattern.rows[0]![0]!);
+  expect(gray.red).toBe(gray.blue);
 });
 
 describe("averaging", () => {

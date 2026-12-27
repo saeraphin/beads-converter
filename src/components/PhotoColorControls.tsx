@@ -5,7 +5,9 @@ import { LabeledSlider } from "./LabeledSlider";
 
 const COLOR_STEP = 1;
 
-type ColorSettings = Pick<PhotoSettings, "maxColors" | "removeBackground">;
+type ColorSettings = Required<
+  Pick<PhotoSettings, "maxColors" | "removeBackground" | "sharpOutlines" | "mergeIsolated">
+>;
 
 interface PhotoColorControlsProps extends ColorSettings {
   /** False when the image is already transparent around the subject. */
@@ -16,6 +18,8 @@ interface PhotoColorControlsProps extends ColorSettings {
 export function PhotoColorControls({
   maxColors,
   removeBackground,
+  sharpOutlines,
+  mergeIsolated,
   hasBackground,
   onChange,
 }: PhotoColorControlsProps) {
@@ -31,6 +35,18 @@ export function PhotoColorControls({
         max={MAX_PHOTO_COLORS}
         step={COLOR_STEP}
         onChange={(value) => onChange({ maxColors: value })}
+      />
+      <Switch
+        label={t("photo.sharpOutlines")}
+        description={t("photo.sharpOutlinesHelp")}
+        checked={sharpOutlines}
+        onChange={(event) => onChange({ sharpOutlines: event.currentTarget.checked })}
+      />
+      <Switch
+        label={t("photo.mergeIsolated")}
+        description={t("photo.mergeIsolatedHelp")}
+        checked={mergeIsolated}
+        onChange={(event) => onChange({ mergeIsolated: event.currentTarget.checked })}
       />
       {hasBackground && (
         <Switch

@@ -17,7 +17,7 @@ const WHITE_LUMINANCE = 1;
 
 /** sRGB transfer function: linear near black, then a power curve. */
 const SRGB = { linearLimit: 0.04045, linearSlope: 12.92, offset: 0.055, gamma: 2.4 };
-const MAX_CHANNEL = 255;
+export const MAX_CHANNEL = 255;
 
 const HEX_RADIX = 16;
 const HEX_COLOR = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
@@ -69,10 +69,13 @@ export function toHex({ red, green, blue }: Rgb): string {
 /** Relative luminance of a #RRGGBB color, from 0 (black) to 1 (white). */
 export function relativeLuminance(hex: string): number {
   const { red, green, blue } = parseHex(hex);
+  return toLuma({ red: srgbToLinear(red), green: srgbToLinear(green), blue: srgbToLinear(blue) });
+}
+
+/** Gray that looks as light as a color, in the scale of its channels. */
+export function toLuma({ red, green, blue }: Rgb): number {
   return (
-    LUMINANCE_WEIGHTS.red * srgbToLinear(red) +
-    LUMINANCE_WEIGHTS.green * srgbToLinear(green) +
-    LUMINANCE_WEIGHTS.blue * srgbToLinear(blue)
+    LUMINANCE_WEIGHTS.red * red + LUMINANCE_WEIGHTS.green * green + LUMINANCE_WEIGHTS.blue * blue
   );
 }
 

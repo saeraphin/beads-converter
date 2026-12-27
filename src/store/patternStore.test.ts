@@ -119,3 +119,22 @@ it("converts other images, keeps bead choices, and stops at the first edit", asy
   state().removeEdits();
   expect(state().pattern!.rows).toBe(rows);
 });
+
+it("converts the same file the other way, unless the drawing was edited", async () => {
+  const state = usePatternStore.getState;
+  const image = renderCells(sprite, { cellSize: 20 });
+  vi.mocked(decodeImage).mockResolvedValue({ image, lossy: false });
+  await state().importImage(new Blob());
+  const { id, pattern: pixelArt } = state();
+  const { rows } = pixelArt!;
+  await state().changeKind("photo");
+  expect(state()).toMatchObject({ id, source: { kind: "photo" }, openedImage: { kind: "photo" } });
+  expect(vi.mocked(decodeImage)).toHaveBeenLastCalledWith(expect.any(Blob), "photo");
+  await state().changeKind("pixelArt");
+  expect(state().pattern!.rows).toEqual(rows);
+
+  state().draw(paintSlots(rows, [{ row: 0, col: 0 }], "#123456"));
+  const { source } = state();
+  await state().changeKind("photo");
+  expect(state().source).toBe(source);
+});

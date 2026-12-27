@@ -10,7 +10,7 @@ import {
 import { createPattern } from "../domain/pattern";
 import { imageToRows, patternToImage } from "../domain/patternImage";
 import type { PixelImage } from "../domain/pixelImage";
-import { decodeImage } from "./imageDecoding";
+import { decodeImage, type DecodedImage } from "./imageDecoding";
 import { compressLossless, encodePng } from "./imageEncoding";
 
 const database = createStore("beads-converter", "creations");
@@ -152,13 +152,15 @@ export async function deleteCreation(id: string): Promise<void> {
   await delMany([creationKey(id), originalKey(id)], database);
 }
 
+type OriginalPixels = Pick<Extract<DecodedImage, { image: PixelImage }>, "image" | "lossy">;
+
 /** null when the image is missing or cannot be read. */
-export async function loadOriginal(id: string, kind: ImageKind): Promise<PixelImage | null> {
+export async function loadOriginal(id: string, kind: ImageKind): Promise<OriginalPixels | null> {
   try {
     const stored = await get<StoredFile>(originalKey(id), database);
     if (!stored) return null;
-    const { image } = await decodeImage(new Blob([stored.bytes], { type: stored.type }), kind);
-    return image ?? null;
+    const decoded = await decodeImage(new Blob([stored.bytes], { type: stored.type }), kind);
+    return decoded.image ? decoded : null;
   } catch {
     return null;
   }

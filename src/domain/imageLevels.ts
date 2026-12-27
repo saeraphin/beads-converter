@@ -9,6 +9,7 @@ const MIN_LEVEL_SIDE = 64;
 const OPAQUE = 255;
 
 const CHANNEL_VALUES = OPAQUE + 1;
+/** `srgbToLinear` of each channel value. */
 export const LINEAR_VALUES = Float32Array.from({ length: CHANNEL_VALUES }, (_value, channel) =>
   srgbToLinear(channel),
 );
@@ -50,7 +51,7 @@ export interface PixelArea {
   bottom: number;
 }
 
-export interface AverageColor {
+export interface AreaColor {
   red: number;
   green: number;
   blue: number;
@@ -62,7 +63,7 @@ export interface AverageColor {
 export function averageArea(
   { width, height, data }: PixelImage,
   { left, top, right, bottom }: PixelArea,
-): AverageColor {
+): AreaColor {
   let [red, green, blue, opacity] = [0, 0, 0, 0];
   const lastX = Math.min(width, Math.ceil(right));
   const lastY = Math.min(height, Math.ceil(bottom));

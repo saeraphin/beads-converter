@@ -79,6 +79,8 @@ interface PatternState {
   updateSettings: (changes: Partial<PixelArtSettings>) => void;
   /** Same as `updateSettings`, for other images. */
   updatePhoto: (changes: Partial<PhotoSettings>) => void;
+  /** Converts the same file the other way. Does nothing on a drawing changed by hand. */
+  changeKind: (kind: ImageKind) => Promise<void>;
   /** Changes the cell size and realigns the grid on the image. */
   setCellSize: (cellSize: number) => void;
   /** Changes of the drawing that can be undone or redone, until another pattern is opened. */
@@ -220,6 +222,25 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     });
   },
 
+  changeKind: async (kind) => {
+    const { id, source, importedFile } = get();
+    if (!id || !source || source.edited) return;
+    // Both kinds do not read a file the same way
+    const decoded = importedFile
+      ? await decodeImage(importedFile, kind)
+      : await loadOriginal(id, kind);
+    // Another change may have come first
+    const { source: currentSource, pattern } = get();
+    if (!decoded?.image || currentSource !== source || !pattern) return;
+    const { source: nextSource, openedImage } = openNew(decoded.image, kind, decoded.lossy);
+    set({
+      pattern: withChoices(openedImage.pattern, pattern),
+      source: nextSource,
+      openedImage,
+      history: EMPTY_HISTORY,
+    });
+  },
+
   updatePhoto: (changes) => {
     const { source, openedImage, pattern } = get();
     if (source?.kind !== "photo" || source.edited || openedImage?.kind !== "photo" || !pattern) {
@@ -301,16 +322,16 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
   openImage: async () => {
     const { id, source, openedImage } = get();
     if (!id || !source || openedImage) return;
-    const image = await loadOriginal(id, kindOf(source));
+    const original = await loadOriginal(id, kindOf(source));
     // Another pattern may have been opened, or this one opened twice
     const current = get();
     if (current.id !== id || !current.source || current.openedImage) return;
-    if (!image) {
+    if (!original) {
       set({ imageMissing: true });
       return;
     }
     // The saved pattern stays as it is until a setting changes
-    set({ openedImage: reopen(image, current.source) });
+    set({ openedImage: reopen(original.image, current.source) });
   },
 
   startBlank: (board = referenceBoard) => {
