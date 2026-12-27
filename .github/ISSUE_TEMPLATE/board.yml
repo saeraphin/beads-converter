@@ -1,0 +1,40 @@
+name: Board
+description: Send the measures of a board
+title: "Board: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Board
+      description: Name of the set or the board, or a link to its page.
+    validations:
+      required: true
+  - type: input
+    id: rows
+    attributes:
+      label: Number of rows
+      placeholder: "26"
+    validations:
+      required: true
+  - type: input
+    id: beads
+    attributes:
+      label: Beads in the first and second rows
+      placeholder: 22 and 21
+    validations:
+      required: true
+  - type: input
+    id: width
+    attributes:
+      label: Width, in millimetres
+      description: Between the centers of the first and last beads of the first row.
+  - type: input
+    id: height
+    attributes:
+      label: Height, in millimetres
+      description: Between the centers of the first and last rows.
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: The whole board, seen from above. Drop the image here.

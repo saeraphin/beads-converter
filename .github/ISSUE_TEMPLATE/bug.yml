@@ -1,0 +1,23 @@
+name: Problem
+description: Something does not work as expected
+title: "Problem: "
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone 13, Safari
+    validations:
+      required: true
+  - type: textarea
+    id: image
+    attributes:
+      label: Image or screenshot
+      description: Issues are public. Only share images that you are allowed to publish.

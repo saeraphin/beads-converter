@@ -1,0 +1,37 @@
+name: Bead color
+description: Correct the color of a bead, or add a missing one
+title: "Bead: "
+body:
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Shape, then number, as in BEADS.md or on the pack.
+      placeholder: 1-8
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: What is it about?
+      options:
+        - The color is wrong
+        - The color is right, I compared it with a real bead
+        - The bead is missing from the list
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo
+      description: Dry beads on white paper, in daylight. Drop the image here.
+  - type: input
+    id: hex
+    attributes:
+      label: Color code, if you know it
+      placeholder: "#ACCB0D"
+  - type: textarea
+    id: details
+    attributes:
+      label: Anything else
+      description: For a missing bead, its shape, its finish and the name of the set.
