@@ -1,0 +1,21 @@
+.links,
+.link {
+  padding: calc(var(--mantine-spacing-xs) / 2);
+}
+
+.link {
+  color: var(--mantine-color-text);
+  border-radius: var(--mantine-radius-default);
+}
+
+.link:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.link[data-active] {
+  color: var(--mantine-primary-color-light-color);
+}
+
+.link[data-active="page"] {
+  background: var(--mantine-primary-color-light);
+}

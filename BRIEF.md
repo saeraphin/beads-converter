@@ -77,7 +77,9 @@ See `Board`, `BeadColor` and `Pattern` in `src/domain/types.ts`. Key points:
 
 ### 5.0 Screens
 
-Home (import) → Adjust image (crop, grid, size) → Colors (mapping) → Edit (bead by bead), plus Creations: patterns saved locally in the browser.
+Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has three steps: Adjust (crop, grid, size) → Colors (mapping) → Pattern (bead by bead).
+
+The tabs and steps stay visible: at the bottom on phones, at the top on wider screens.
 
 ### 5.1 Import
 

@@ -13,7 +13,8 @@
     "creations": "Creations",
     "adjust": "Adjust",
     "colors": "Colors",
-    "edit": "Edit"
+    "edit": "Edit",
+    "pattern": "Pattern"
   },
   "home": {
     "mode": "Image type",
@@ -120,7 +121,7 @@
     "reuseOption_other": "{{name}} ({{count}} colors)"
   },
   "edit": {
-    "title": "Edit pattern",
+    "title": "Pattern",
     "slots_one": "{{count}} slot",
     "slots_other": "{{count}} slots",
     "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",

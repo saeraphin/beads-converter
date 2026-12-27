@@ -1,0 +1,4 @@
+.bar {
+  z-index: var(--mantine-z-index-app);
+  background: var(--mantine-color-body);
+}
