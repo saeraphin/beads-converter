@@ -12,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { DRAWING_TOOLS, MAX_ZOOM, MIN_ZOOM, type DrawingTool } from "../domain/editor";
+import { stepZoom } from "../domain/zoom";
 import { ToolButton } from "./ToolButton";
 
 const TOOL_ICONS = {
@@ -87,7 +88,7 @@ export function DrawingToolbar({
             label={t("draw.zoomOut")}
             icon={IconZoomOut}
             disabled={zoom <= MIN_ZOOM}
-            onClick={() => onZoom(zoom - 1)}
+            onClick={() => onZoom(stepZoom(zoom, -1))}
           />
           <Text size="sm" c="dimmed" aria-live="polite">
             {t("draw.zoom", { value: zoom })}
@@ -96,7 +97,7 @@ export function DrawingToolbar({
             label={t("draw.zoomIn")}
             icon={IconZoomIn}
             disabled={zoom >= MAX_ZOOM}
-            onClick={() => onZoom(zoom + 1)}
+            onClick={() => onZoom(stepZoom(zoom, 1))}
           />
         </Group>
       </Group>

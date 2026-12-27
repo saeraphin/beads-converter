@@ -83,6 +83,7 @@ export function DrawScreen() {
           zoom={zoom}
           onDraw={draw}
           onPick={chooseColor}
+          onZoom={setZoom}
         />
         <Box visibleFrom="sm">
           <ColorPalette {...colorProps} />

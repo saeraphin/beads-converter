@@ -1,0 +1,17 @@
+/* Lengths are in millimetres. Two tones, to stand out on any bead. */
+
+.halo,
+.ring {
+  fill: none;
+  pointer-events: none;
+}
+
+.halo {
+  stroke: var(--mantine-color-body);
+  stroke-width: 1.8;
+}
+
+.ring {
+  stroke: var(--mantine-primary-color-filled);
+  stroke-width: 0.9;
+}

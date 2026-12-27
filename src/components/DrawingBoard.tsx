@@ -1,15 +1,34 @@
-import { AspectRatio, Box } from "@mantine/core";
-import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
+import { AspectRatio, Box, Text, VisuallyHidden } from "@mantine/core";
+import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { connectedSlots, paintSlots, type Drawing } from "../domain/drawing";
 import type { DrawingTool } from "../domain/editor";
-import { sizeMm, slotAt, slotsBetween, type PointMm } from "../domain/geometry";
+import {
+  nextSlot,
+  sizeMm,
+  slotAt,
+  slotsBetween,
+  type Direction,
+  type PointMm,
+  type SlotPosition,
+} from "../domain/geometry";
 import type { BoardCount } from "../domain/placement";
 import type { Board } from "../domain/types";
-import { scrollToCenter, viewCenter } from "../domain/zoom";
 import { BoardSvg } from "./BoardSvg";
 import classes from "./DrawingBoard.module.css";
+import { SlotCursor } from "./SlotCursor";
+import { useColorName } from "./useColorName";
+import { useSpaceHeld } from "./useSpaceHeld";
+import { useZoomGestures } from "./useZoomGestures";
 
+const ARROWS: Partial<Record<string, Direction>> = {
+  ArrowLeft: "left",
+  ArrowRight: "right",
+  ArrowUp: "up",
+  ArrowDown: "down",
+};
+
+/** What the finger or the mouse is doing. Nothing is kept before it is lifted. */
 interface Stroke {
   drawing: Drawing;
   last: PointMm;
@@ -26,6 +45,7 @@ interface DrawingBoardProps {
   /** Called once per stroke, when it ends. */
   onDraw: (drawing: Drawing) => void;
   onPick: (color: string) => void;
+  onZoom: (zoom: number) => void;
 }
 
 /** The board as a drawing surface. When zoomed, it scrolls inside its own frame. */
@@ -33,49 +53,27 @@ export function DrawingBoard({
   board,
   boards,
   drawing,
-  tool,
+  tool: chosenTool,
   color,
   zoom,
   onDraw,
   onPick,
+  onZoom,
 }: DrawingBoardProps) {
   const { t } = useTranslation();
+  const nameOf = useColorName();
+  const helpId = useId();
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const center = useRef({ x: 1 / 2, y: 1 / 2 });
-  /** Shown while drawing, and dropped if the browser interrupts the stroke. */
+  /** Dropped if a second finger lands or if the browser interrupts it. */
   const [stroke, setStroke] = useState<Stroke | null>(null);
+  /** Slot reached with the keyboard. null while the mouse or a finger is used. */
+  const [cursor, setCursor] = useState<SlotPosition | null>(null);
+  const lastCursor = useRef<SlotPosition>({ row: 0, col: 0 });
 
-  /** Zoom that the current scroll position was made for. */
-  const scrolledZoom = useRef(zoom);
-  useLayoutEffect(() => {
-    const view = viewRef.current;
-    if (!view || scrolledZoom.current === zoom) return;
-    scrolledZoom.current = zoom;
-    view.scrollLeft = scrollToCenter(center.current.x, {
-      visible: view.clientWidth,
-      total: view.scrollWidth,
-    });
-    view.scrollTop = scrollToCenter(center.current.y, {
-      visible: view.clientHeight,
-      total: view.scrollHeight,
-    });
-  }, [zoom]);
-
-  const rememberCenter = (view: HTMLDivElement) => {
-    center.current = {
-      x: viewCenter({
-        scroll: view.scrollLeft,
-        visible: view.clientWidth,
-        total: view.scrollWidth,
-      }),
-      y: viewCenter({
-        scroll: view.scrollTop,
-        visible: view.clientHeight,
-        total: view.scrollHeight,
-      }),
-    };
-  };
+  useZoomGestures(viewRef, { zoom, onZoom, onPinchStart: () => setStroke(null) });
+  const isPanning = useSpaceHeld(() => !stroke && (viewRef.current?.matches(":hover") ?? false));
+  const tool = isPanning ? "move" : chosenTool;
 
   /** The drawing is in millimetres, so the browser converts the position itself. */
   const pointFrom = (event: PointerEvent): PointMm | null => {
@@ -83,71 +81,125 @@ export function DrawingBoard({
     if (!toScreen) return null;
     return new DOMPoint(event.clientX, event.clientY).matrixTransform(toScreen.inverse());
   };
-  const paint = (from: Drawing, start: PointMm, end: PointMm) =>
-    paintSlots(from, slotsBetween(board, start, end, boards), tool === "eraser" ? null : color);
+  const paint = (from: Drawing, slots: SlotPosition[]) =>
+    paintSlots(from, slots, tool === "eraser" ? null : color);
+
+  /** Tools that act on a single slot. */
+  const applyAt = (slot: SlotPosition) => {
+    if (tool === "fill") onDraw(paint(drawing, connectedSlots(drawing, slot)));
+    const picked = drawing[slot.row]?.[slot.col];
+    if (tool === "pick" && picked) onPick(picked);
+  };
 
   const start = (event: PointerEvent) => {
+    setCursor(null);
     const point = pointFrom(event);
     if (!event.isPrimary || event.button !== 0 || !point) return;
     event.currentTarget.setPointerCapture(event.pointerId);
-    if (tool === "pencil" || tool === "eraser") {
-      setStroke({ drawing: paint(drawing, point, point), last: point });
-      return;
-    }
-    const slot = slotAt(board, point, boards);
-    if (!slot) return;
-    if (tool === "fill") onDraw(paintSlots(drawing, connectedSlots(drawing, slot), color));
-    const picked = drawing[slot.row]?.[slot.col];
-    if (tool === "pick" && picked) onPick(picked);
+    if (tool === "move") return;
+    const isBrush = tool === "pencil" || tool === "eraser";
+    setStroke({
+      drawing: isBrush ? paint(drawing, slotsBetween(board, point, point, boards)) : drawing,
+      last: point,
+    });
   };
 
   const move = (event: PointerEvent) => {
     if (!event.isPrimary || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
     if (tool === "move") {
       // Fingers already scroll by themselves
-      if (event.pointerType === "mouse")
+      if (event.pointerType === "mouse") {
         viewRef.current?.scrollBy(-event.movementX, -event.movementY);
+      }
       return;
     }
     const point = pointFrom(event);
     if (!point) return;
+    const isBrush = tool === "pencil" || tool === "eraser";
     setStroke(
-      (current) => current && { drawing: paint(current.drawing, current.last, point), last: point },
+      (current) =>
+        current && {
+          drawing: isBrush
+            ? paint(current.drawing, slotsBetween(board, current.last, point, boards))
+            : current.drawing,
+          last: point,
+        },
     );
   };
 
   const end = () => {
-    if (stroke) onDraw(stroke.drawing);
+    if (!stroke) return;
     setStroke(null);
+    onDraw(stroke.drawing);
+    const slot = slotAt(board, stroke.last, boards);
+    if (slot) applyAt(slot);
+  };
+
+  const showCursor = (slot: SlotPosition) => {
+    lastCursor.current = slot;
+    setCursor(slot);
+  };
+  const pressKey = (event: KeyboardEvent) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const direction = ARROWS[event.key];
+    if (direction) {
+      event.preventDefault();
+      showCursor(cursor ? nextSlot(board, cursor, direction, boards) : lastCursor.current);
+    } else if (event.key === "Enter" && cursor) {
+      event.preventDefault();
+      if (tool === "pencil" || tool === "eraser") onDraw(paint(drawing, [cursor]));
+      else applyAt(cursor);
+    }
   };
 
   const { width, height } = sizeMm(board, boards.boardsX, boards.boardsY);
+  const cursorColor = cursor && drawing[cursor.row]?.[cursor.col];
   return (
-    <AspectRatio ratio={width / height}>
-      <Box
-        ref={viewRef}
-        className={classes.view}
-        onScroll={(event) => rememberCenter(event.currentTarget)}
-      >
-        <Box
-          className={classes.surface}
-          data-tool={tool}
-          w={`calc(100% * ${zoom})`}
-          onPointerDown={start}
-          onPointerMove={move}
-          onPointerUp={end}
-          onPointerCancel={() => setStroke(null)}
-        >
-          <BoardSvg
-            ref={svgRef}
-            board={board}
-            boardsX={boards.boardsX}
-            boardsY={boards.boardsY}
-            colors={stroke?.drawing ?? drawing}
-            label={t("draw.board")}
-          />
+    <div>
+      <AspectRatio ratio={width / height}>
+        <Box ref={viewRef} className={classes.view}>
+          <Box
+            className={classes.surface}
+            data-tool={tool}
+            w={`calc(100% * ${zoom})`}
+            role="application"
+            tabIndex={0}
+            aria-label={t("draw.board")}
+            aria-describedby={helpId}
+            onPointerDown={start}
+            onPointerMove={move}
+            onPointerUp={end}
+            onPointerCancel={() => setStroke(null)}
+            onKeyDown={pressKey}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible")) showCursor(lastCursor.current);
+            }}
+            onBlur={() => setCursor(null)}
+          >
+            <BoardSvg
+              ref={svgRef}
+              board={board}
+              boardsX={boards.boardsX}
+              boardsY={boards.boardsY}
+              colors={stroke?.drawing ?? drawing}
+              label={t("draw.board")}
+            >
+              {cursor && <SlotCursor board={board} slot={cursor} />}
+            </BoardSvg>
+          </Box>
         </Box>
-      </Box>
-    </AspectRatio>
+      </AspectRatio>
+      <VisuallyHidden role="status">
+        {cursor &&
+          t("draw.slot", {
+            row: cursor.row + 1,
+            bead: cursor.col + 1,
+            color: cursorColor ? nameOf(cursorColor) : t("draw.emptySlot"),
+          })}
+      </VisuallyHidden>
+      <Text id={helpId} visibleFrom="sm" size="sm" c="dimmed" mt="xs">
+        {t("draw.help")}
+      </Text>
+    </div>
   );
 }
