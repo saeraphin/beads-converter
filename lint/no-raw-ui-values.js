@@ -50,6 +50,8 @@ const rule = {
       },
       // The built-in no-magic-numbers rule skips props and object properties
       JSXAttribute(node) {
+        // Heading levels are structure, not style
+        if (node.name.name === "order") return;
         if (node.value?.type === "JSXExpressionContainer") checkProp(node.value.expression);
       },
     };

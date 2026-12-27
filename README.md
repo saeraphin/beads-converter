@@ -25,15 +25,16 @@ Pushes to `main` are tested, then deployed to GitHub Pages.
 
 ## Where things live
 
-| Path                                       | Contents                                |
-| ------------------------------------------ | --------------------------------------- |
-| `src/domain`                               | Pure functions and types, no UI imports |
-| `src/data/boards.ts`                       | Board dimensions                        |
-| `src/data/palette.ts`                      | Bead colors and symbols                 |
-| `src/store`                                | Current pattern (Zustand)               |
-| `src/i18n/locales`                         | Interface texts and color names         |
-| `src/theme`                                | Design tokens and Mantine defaults      |
-| `src/screens`, `src/components`, `src/app` | Interface (React, Mantine)              |
+| Path                                       | Contents                                 |
+| ------------------------------------------ | ---------------------------------------- |
+| `src/domain`                               | Pure functions and types, no UI imports  |
+| `src/data/boards.ts`                       | Board dimensions                         |
+| `src/data/palette.ts`                      | Bead colors and symbols                  |
+| `src/platform`                             | Browser services, such as image decoding |
+| `src/store`                                | Current pattern (Zustand)                |
+| `src/i18n/locales`                         | Interface texts and color names          |
+| `src/theme`                                | Design tokens and Mantine defaults       |
+| `src/screens`, `src/components`, `src/app` | Interface (React, Mantine)               |
 
 Board dimensions and colors marked `provisional: true` are approximate.
 Corrections are welcome.

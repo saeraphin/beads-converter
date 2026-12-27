@@ -7,7 +7,7 @@ import { colors } from "./src/theme/tokens.ts";
 const manifest: Partial<ManifestOptions> = {
   name: en.app.name,
   short_name: en.app.shortName,
-  description: en.app.tagline,
+  description: en.app.description,
   lang: "en",
   start_url: "./",
   scope: "./",
@@ -29,7 +29,7 @@ function pageMetadata(): Plugin {
       { tag: "title", children: en.app.name, injectTo: "head" },
       {
         tag: "meta",
-        attrs: { name: "description", content: en.app.tagline },
+        attrs: { name: "description", content: en.app.description },
         injectTo: "head",
       },
       { tag: "meta", attrs: { name: "theme-color", content: colors.brand }, injectTo: "head" },

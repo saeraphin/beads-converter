@@ -1,0 +1,11 @@
+.canvas {
+  display: block;
+  max-width: 100%;
+  margin-inline: auto;
+  border: thin solid var(--mantine-color-default-border);
+
+  /* Read by the drawing code */
+  --line-dark: var(--mantine-color-black);
+  --line-light: var(--mantine-color-white);
+  --lost: var(--mantine-color-red-filled);
+}

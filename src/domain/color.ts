@@ -1,3 +1,5 @@
+import { LINEAR_RGB_TO_LMS, LMS_TO_OKLAB, type Matrix, type Triplet } from "./oklabMatrices";
+
 /*
  * WCAG 2 contrast. Constants come from the specification:
  * https://www.w3.org/TR/WCAG22/#dfn-relative-luminance
@@ -11,6 +13,7 @@ const WHITE_LUMINANCE = 1;
 const SRGB = { linearLimit: 0.04045, linearSlope: 12.92, offset: 0.055, gamma: 2.4 };
 const MAX_CHANNEL = 255;
 
+const HEX_RADIX = 16;
 const HEX_COLOR = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
 
 /** Decodes one sRGB channel (0 to 255) into linear light (0 to 1). */
@@ -21,16 +24,27 @@ export function srgbToLinear(channel: number): number {
     : ((value + SRGB.offset) / (1 + SRGB.offset)) ** SRGB.gamma;
 }
 
+export interface Rgb {
+  red: number;
+  green: number;
+  blue: number;
+}
+
 /** Splits a #RRGGBB color into channels from 0 to 255. */
-export function parseHex(hex: string): { red: number; green: number; blue: number } {
+export function parseHex(hex: string): Rgb {
   const match = HEX_COLOR.exec(hex);
   if (!match) throw new Error(`Invalid color: ${hex}`);
-  const [red, green, blue] = match.slice(1).map((part) => parseInt(part, 16)) as [
+  const [red, green, blue] = match.slice(1).map((part) => parseInt(part, HEX_RADIX)) as [
     number,
     number,
     number,
   ];
   return { red, green, blue };
+}
+
+/** Lowercase #rrggbb. */
+export function toHex({ red, green, blue }: Rgb): string {
+  return `#${[red, green, blue].map((channel) => channel.toString(HEX_RADIX).padStart(2, "0")).join("")}`;
 }
 
 /** Relative luminance of a #RRGGBB color, from 0 (black) to 1 (white). */
@@ -55,4 +69,29 @@ export function readableTextTone(background: string): "black" | "white" {
   return contrastRatio(luminance, BLACK_LUMINANCE) >= contrastRatio(luminance, WHITE_LUMINANCE)
     ? "black"
     : "white";
+}
+
+function multiply(matrix: Matrix, [a, b, c]: Triplet): Triplet {
+  const row = ([x, y, z]: Triplet) => x * a + y * b + z * c;
+  return [row(matrix[0]), row(matrix[1]), row(matrix[2])];
+}
+
+/** OKLab coordinates, where distances match perceived differences. */
+export function toOklab(hex: string): Triplet {
+  const { red, green, blue } = parseHex(hex);
+  const [long, medium, short] = multiply(LINEAR_RGB_TO_LMS, [
+    srgbToLinear(red),
+    srgbToLinear(green),
+    srgbToLinear(blue),
+  ]);
+  return multiply(LMS_TO_OKLAB, [Math.cbrt(long), Math.cbrt(medium), Math.cbrt(short)]);
+}
+
+export function oklabDistance(a: Triplet, b: Triplet): number {
+  return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+}
+
+/** Perceived difference between two colors: 0 = identical, 1 = black to white. */
+export function colorDistance(hexA: string, hexB: string): number {
+  return oklabDistance(toOklab(hexA), toOklab(hexB));
 }

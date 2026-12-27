@@ -22,6 +22,8 @@ export const sizes = {
   bottomNavHeight: rem(62),
   beadSwatch: rem(44),
   logo: rem(112),
+  /** Leaves room for the controls on small screens. */
+  imagePreview: "60vh",
 };
 
 /** Distance from the bottom edge that clears the navigation and the phone's home indicator. */
