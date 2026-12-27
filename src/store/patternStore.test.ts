@@ -1,4 +1,5 @@
 import { expect, it, vi } from "vitest";
+import { paintSlots } from "../domain/drawing";
 import { renderCells, sprite } from "../domain/testing/images";
 import { decodeImage } from "../platform/imageDecoding";
 import { usePatternStore } from "./patternStore";
@@ -36,4 +37,48 @@ it("keeps bead choices when the settings change, not with a new image", async ()
   expect(state().pattern!.colorMapping).toEqual({ [first]: "blue" });
   await state().importImage(new Blob());
   expect(state().pattern!.colorMapping).toEqual({});
+});
+
+it("never loses hand-made changes, unless asked", async () => {
+  const image = renderCells(sprite, { cellSize: 20 });
+  vi.mocked(decodeImage).mockResolvedValue({ image, lossy: false });
+  const state = usePatternStore.getState;
+  await state().importImage(new Blob());
+  const converted = state().pattern!;
+  const [color] = converted.sourceColors.map(({ id }) => id) as [string];
+
+  state().draw(converted.rows);
+  expect(state().source?.edited).toBeUndefined();
+
+  const edited = paintSlots(converted.rows, [{ row: 0, col: 0 }], "#123456");
+  state().draw(edited);
+  state().chooseBead(color, "blue");
+  state().updateSettings({ mode: "spread" });
+  state().setCellSize(40);
+  expect(state().pattern!.rows).toBe(edited);
+
+  state().undoDrawing();
+  expect(state().pattern!.rows).toBe(converted.rows);
+  expect(state().source?.edited).toBeUndefined();
+  expect(state().pattern!.colorMapping).toEqual({ [color]: "blue" });
+  state().redoDrawing();
+  expect(state().pattern!.rows).toBe(edited);
+  expect(state().source?.edited).toBe(true);
+
+  state().removeEdits();
+  expect(state().pattern!.rows).toEqual(converted.rows);
+  expect(state().pattern!.colorMapping).toEqual({ [color]: "blue" });
+  state().undoDrawing();
+  expect(state().pattern!.rows).toBe(edited);
+
+  state().removeEdits();
+  state().updateSettings({ shiftRows: 1 });
+  expect(state().pattern!.rows).not.toEqual(converted.rows);
+  // The history belongs to the previous settings
+  state().undoDrawing();
+  expect(state().source).toMatchObject({ settings: { shiftRows: 1 } });
+  expect(state().source?.edited).toBeUndefined();
+
+  state().startBlank();
+  expect(state().history.past).toEqual([]);
 });

@@ -12,9 +12,9 @@
     "home": "Home",
     "creations": "Creations",
     "adjust": "Adjust",
+    "draw": "Draw",
     "colors": "Colors",
     "edit": "Edit",
-    "pattern": "Pattern",
     "print": "Print"
   },
   "home": {
@@ -84,7 +84,46 @@
     "lost_other": "{{count}} pixels have no bead",
     "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards.",
     "lostSpread": "“Merge center” also makes the drawing narrower.",
-    "imageMissing": "The original image could not be read, so the grid and placement can no longer change. The pattern itself is intact."
+    "imageMissing": "The original image could not be read, so the grid and placement can no longer change. The pattern itself is intact.",
+    "edited": "This drawing was changed by hand",
+    "editedHelp": "Changing these settings would convert the image again and lose your changes. To keep them, duplicate the pattern first, in Creations.",
+    "removeEdits": "Remove edits to adjust",
+    "removeEditsTitle": "Remove your edits?",
+    "removeEditsText": "The drawing goes back to the converted image. Bead choices are kept.",
+    "removeEditsConfirm": "Remove edits"
+  },
+  "draw": {
+    "title": "Draw",
+    "tool": "Tool",
+    "tools": {
+      "move": "Move",
+      "pencil": "Pencil",
+      "eraser": "Eraser",
+      "pick": "Pick",
+      "fill": "Fill"
+    },
+    "undo": "Undo",
+    "redo": "Redo",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoom": "{{value, number}}×",
+    "board": "Drawing area",
+    "colors": "Colors",
+    "palette": "Palette",
+    "openPalette": "Choose a color. Current: {{name}}",
+    "palettes": {
+      "drawing": "This drawing",
+      "beads": "My beads",
+      "pico8": "PICO-8",
+      "gameBoy": "Game Boy"
+    },
+    "empty": {
+      "drawing": "The colors of the drawing will appear here.",
+      "beads": "No bead is ticked in your list, in Colors."
+    },
+    "colorOption": "{{name}} ({{hex}})",
+    "otherColor": "Other color",
+    "current": "Current color: {{name}}"
   },
   "colors": {
     "title": "Bead colors",
@@ -128,7 +167,6 @@
     "reuseOption_other": "{{name}} ({{count}} colors)"
   },
   "edit": {
-    "title": "Pattern",
     "slots_one": "{{count}} slot",
     "slots_other": "{{count}} slots",
     "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",

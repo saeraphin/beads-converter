@@ -7,9 +7,11 @@ import {
   type Conversion,
   type PixelArtSettings,
 } from "../domain/conversion";
+import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/history";
 import { alignGrid } from "../domain/gridDetection";
 import type { Creation, ImageSource } from "../domain/creation";
-import { createBlankPattern, reusableChoices } from "../domain/pattern";
+import type { Drawing } from "../domain/drawing";
+import { createBlankPattern, reusableChoices, withDrawing } from "../domain/pattern";
 import type { PixelImage } from "../domain/pixelImage";
 import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import type { Board, Pattern } from "../domain/types";
@@ -21,6 +23,9 @@ export interface OpenImage {
   image: PixelImage;
   conversions: Record<PlacementMode, Conversion>;
 }
+
+/** What a change of the drawing replaces. */
+type DrawingStep = Pick<PatternState, "pattern" | "source">;
 
 interface PatternState {
   /** Identifies the pattern in the creations. null before one is started. */
@@ -39,9 +44,18 @@ interface PatternState {
   importError: ImageError | null;
   /** Resolves to true when the image has become the current pattern. */
   importImage: (file: Blob) => Promise<boolean>;
+  /** Does nothing on a drawing changed by hand: call `removeEdits` first. */
   updateSettings: (changes: Partial<PixelArtSettings>) => void;
   /** Changes the cell size and realigns the grid on the image. */
   setCellSize: (cellSize: number) => void;
+  /** Changes of the drawing that can be undone or redone, until another pattern is opened. */
+  history: History<DrawingStep>;
+  /** Replaces the drawing by an edited one, in a single step to undo. */
+  draw: (drawing: Drawing) => void;
+  undoDrawing: () => void;
+  redoDrawing: () => void;
+  /** Goes back to the drawing converted from the image. Needs `openImage`. */
+  removeEdits: () => void;
   /** Locks a bead for a color; null = no bead. */
   chooseBead: (colorId: string, beadId: string | null) => void;
   /** Goes back to the suggested bead. */
@@ -64,6 +78,7 @@ function convert(image: PixelImage, settings: PixelArtSettings, board: Board) {
 }
 
 const EMPTY = {
+  history: EMPTY_HISTORY,
   id: null,
   pattern: null,
   source: null,
@@ -73,6 +88,19 @@ const EMPTY = {
   importing: false,
   importError: null,
 };
+
+/** Moves through the history. Bead choices are not part of it, so they stay. */
+function travel(state: PatternState, move: typeof undo | typeof redo): Partial<PatternState> {
+  const { pattern, source, history } = state;
+  const moved = move<DrawingStep>(history, { pattern, source });
+  if (!pattern || !moved?.present.pattern) return {};
+  const { colorMapping } = pattern;
+  return {
+    pattern: { ...moved.present.pattern, colorMapping },
+    source: moved.present.source,
+    history: moved.history,
+  };
+}
 
 /** Identifies the latest import, so that a slower, older one is ignored. */
 let latestImport = 0;
@@ -106,7 +134,7 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
 
   updateSettings: (changes) => {
     const { source, openedImage, pattern: previous } = get();
-    if (!source || !openedImage || !previous) return;
+    if (!source || source.edited || !openedImage || !previous) return;
     const { image } = openedImage;
     const settings = { ...source.settings, ...changes };
     const { pattern, conversions } = convert(image, settings, referenceBoard);
@@ -115,12 +143,39 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
       pattern: { ...pattern, colorMapping },
       source: { ...source, settings },
       openedImage: { image, conversions },
+      history: EMPTY_HISTORY,
     });
   },
 
   setCellSize: (cellSize) => {
     const { openedImage, updateSettings } = get();
     if (openedImage) updateSettings({ grid: alignGrid(openedImage.image, cellSize) });
+  },
+
+  draw: (drawing) => {
+    const { pattern, source, history } = get();
+    if (!pattern || drawing === pattern.rows) return;
+    set({
+      pattern: withDrawing(pattern, drawing),
+      source: source && { ...source, edited: true },
+      history: remember(history, { pattern, source }),
+    });
+  },
+
+  undoDrawing: () => set((state) => travel(state, undo)),
+
+  redoDrawing: () => set((state) => travel(state, redo)),
+
+  removeEdits: () => {
+    const { pattern, source, openedImage, history } = get();
+    if (!pattern || !source?.edited || !openedImage) return;
+    const { edited: _edited, ...converted } = source;
+    const { colorMapping } = pattern;
+    set({
+      pattern: { ...openedImage.conversions[source.settings.mode].pattern, colorMapping },
+      source: converted,
+      history: remember(history, { pattern, source }),
+    });
   },
 
   chooseBead: (colorId, beadId) => {

@@ -32,7 +32,7 @@ export function ColorsScreen() {
 
       {pattern && matches.length > 0 && (
         <>
-          <PatternView pattern={pattern} beads={beads} defaultView="both" />
+          <PatternView pattern={pattern} beads={beads} />
           <Section title={t("colors.matches")}>
             <Text>{t("colors.matchesHelp")}</Text>
             <ReuseColors

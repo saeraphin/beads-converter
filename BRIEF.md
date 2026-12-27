@@ -71,13 +71,13 @@ See `Board`, `BeadColor` and `Pattern` in `src/domain/types.ts`. Key points:
 - `Pattern.colorMapping` holds only the beads chosen by hand, or `null` for no bead. Suggestions are computed from the ticked beads, never stored, so they always follow the palette.
 - A saved creation is the pattern as a small PNG (one pixel per slot, transparent for no bead, last pixel of short rows unused), plus its settings and bead choices, plus the original image. See `CreationRecord`; stored in IndexedDB.
 - Ticked, edited and added beads are shared by all patterns and kept in `localStorage`, see `PaletteChanges`.
-- `Pattern.overrides` holds bead-by-bead edits, which win over the mapping. Its keys are `"row,column"`; `null` means the bead was removed.
+- `Pattern.overrides` can hold bead-by-bead choices, which win over the mapping. Its keys are `"row,column"`; `null` means the bead was removed. Nothing in the interface writes it: the editor changes the drawing itself, in `Pattern.rows`.
 
 ## 5. Features of the first version
 
 ### 5.0 Screens
 
-Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has four steps: Adjust (crop, grid, size) → Colors (mapping) → Pattern (bead by bead) → Print (image, real size print).
+Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has four steps: Adjust (crop, grid, size) → Draw (retouch, or draw from a blank board) → Colors (mapping to beads) → Print (image, real size print).
 
 The tabs and steps stay visible: at the bottom on phones, at the top on wider screens.
 
@@ -131,10 +131,11 @@ The legend and the 1:1 print use the beads. Custom bead colors can be added and 
 
 ### 5.5 Editor
 
-- Edits are made with bead colors and survive a mapping change.
-- Pencil, eraser, eyedropper, fill, undo/redo.
+- The editor changes the drawing, in pure colors. Matching with beads comes after, so a bead choice also applies to retouched slots. To give two beads to the same color, repaint one of the areas.
+- Tools: move (default, except on a blank board), pencil, eraser, color picker, fill. Undo and redo, one step per stroke, up to 100.
+- Palettes: colors of the drawing (default), the user's beads (default for a blank board), PICO-8 and Game Boy, plus any other color. On phones, they open from a floating button and close once a color is chosen.
 - Zoom and pan, including by touch.
-- Display options: round beads, symbols, or both.
+- Once a drawing converted from an image is retouched, the Adjust settings are locked until the edits are removed.
 
 ### 5.6 From a square grid to a staggered one
 
@@ -192,8 +193,8 @@ Stop after each step for validation.
 1. **Foundation**: project, board and color configuration, app shell and screens, tests, deployment.
 2. **Pixel art**: import, grid detection, several boards, pure color rendering, then the bead mapping table. Local Creations.
 3. **Output**: 1:1 printing, legend, exports. Real test with a board and beads.
-4. **Image**: crop, downscale, settings.
-5. **Editor**: edits, undo/redo.
+4. **Editor**: edits, undo/redo, palettes, then gestures and keyboard. Moved before Image: every conversion needs a few retouches.
+5. **Image**: crop, downscale, settings.
 6. **Publication**: README with screenshots, license, guide for proposing a palette or a board.
 
 Ideas for later steps, to be specified:

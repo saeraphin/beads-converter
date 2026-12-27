@@ -14,13 +14,14 @@ import { paths } from "../app/paths";
 import print from "../theme/print.module.css";
 import { safeArea } from "../theme/tokens";
 import { BeadsIcon } from "./BeadsIcon";
+import { FloatingArea } from "./FloatingArea";
 import classes from "./NavBar.module.css";
 import { NavLinks } from "./NavLinks";
 
 const STEPS = [
   { path: paths.adjust, label: "nav.adjust", icon: IconAdjustmentsHorizontal },
+  { path: paths.draw, label: "nav.draw", icon: BeadsIcon },
   { path: paths.colors, label: "nav.colors", icon: IconPalette },
-  { path: paths.edit, label: "nav.pattern", icon: BeadsIcon },
   { path: paths.print, label: "nav.print", icon: IconPrinter },
 ] as const;
 
@@ -40,7 +41,7 @@ export function NavBar({ children }: NavBarProps) {
   const step = STEPS.find(({ path }) => path === pathname);
 
   // The Edit tab goes back to the last visited step
-  const [lastStep, setLastStep] = useState<string>(paths.edit);
+  const [lastStep, setLastStep] = useState<string>(paths.draw);
   if (step && step.path !== lastStep) setLastStep(step.path);
 
   const isPage = (path: string) => (path === pathname ? "page" : false);
@@ -94,6 +95,7 @@ export function NavBar({ children }: NavBarProps) {
         </>
       )}
       {children}
+      <FloatingArea />
     </Flex>
   );
 }
