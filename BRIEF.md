@@ -207,4 +207,4 @@ Stop after each step for validation.
 3. **Output**: 1:1 printing, legend, exports. Real test with a board and beads.
 4. **Editor**: edits, undo/redo, palettes, then gestures and keyboard. Moved before Image: every conversion needs a few retouches.
 5. **Image**: framing and conversion, then main colors, light settings and isolated beads.
-6. **Publication**: README with screenshots, license, guide for proposing a palette or a board.
+6. **Publication**: README with screenshots, bead list (`BEADS.md`, written from the palette), `CONTRIBUTING.md` and issue forms for colors and boards.
