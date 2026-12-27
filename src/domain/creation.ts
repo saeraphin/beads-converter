@@ -7,6 +7,8 @@ export interface ImageSource {
   settings: PixelArtSettings;
   /** False when the detected grid was only a guess. */
   gridReliable: boolean;
+  /** True once the drawing was changed by hand: new settings would lose these changes. */
+  edited?: boolean;
 }
 
 /** A pattern saved on the device. Dates are in milliseconds since 1970. */
@@ -73,7 +75,10 @@ function isSettings(value: unknown): value is PixelArtSettings {
 }
 
 const isSource = (value: unknown): value is ImageSource =>
-  isRecord(value) && typeof value.gridReliable === "boolean" && isSettings(value.settings);
+  isRecord(value) &&
+  typeof value.gridReliable === "boolean" &&
+  (value.edited === undefined || typeof value.edited === "boolean") &&
+  isSettings(value.settings);
 
 /** Checks data read from storage. */
 export function isCreationRecord(value: unknown): value is CreationRecord {

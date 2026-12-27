@@ -1,7 +1,14 @@
 import { countColors } from "./cellGrid";
 import { beadsInRow, isSeamBead } from "./geometry";
 import type { BoardCount } from "./placement";
-import type { Board, Pattern } from "./types";
+import type { Board, Pattern, SourceColor } from "./types";
+
+/** Most frequent first. The hex value is the id, so a mapping survives new grid settings. */
+function listSourceColors(rows: Pattern["rows"]): SourceColor[] {
+  return countColors(rows.flat()).flatMap(({ color }) =>
+    color ? [{ id: color, hex: color }] : [],
+  );
+}
 
 /** `rows` holds one #rrggbb color or null per slot. */
 export function createPattern(
@@ -11,10 +18,7 @@ export function createPattern(
 ): Pattern {
   return {
     version: 1,
-    // The hex value is the id, so a mapping survives new grid settings
-    sourceColors: countColors(rows.flat()).flatMap(({ color }) =>
-      color ? [{ id: color, hex: color }] : [],
-    ),
+    sourceColors: listSourceColors(rows),
     colorMapping: {},
     boardId: board.id,
     boardsX,
@@ -22,6 +26,11 @@ export function createPattern(
     rows,
     overrides: {},
   };
+}
+
+/** Same pattern with another drawing. Bead choices are kept, even for colors that are gone. */
+export function withDrawing(pattern: Pattern, rows: Pattern["rows"]): Pattern {
+  return { ...pattern, rows, sourceColors: listSourceColors(rows) };
 }
 
 export function createBlankPattern(board: Board, boardsX = 1, boardsY = 1): Pattern {

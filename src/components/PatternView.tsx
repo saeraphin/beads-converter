@@ -10,13 +10,12 @@ type View = (typeof VIEWS)[number];
 interface PatternViewProps {
   pattern: Pattern;
   beads: (BeadColor | null)[][];
-  defaultView: View;
 }
 
 /** The pattern in pure colors, in beads, or both side by side. */
-export function PatternView({ pattern, beads, defaultView }: PatternViewProps) {
+export function PatternView({ pattern, beads }: PatternViewProps) {
   const { t } = useTranslation();
-  const [view, setView] = useState<View>(defaultView);
+  const [view, setView] = useState<View>("both");
   const isLarge = view === "both" || pattern.boardsX > 1;
 
   return (

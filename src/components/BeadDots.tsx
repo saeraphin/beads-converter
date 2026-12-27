@@ -1,44 +1,34 @@
 import { memo, useMemo } from "react";
 import { BEAD_GAP_MM, SYMBOL_SIZE_MM } from "../data/beadDrawing";
 import { readableTextTone } from "../domain/color";
-import type { Slot } from "../domain/geometry";
+import { slotsByRow, type Slot } from "../domain/geometry";
 import type { Board } from "../domain/types";
 import classes from "./BeadDots.module.css";
 
 /** Empty holes are drawn smaller, so that white beads stand out. */
 const EMPTY_HOLE_SCALE = 0.4;
 
-interface BeadDotsProps {
+interface BeadRowProps {
   board: Board;
+  /** Slots of the same row. */
   slots: Slot[];
-  colors?: (string | null)[][];
-  symbols?: (string | null)[][];
+  colors?: (string | null)[];
+  symbols?: (string | null)[];
 }
 
-/** Beads and empty holes, inside a drawing in millimetres. */
-export const BeadDots = memo(function BeadDots({ board, slots, colors, symbols }: BeadDotsProps) {
-  const toneByColor = useMemo(
-    () =>
-      new Map(
-        [...new Set(symbols && colors?.flat())].map((color) => [
-          color,
-          color ? readableTextTone(color) : undefined,
-        ]),
-      ),
-    [colors, symbols],
-  );
+/** Drawn again only when this row changes, which keeps the editor fast. */
+const BeadRow = memo(function BeadRow({ board, slots, colors, symbols }: BeadRowProps) {
   const beadRadius = (board.beadDiameterMm - BEAD_GAP_MM) / 2;
-
   return (
     <>
-      {slots.map(({ row, col, x, y, isSeam }) => {
-        const color = colors?.[row]?.[col];
+      {slots.map(({ col, x, y, isSeam }) => {
+        const color = colors?.[col];
         const className = [classes.slot, !color && classes.empty, isSeam && classes.seam]
           .filter(Boolean)
           .join(" ");
         return (
           <circle
-            key={`${row},${col}`}
+            key={col}
             className={className}
             fill={color ?? undefined}
             cx={x}
@@ -48,15 +38,16 @@ export const BeadDots = memo(function BeadDots({ board, slots, colors, symbols }
         );
       })}
       {symbols &&
-        slots.map(({ row, col, x, y }) => {
-          const symbol = symbols[row]?.[col];
+        slots.map(({ col, x, y }) => {
+          const symbol = symbols[col];
+          const color = colors?.[col];
           if (!symbol) return null;
           return (
             <text
-              key={`${row},${col}`}
+              key={col}
               className={classes.symbol}
               fontSize={SYMBOL_SIZE_MM}
-              fill={toneByColor.get(colors?.[row]?.[col] ?? null)}
+              fill={color ? readableTextTone(color) : undefined}
               x={x}
               y={y}
             >
@@ -67,3 +58,24 @@ export const BeadDots = memo(function BeadDots({ board, slots, colors, symbols }
     </>
   );
 });
+
+interface BeadDotsProps {
+  board: Board;
+  slots: Slot[];
+  colors?: (string | null)[][];
+  symbols?: (string | null)[][];
+}
+
+/** Beads and empty holes, inside a drawing in millimetres. */
+export function BeadDots({ board, slots, colors, symbols }: BeadDotsProps) {
+  const rows = useMemo(() => slotsByRow(slots), [slots]);
+  return rows.map(([row, rowSlots]) => (
+    <BeadRow
+      key={row}
+      board={board}
+      slots={rowSlots}
+      colors={colors?.[row]}
+      symbols={symbols?.[row]}
+    />
+  ));
+}

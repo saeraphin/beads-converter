@@ -2,7 +2,7 @@ import { createHashRouter, Navigate } from "react-router";
 import { AdjustScreen } from "../screens/AdjustScreen";
 import { ColorsScreen } from "../screens/ColorsScreen";
 import { CreationsScreen } from "../screens/CreationsScreen";
-import { EditScreen } from "../screens/EditScreen";
+import { DrawScreen } from "../screens/DrawScreen";
 import { HomeScreen } from "../screens/HomeScreen";
 import { PrintScreen } from "../screens/PrintScreen";
 import { Layout } from "./Layout";
@@ -15,8 +15,8 @@ export const router = createHashRouter([
     children: [
       { path: paths.home, element: <HomeScreen /> },
       { path: paths.adjust, element: <AdjustScreen /> },
+      { path: paths.draw, element: <DrawScreen /> },
       { path: paths.colors, element: <ColorsScreen /> },
-      { path: paths.edit, element: <EditScreen /> },
       { path: paths.print, element: <PrintScreen /> },
       { path: paths.creations, element: <CreationsScreen /> },
       { path: "*", element: <Navigate to={paths.home} replace /> },

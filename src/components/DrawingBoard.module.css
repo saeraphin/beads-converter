@@ -1,0 +1,20 @@
+.view {
+  overflow: auto;
+  /* Reaching the edge of the zoomed drawing must not move the page */
+  overscroll-behavior: contain;
+}
+
+.surface {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.surface[data-tool="move"] {
+  cursor: grab;
+}
+
+/* A finger draws instead of scrolling the page */
+.surface:not([data-tool="move"]) {
+  cursor: crosshair;
+  touch-action: none;
+}

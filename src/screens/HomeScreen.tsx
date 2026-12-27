@@ -33,7 +33,7 @@ export function HomeScreen() {
 
   const continueLast = async (id: string) => {
     await openCreation(id);
-    await navigate(paths.edit);
+    await navigate(paths.draw);
   };
 
   return (
@@ -67,7 +67,7 @@ export function HomeScreen() {
           variant="default"
           onClick={() => {
             startBlank();
-            void navigate(paths.edit);
+            void navigate(paths.draw);
           }}
         >
           {t("home.blank")}

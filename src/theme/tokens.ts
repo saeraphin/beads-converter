@@ -21,6 +21,11 @@ export const sizes = {
   page: "100dvh",
   navIcon: rem(24),
   beadSwatch: { sm: rem(24), md: rem(44) },
+  /** Small enough to show a whole palette, large enough for a finger. */
+  paletteColor: rem(36),
+  floatingButton: rem(56),
+  /** Fits the narrowest phones, with 6 colors per line. */
+  colorMenu: rem(304),
   logo: rem(112),
   /** Longest side of the previews in the creations. */
   thumbnail: rem(120),

@@ -9,7 +9,7 @@ import print from "../theme/print.module.css";
 import { safeArea, sizes } from "../theme/tokens";
 import { paths } from "./paths";
 
-const PATTERN_PATHS: readonly string[] = [paths.adjust, paths.colors, paths.edit, paths.print];
+const PATTERN_PATHS: readonly string[] = [paths.adjust, paths.draw, paths.colors, paths.print];
 
 export function Layout() {
   const { t } = useTranslation();
@@ -39,7 +39,7 @@ export function Layout() {
         pt={{ base: safeArea.topWithPadding, sm: "md" }}
       >
         <Container>
-          {isEditing && saveStatus && (
+          {isEditing && (
             <Box className={print.hidden}>
               <SaveStatus status={saveStatus} />
             </Box>

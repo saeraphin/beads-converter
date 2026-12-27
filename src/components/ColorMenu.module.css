@@ -1,0 +1,9 @@
+/* Keeps the button visible on a drawing of the same color */
+.button {
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.menu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}

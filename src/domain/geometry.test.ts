@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { referenceBoard as board } from "../data/boards";
-import { beadCenter, beadsInRow, countSlots, isSeamBead, listSlots, sizeMm } from "./geometry";
+import {
+  beadCenter,
+  beadsInRow,
+  countSlots,
+  isSeamBead,
+  listSlots,
+  neighbors,
+  sizeMm,
+  slotAt,
+  slotsBetween,
+} from "./geometry";
 
 const distance = (a: [number, number], b: [number, number]) => {
   const p = beadCenter(board, ...a);
@@ -59,5 +69,60 @@ describe("several boards", () => {
 
   it("stacks vertically without extra beads", () => {
     expect(countSlots(board, 1, 2)).toBe(2 * 559);
+  });
+});
+
+const isOnBoard = (boardsX: number, boardsY: number) => (slot: { row: number; col: number }) =>
+  slot.row >= 0 &&
+  slot.row < board.rows * boardsY &&
+  slot.col >= 0 &&
+  slot.col < beadsInRow(board, slot.row, boardsX);
+
+describe("finding slots", () => {
+  it.each([1, 2])("finds every slot from its center on %i × as many boards", (count) => {
+    const boards = { boardsX: count, boardsY: count };
+    for (const { row, col, x, y } of listSlots(board, count, count)) {
+      expect(slotAt(board, { x, y }, boards)).toEqual({ row, col });
+      expect(slotAt(board, { x: x + 1.5, y: y - 1.5 }, boards)).toEqual({ row, col });
+    }
+  });
+
+  it("finds nothing away from the board", () => {
+    const boards = { boardsX: 1, boardsY: 1 };
+    const { width, height } = sizeMm(board);
+    for (const point of [
+      { x: -20, y: 0 },
+      { x: width + 5, y: 0 },
+      { x: 0, y: height + 5 },
+      { x: 50, y: -20 },
+    ]) {
+      expect(slotAt(board, point, boards)).toBeNull();
+    }
+  });
+
+  it("gives the slots that touch, both ways", () => {
+    const slots = listSlots(board, 2, 1);
+    for (const slot of slots) {
+      const touching = slots.filter((other) => {
+        const gap = distance([slot.row, slot.col], [other.row, other.col]);
+        return gap > 0 && gap < board.pitchXMm * 1.1;
+      });
+      const found = neighbors(slot).filter(isOnBoard(2, 1));
+      expect(found).toHaveLength(touching.length);
+      for (const { row, col } of touching) expect(found).toContainEqual({ row, col });
+    }
+  });
+
+  it("leaves no gap in a fast stroke", () => {
+    const boards = { boardsX: 1, boardsY: 1 };
+    const { width, height } = sizeMm(board);
+    const slots = slotsBetween(board, { x: 0, y: 0 }, { x: width * 0.8, y: height * 0.9 }, boards);
+    expect(slots[0]).toEqual({ row: 0, col: 0 });
+    const gaps = slots.slice(1).map((slot, index) => {
+      const previous = slots[index]!;
+      return distance([slot.row, slot.col], [previous.row, previous.col]);
+    });
+    expect(Math.max(...gaps)).toBeLessThan(board.pitchXMm * 1.1);
+    expect(slotsBetween(board, { x: 0, y: 0 }, { x: 0, y: 0 }, boards)).not.toHaveLength(0);
   });
 });

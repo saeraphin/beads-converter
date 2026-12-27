@@ -27,7 +27,7 @@ export function CreationsScreen() {
 
   const openAndEdit = async (id: string) => {
     await open(id);
-    await navigate(paths.edit);
+    await navigate(paths.draw);
   };
 
   return (
