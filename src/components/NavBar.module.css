@@ -2,3 +2,21 @@
   z-index: var(--mantine-z-index-app);
   background: var(--mantine-color-body);
 }
+
+/*
+ * Firefox on iOS folds its own bars while scrolling, and leaves sticky elements above the
+ * real bottom of the screen: the page would show below the bar. These shadows continue its
+ * background, further than the folded bars are high. Unlike an element, a shadow never
+ * makes the page longer.
+ */
+.below {
+  --step: var(--mantine-spacing-xl);
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow:
+    0 var(--step) var(--mantine-color-body),
+    0 calc(2 * var(--step)) var(--mantine-color-body),
+    0 calc(3 * var(--step)) var(--mantine-color-body);
+}

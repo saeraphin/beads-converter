@@ -1,4 +1,4 @@
-import { Container, Divider, Flex } from "@mantine/core";
+import { Box, Container, Divider, Flex } from "@mantine/core";
 import {
   IconAdjustmentsHorizontal,
   IconHome,
@@ -59,6 +59,7 @@ export function NavBar({ adjustLocked, children }: NavBarProps) {
       pt={{ base: 0, sm: safeArea.top }}
       pb={{ base: safeArea.bottom, sm: 0 }}
     >
+      <Box className={classes.below} hiddenFrom="sm" />
       <Container>
         <NavLinks
           label={t("nav.main")}
