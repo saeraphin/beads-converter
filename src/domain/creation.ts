@@ -1,15 +1,32 @@
 import type { PixelArtSettings } from "./conversion";
+import { MAX_PHOTO_COLORS, MIN_PHOTO_COLORS, type PhotoSettings } from "./photo";
 import { PLACEMENT_MODES, type BoardCount } from "./placement";
 import type { Pattern } from "./types";
 
-/** How the original image was converted. The image itself is stored apart. */
-export interface ImageSource {
-  settings: PixelArtSettings;
-  /** False when the detected grid was only a guess. */
-  gridReliable: boolean;
+interface EditableSource {
   /** True once the drawing was changed by hand: new settings would lose these changes. */
   edited?: boolean;
 }
+
+export interface PixelArtSource extends EditableSource {
+  /** Missing in older creations, which are all pixel art. */
+  kind?: "pixelArt";
+  settings: PixelArtSettings;
+  /** False when the detected grid was only a guess. */
+  gridReliable: boolean;
+}
+
+export interface PhotoSource extends EditableSource {
+  kind: "photo";
+  settings: PhotoSettings;
+}
+
+/** How the original image was converted. The image itself is stored apart. */
+export type ImageSource = PixelArtSource | PhotoSource;
+/** "photo" stands for any image that is not pixel art. */
+export type ImageKind = "pixelArt" | "photo";
+
+export const kindOf = (source: ImageSource): ImageKind => source.kind ?? "pixelArt";
 
 /** A pattern saved on the device. Dates are in milliseconds since 1970. */
 export interface Creation {
@@ -66,6 +83,17 @@ const isBoardCount = (value: unknown): value is BoardCount =>
   isRecord(value) &&
   [value.boardsX, value.boardsY].every((count) => Number.isInteger(count) && Number(count) > 0);
 
+const isPhotoSettings = (value: unknown): value is PhotoSettings =>
+  isRecord(value) &&
+  isRecord(value.frame) &&
+  areNumbers([value.frame.centerX, value.frame.centerY, value.frame.zoom]) &&
+  Number(value.frame.zoom) > 0 &&
+  isBoardCount(value.boards) &&
+  Number.isInteger(value.maxColors) &&
+  Number(value.maxColors) >= MIN_PHOTO_COLORS &&
+  Number(value.maxColors) <= MAX_PHOTO_COLORS &&
+  typeof value.removeBackground === "boolean";
+
 function isSettings(value: unknown): value is PixelArtSettings {
   return (
     isRecord(value) &&
@@ -81,9 +109,12 @@ function isSettings(value: unknown): value is PixelArtSettings {
 
 const isSource = (value: unknown): value is ImageSource =>
   isRecord(value) &&
-  typeof value.gridReliable === "boolean" &&
   (value.edited === undefined || typeof value.edited === "boolean") &&
-  isSettings(value.settings);
+  (value.kind === "photo"
+    ? isPhotoSettings(value.settings)
+    : (value.kind === undefined || value.kind === "pixelArt") &&
+      typeof value.gridReliable === "boolean" &&
+      isSettings(value.settings));
 
 /** Checks data read from storage. */
 export function isCreationRecord(value: unknown): value is CreationRecord {

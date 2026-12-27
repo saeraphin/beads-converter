@@ -9,7 +9,7 @@ import {
 } from "../domain/conversion";
 import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/history";
 import { alignGrid } from "../domain/gridDetection";
-import type { Creation, ImageSource } from "../domain/creation";
+import { kindOf, type Creation, type ImageKind, type ImageSource } from "../domain/creation";
 import type { Drawing } from "../domain/drawing";
 import {
   checkColor,
@@ -21,17 +21,39 @@ import {
   withChoices,
   withDrawing,
 } from "../domain/pattern";
+import {
+  changePhotoSettings,
+  convertPhoto,
+  preparePhoto,
+  suggestPhotoSettings,
+  type Photo,
+  type PhotoSettings,
+} from "../domain/photo";
 import type { PixelImage } from "../domain/pixelImage";
 import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import type { Board, Pattern } from "../domain/types";
 import { loadOriginal } from "../platform/creationStorage";
 import { decodeImage, type ImageError } from "../platform/imageDecoding";
+import { encodePhoto } from "../platform/imageEncoding";
 
-/** Decoded image, with the result of each placement mode for comparison. */
-export interface OpenImage {
+interface OpenPixelArt {
+  kind: "pixelArt";
   image: PixelImage;
+  /** Result of the current settings, without any edit. */
+  pattern: Pattern;
+  /** Result of each placement mode, for comparison. */
   conversions: Record<PlacementMode, Conversion>;
 }
+
+interface OpenPhoto {
+  kind: "photo";
+  image: PixelImage;
+  pattern: Pattern;
+  photo: Photo;
+}
+
+/** Decoded image and its conversion. */
+export type OpenImage = OpenPixelArt | OpenPhoto;
 
 /** What a change of the drawing replaces. */
 type DrawingStep = Pick<PatternState, "pattern" | "source">;
@@ -52,9 +74,11 @@ interface PatternState {
   importing: boolean;
   importError: ImageError | null;
   /** Resolves to true when the image has become the current pattern. */
-  importImage: (file: Blob) => Promise<boolean>;
-  /** Does nothing on a drawing changed by hand: call `removeEdits` first. */
+  importImage: (file: Blob, kind?: ImageKind) => Promise<boolean>;
+  /** For pixel art. Does nothing on a drawing changed by hand: call `removeEdits` first. */
   updateSettings: (changes: Partial<PixelArtSettings>) => void;
+  /** Same as `updateSettings`, for other images. */
+  updatePhoto: (changes: Partial<PhotoSettings>) => void;
   /** Changes the cell size and realigns the grid on the image. */
   setCellSize: (cellSize: number) => void;
   /** Changes of the drawing that can be undone or redone, until another pattern is opened. */
@@ -81,12 +105,54 @@ interface PatternState {
   clear: () => void;
 }
 
-function convert(image: PixelImage, settings: PixelArtSettings, board: Board) {
+function convertPixelArt(
+  image: PixelImage,
+  settings: PixelArtSettings,
+  board: Board,
+): OpenPixelArt {
   const drawing = extractDrawing(image, settings);
   const conversions = Object.fromEntries(
     PLACEMENT_MODES.map((mode) => [mode, placeDrawing(drawing, { ...settings, mode }, board)]),
   ) as Record<PlacementMode, Conversion>;
-  return { conversions, pattern: conversions[settings.mode].pattern };
+  return { kind: "pixelArt", image, conversions, pattern: conversions[settings.mode].pattern };
+}
+
+/** Reads an image for the first time, with suggested settings. */
+function openNew(
+  image: PixelImage,
+  kind: ImageKind,
+  lossy: boolean,
+): { source: ImageSource; openedImage: OpenImage } {
+  if (kind === "photo") {
+    const photo = preparePhoto(image);
+    const settings = suggestPhotoSettings(photo);
+    const pattern = convertPhoto(photo, settings, referenceBoard);
+    return { source: { kind, settings }, openedImage: { kind, image, photo, pattern } };
+  }
+  const { settings, gridReliable } = suggestSettings(image, referenceBoard, lossy);
+  const openedImage = convertPixelArt(image, settings, referenceBoard);
+  return { source: { settings, gridReliable }, openedImage };
+}
+
+/** Reads an image again, with the settings it had. */
+function reopen(image: PixelImage, source: ImageSource): OpenImage {
+  if (source.kind !== "photo") return convertPixelArt(image, source.settings, referenceBoard);
+  const photo = preparePhoto(image);
+  const pattern = convertPhoto(photo, source.settings, referenceBoard);
+  return { kind: "photo", image, photo, pattern };
+}
+
+type Decoded = { image: PixelImage; lossy: boolean; file: Blob; error?: undefined };
+
+/** Large photos are replaced by a reduced file, the one that will be saved and read again. */
+async function decodeNew(file: Blob, kind: ImageKind): Promise<Decoded | { error: ImageError }> {
+  const decoded = await decodeImage(file, kind);
+  if (decoded.error) return decoded;
+  if (!decoded.resized) return { ...decoded, file };
+  const reduced = await encodePhoto(file, decoded.image);
+  if (!reduced) return { error: "unreadable" };
+  const reread = await decodeImage(reduced, kind);
+  return reread.error ? reread : { ...reread, file: reduced };
 }
 
 const EMPTY = {
@@ -119,40 +185,53 @@ let latestImport = 0;
 export const usePatternStore = create<PatternState>()((set, get) => ({
   ...EMPTY,
 
-  importImage: async (file) => {
+  importImage: async (file, kind = "pixelArt") => {
     const currentImport = ++latestImport;
     set({ importing: true, importError: null });
-    const decoded = await decodeImage(file);
+    const decoded = await decodeNew(file, kind);
     if (currentImport !== latestImport) return false;
     if (decoded.error) {
       set({ importing: false, importError: decoded.error });
       return false;
     }
 
-    const { image, lossy } = decoded;
-    const { settings, gridReliable } = suggestSettings(image, referenceBoard, lossy);
-    const { pattern, conversions } = convert(image, settings, referenceBoard);
+    const { source, openedImage } = openNew(decoded.image, kind, decoded.lossy);
     set({
       ...EMPTY,
       id: crypto.randomUUID(),
-      pattern,
-      source: { settings, gridReliable },
-      openedImage: { image, conversions },
-      importedFile: file,
+      pattern: openedImage.pattern,
+      source,
+      openedImage,
+      importedFile: decoded.file,
     });
     return true;
   },
 
   updateSettings: (changes) => {
-    const { source, openedImage, pattern: previous } = get();
-    if (!source || source.edited || !openedImage || !previous) return;
-    const { image } = openedImage;
+    const { source, openedImage, pattern } = get();
+    if (!source || source.kind === "photo" || source.edited || !openedImage || !pattern) return;
     const settings = { ...source.settings, ...changes };
-    const { pattern, conversions } = convert(image, settings, referenceBoard);
+    const converted = convertPixelArt(openedImage.image, settings, referenceBoard);
     set({
-      pattern: withChoices(pattern, previous),
+      pattern: withChoices(converted.pattern, pattern),
       source: { ...source, settings },
-      openedImage: { image, conversions },
+      openedImage: converted,
+      history: EMPTY_HISTORY,
+    });
+  },
+
+  updatePhoto: (changes) => {
+    const { source, openedImage, pattern } = get();
+    if (source?.kind !== "photo" || source.edited || openedImage?.kind !== "photo" || !pattern) {
+      return;
+    }
+    const { image, photo } = openedImage;
+    const settings = changePhotoSettings(image, referenceBoard, source.settings, changes);
+    const converted = convertPhoto(photo, settings, referenceBoard);
+    set({
+      pattern: withChoices(converted, pattern),
+      source: { ...source, settings },
+      openedImage: { ...openedImage, pattern: converted },
       history: EMPTY_HISTORY,
     });
   },
@@ -181,7 +260,7 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     if (!pattern || !source?.edited || !openedImage) return;
     const { edited: _edited, ...converted } = source;
     set({
-      pattern: withChoices(openedImage.conversions[source.settings.mode].pattern, pattern),
+      pattern: withChoices(openedImage.pattern, pattern),
       source: converted,
       history: remember(history, { pattern, source }),
     });
@@ -222,7 +301,7 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
   openImage: async () => {
     const { id, source, openedImage } = get();
     if (!id || !source || openedImage) return;
-    const image = await loadOriginal(id);
+    const image = await loadOriginal(id, kindOf(source));
     // Another pattern may have been opened, or this one opened twice
     const current = get();
     if (current.id !== id || !current.source || current.openedImage) return;
@@ -231,8 +310,7 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
       return;
     }
     // The saved pattern stays as it is until a setting changes
-    const { conversions } = convert(image, current.source.settings, referenceBoard);
-    set({ openedImage: { image, conversions } });
+    set({ openedImage: reopen(image, current.source) });
   },
 
   startBlank: (board = referenceBoard) => {

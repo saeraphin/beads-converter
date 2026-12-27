@@ -14,7 +14,7 @@ export interface CellPosition {
 }
 
 /** Perceived color difference under which a cell still belongs to the background. */
-const BACKGROUND_TOLERANCE = 0.04;
+export const BACKGROUND_TOLERANCE = 0.04;
 /** Share of the border that a background fills. Below it, the drawing fills the image. */
 const MIN_BACKGROUND_SHARE = 0.5;
 

@@ -15,8 +15,12 @@ export function stepZoom(zoom: number, direction: 1 | -1): number {
 }
 
 export function wheelZoom(zoom: number, deltaPx: number): number {
+  return clampZoom(zoom * wheelZoomFactor(deltaPx));
+}
+
+export function wheelZoomFactor(deltaPx: number): number {
   const step = Math.min(Math.max(deltaPx, -MAX_WHEEL_STEP_PX), MAX_WHEEL_STEP_PX);
-  return clampZoom(zoom * Math.exp(-step * WHEEL_ZOOM_RATE));
+  return Math.exp(-step * WHEEL_ZOOM_RATE);
 }
 
 /** Two fingers on the screen. Positions are in pixels. */

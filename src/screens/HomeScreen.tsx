@@ -8,11 +8,13 @@ import {
   Text,
   Title,
 } from "@mantine/core";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { paths } from "../app/paths";
 import { ImageDropzone } from "../components/ImageDropzone";
 import { MAX_IMAGE_MEGAPIXELS } from "../data/imageFormats";
+import type { ImageKind } from "../domain/creation";
 import { useCreationsStore } from "../store/creationsStore";
 import { usePatternStore } from "../store/patternStore";
 import { sizes } from "../theme/tokens";
@@ -20,6 +22,7 @@ import { sizes } from "../theme/tokens";
 export function HomeScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const [kind, setKind] = useState<ImageKind>("pixelArt");
   const importing = usePatternStore((state) => state.importing);
   const importError = usePatternStore((state) => state.importError);
   const importImage = usePatternStore((state) => state.importImage);
@@ -28,7 +31,7 @@ export function HomeScreen() {
   const startBlank = usePatternStore((state) => state.startBlank);
 
   const importAndAdjust = async (file: File) => {
-    if (await importImage(file)) await navigate(paths.adjust);
+    if (await importImage(file, kind)) await navigate(paths.adjust);
   };
 
   const continueLast = async (id: string) => {
@@ -46,12 +49,21 @@ export function HomeScreen() {
         <SegmentedControl
           fullWidth
           aria-label={t("home.mode")}
+          value={kind}
+          onChange={setKind}
           data={[
             { value: "pixelArt", label: t("home.pixelArt") },
-            { value: "photo", label: t("home.photo"), disabled: true },
+            { value: "photo", label: t("home.photo") },
           ]}
         />
-        <ImageDropzone loading={importing} onFile={(file) => void importAndAdjust(file)} />
+        <Text size="sm" c="dimmed">
+          {t(`home.modeHelp.${kind}`)}
+        </Text>
+        <ImageDropzone
+          title={t(`home.dropTitle.${kind}`)}
+          loading={importing}
+          onFile={(file) => void importAndAdjust(file)}
+        />
         {importError && (
           <Alert color="red" ta="start" title={t("importError.title")}>
             {t(`importError.${importError}`, { megapixels: MAX_IMAGE_MEGAPIXELS })}

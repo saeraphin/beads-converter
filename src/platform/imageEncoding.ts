@@ -3,6 +3,8 @@ import type { PixelImage } from "../domain/pixelImage";
 import { decodeImage } from "./imageDecoding";
 
 const LOSSLESS_QUALITY = 1;
+/** Too high to see a difference, on photos that are only read by averages. */
+const PHOTO_QUALITY = 0.9;
 
 /** PNG file. Synchronous, so that a page being closed can still save. */
 export function encodePng(image: PixelImage): Uint8Array<ArrayBuffer> {
@@ -23,6 +25,18 @@ export async function compressLossless(file: Blob, image: PixelImage): Promise<B
   if (webp?.type !== "image/webp" || webp.size >= file.size) return file;
   const decoded = await decodeImage(webp);
   return decoded.image && hasSamePixels(decoded.image, image) ? webp : file;
+}
+
+/**
+ * File of a photo that was reduced, or null when the browser refuses.
+ * JPEG has no transparency, so other formats become PNG.
+ */
+export async function encodePhoto(file: Blob, image: PixelImage): Promise<File | null> {
+  const type = file.type === "image/jpeg" ? file.type : "image/png";
+  const blob = await new Promise<Blob | null>((resolve) =>
+    drawOnCanvas(image).toBlob(resolve, type, PHOTO_QUALITY),
+  );
+  return blob && new File([blob], file instanceof File ? file.name : "", { type: blob.type });
 }
 
 function drawOnCanvas({ width, height, data }: PixelImage): HTMLCanvasElement {
