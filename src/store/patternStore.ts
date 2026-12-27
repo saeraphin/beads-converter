@@ -10,7 +10,7 @@ import {
 import { alignGrid } from "../domain/gridDetection";
 import { createBlankPattern } from "../domain/pattern";
 import type { PixelImage } from "../domain/pixelImage";
-import type { PlacementMode } from "../domain/placement";
+import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import type { Board, Pattern } from "../domain/types";
 import { decodeImage, type ImageError } from "../platform/imageDecoding";
 
@@ -42,8 +42,9 @@ interface PatternState {
 
 function convert(image: PixelImage, settings: PixelArtSettings, board: Board) {
   const drawing = extractDrawing(image, settings);
-  const inMode = (mode: PlacementMode) => placeDrawing(drawing, { ...settings, mode }, board);
-  const conversions = { pixels: inMode("pixels"), proportions: inMode("proportions") };
+  const conversions = Object.fromEntries(
+    PLACEMENT_MODES.map((mode) => [mode, placeDrawing(drawing, { ...settings, mode }, board)]),
+  ) as Record<PlacementMode, Conversion>;
   return { conversions, pattern: conversions[settings.mode].pattern };
 }
 

@@ -2,7 +2,8 @@
   "app": {
     "name": "Beads Converter",
     "shortName": "Beads",
-    "tagline": "Turn images and pixel art into water bead patterns.",
+    "tagline": "Turn pixels into beadxels.",
+    "description": "Turn images and pixel art into water bead patterns.",
     "disclaimer": "Unofficial tool, not affiliated with the maker of Aquabeads."
   },
   "nav": {
@@ -48,6 +49,10 @@
         "title": "True to pixels",
         "text": "1 pixel = 1 bead. Every detail stays, but the drawing is about 13% shorter."
       },
+      "balanced": {
+        "title": "Balanced",
+        "text": "Even outlines: every other row skips one repeated pixel per shape. Also about 13% shorter."
+      },
       "proportions": {
         "title": "True to proportions",
         "text": "The shape is right, but some rows are doubled."
@@ -64,6 +69,8 @@
     "moveUp": "Move up",
     "moveDown": "Move down",
     "center": "Center",
+    "skipped_one": "{{count}} repeated pixel skipped to keep outlines even.",
+    "skipped_other": "{{count}} repeated pixels skipped to keep outlines even.",
     "lost_one": "{{count}} pixel has no bead",
     "lost_other": "{{count}} pixels have no bead",
     "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards."

@@ -38,7 +38,8 @@ describe("true to pixels", () => {
       board,
     );
 
-    expect(size).toEqual({ columns: 14, rows: 16 }); // empty side columns are trimmed
+    // Empty side columns are trimmed
+    expect(size).toEqual({ columns: 14, rows: 16, skippedCells: 0 });
     expect(lostCells).toEqual([]);
     const [firstRow, firstColumn] = [5, 4 - 1];
     const placed = sprite.colors.map(
@@ -78,6 +79,50 @@ describe("true to pixels", () => {
     const cropped = convert(solid(32, 26), { boards: { boardsX: 1, boardsY: 1 } });
     expect(cropped.lostCells).toHaveLength(32 * 26 - 559);
     expect(convert(solid(21, 26), { shiftRows: 1 }).lostCells).toHaveLength(21);
+  });
+});
+
+describe("balanced", () => {
+  const mode = "balanced";
+
+  it("fits a plain drawing of 22 columns on one board without losing anything", () => {
+    const { pattern, lostCells, skippedCells } = convert(solid(22, 26), { mode });
+    expect(pattern.boardsX).toBe(1);
+    expect(lostCells).toEqual([]);
+    expect(skippedCells).toBe(13);
+    expect(pattern.rows.flat().every(Boolean)).toBe(true);
+  });
+
+  it("centers every row of a symmetric drawing", () => {
+    const { rows } = convert(solid(20, 26), { mode }).pattern;
+    const middles = rows.map((row, r) => {
+      const centers = row.flatMap((color, c) => (color ? [beadCenter(board, r, c).x] : []));
+      return (Math.min(...centers) + Math.max(...centers)) / 2;
+    });
+    expect(new Set(middles).size).toBe(1);
+  });
+
+  it("fills the seams between boards", () => {
+    const { pattern, lostCells, skippedCells } = convert(solid(44, 26), { mode });
+    expect(pattern.boardsX).toBe(2);
+    expect(lostCells).toEqual([]);
+    expect(skippedCells).toBe(13);
+    expect(pattern.rows.flat().every(Boolean)).toBe(true);
+  });
+
+  it("still reports what a crop or a shift cuts off", () => {
+    const cropped = convert(solid(32, 26), { mode, boards: { boardsX: 1, boardsY: 1 } });
+    expect(cropped.lostCells.length + cropped.skippedCells).toBe(32 * 26 - 559);
+    expect(cropped.skippedCells).toBe(13);
+    expect(convert(solid(22, 26), { mode, shiftRows: 1 }).lostCells).toHaveLength(22);
+  });
+
+  it("matches the default style when nothing repeats", () => {
+    const checkerboard = cellsFromText(
+      Array.from({ length: 20 }, (_row, row) => (row % 2 ? "rk" : "kr").repeat(10)),
+      { r: RED, k: "#1c1c1e" },
+    );
+    expect(convert(checkerboard, { mode }).pattern).toEqual(convert(checkerboard).pattern);
   });
 });
 

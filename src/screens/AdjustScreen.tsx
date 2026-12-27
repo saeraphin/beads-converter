@@ -36,7 +36,7 @@ export function AdjustScreen() {
   }
 
   const { image, settings, conversions, gridReliable } = source;
-  const { pattern, columns, rows, lostCells } = conversions[settings.mode];
+  const { pattern, columns, rows, lostCells, skippedCells } = conversions[settings.mode];
 
   return (
     <Stack gap="xl">
@@ -77,6 +77,7 @@ export function AdjustScreen() {
 
       <Section title={t("adjust.placement")}>
         <Text>{t("adjust.size", { columns, rows })}</Text>
+        {skippedCells > 0 && <Text size="sm">{t("adjust.skipped", { count: skippedCells })}</Text>}
         {lostCells.length > 0 && (
           <Alert color="orange" title={t("adjust.lost", { count: lostCells.length })}>
             {t("adjust.lostHelp")}

@@ -26,6 +26,8 @@ export interface Conversion {
   rows: number;
   /** Cells without a bead, in grid coordinates. */
   lostCells: CellPosition[];
+  /** Repeated cells left out on purpose, see `Placement`. */
+  skippedCells: number;
 }
 
 /** Hides JPEG artifacts without mixing distinct colors. */
@@ -77,6 +79,7 @@ export function placeDrawing(
     pattern: createPattern(board, boards, placement.rows),
     columns: cells.columns,
     rows: cells.rows,
+    skippedCells: placement.skippedCells,
     lostCells: placement.lostCells.map(({ row, column }) => ({
       row: row + origin.row,
       column: column + origin.column,

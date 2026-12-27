@@ -1,13 +1,16 @@
 import { cellAt, listCells, type CellGrid, type CellPosition } from "./cellGrid";
-import { listSlots } from "./geometry";
+import { isShortRow, listSlots } from "./geometry";
+import { balanceRow } from "./rowBalancing";
 import type { Board } from "./types";
 
 /**
  * How square cells land on staggered rows:
  * - "pixels": 1 cell = 1 bead, the drawing gets about 13% shorter;
+ * - "balanced": same, but short rows skip a repeated cell to stay centered;
  * - "proportions": rows are resampled at the bead centers to keep the shape.
  */
-export type PlacementMode = "pixels" | "proportions";
+export const PLACEMENT_MODES = ["pixels", "balanced", "proportions"] as const;
+export type PlacementMode = (typeof PLACEMENT_MODES)[number];
 
 export interface BoardCount {
   boardsX: number;
@@ -26,6 +29,8 @@ export interface Placement {
   rows: (string | null)[][];
   /** Cells with a color but no bead. */
   lostCells: CellPosition[];
+  /** Repeated cells left out on purpose, next to a visible one of the same color. */
+  skippedCells: number;
 }
 
 export const MIN_BOARDS_PER_SIDE = 1;
@@ -34,7 +39,7 @@ export const MAX_BOARDS_PER_SIDE = 4;
 
 /** Cell rows covered by one bead row. */
 function cellsPerRow(board: Board, mode: PlacementMode): number {
-  return mode === "pixels" ? 1 : board.pitchYMm / board.pitchXMm;
+  return mode === "proportions" ? board.pitchYMm / board.pitchXMm : 1;
 }
 
 /** Bead rows needed for a number of cell rows. */
@@ -62,19 +67,46 @@ export function placeCells(cells: CellGrid, board: Board, options: PlacementOpti
   const firstRow =
     Math.floor((board.rows * boardsY - beadRows(cells, board, mode)) / 2) + shiftRows;
 
+  const cellRowOf = (row: number) => Math.round((row - firstRow) * ratio);
+  const indexOf = ({ row, column }: CellPosition) => row * cells.columns + column;
+
   const rows: (string | null)[][] = Array.from({ length: board.rows * boardsY }, () => []);
+  const balancedRows = new Map(
+    mode === "balanced"
+      ? Array.from(rows.keys())
+          .filter(isShortRow)
+          .map((row) => [row, balanceRow(rowColors(cells, cellRowOf(row)))])
+      : [],
+  );
   const used = new Set<number>();
   for (const { row, col } of listSlots(board, boardsX, boardsY)) {
-    // Beads of short rows sit between two columns: they take the left one
-    const column = col - firstColumn;
-    const cellRow = Math.round((row - firstRow) * ratio);
-    const color = cellAt(cells, cellRow, column);
+    // Beads of short rows sit between two columns: they take the left one by default
+    const left = col - firstColumn;
+    const balanced = balancedRows.get(row);
+    const cell = { row: cellRowOf(row), column: balanced ? (balanced[left] ?? -1) : left };
+    const color = cellAt(cells, cell.row, cell.column);
     rows[row]!.push(color);
-    if (color) used.add(cellRow * cells.columns + column);
+    if (color) used.add(indexOf(cell));
   }
 
-  const lostCells = listCells(cells)
-    .filter(({ row, column, color }) => color && !used.has(row * cells.columns + column))
-    .map(({ row, column }) => ({ row, column }));
-  return { rows, lostCells };
+  const unused = listCells(cells).filter((cell) => cell.color && !used.has(indexOf(cell)));
+  const skipped = new Set(
+    unused.filter(({ row, column, color }) => {
+      if (mode !== "balanced") return false;
+      const isTwin = (neighbor: number) =>
+        cellAt(cells, row, neighbor) === color && used.has(indexOf({ row, column: neighbor }));
+      return isTwin(column - 1) && isTwin(column + 1);
+    }),
+  );
+  return {
+    rows,
+    lostCells: unused
+      .filter((cell) => !skipped.has(cell))
+      .map(({ row, column }) => ({ row, column })),
+    skippedCells: skipped.size,
+  };
+}
+
+function rowColors(cells: CellGrid, row: number): (string | null)[] {
+  return Array.from({ length: cells.columns }, (_cell, column) => cellAt(cells, row, column));
 }

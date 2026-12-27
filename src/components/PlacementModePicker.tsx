@@ -1,11 +1,10 @@
 import { Group, Radio, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import type { Conversion } from "../domain/conversion";
-import type { PlacementMode } from "../domain/placement";
+import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import { PatternBoard } from "./PatternBoard";
 
-const MODES: readonly PlacementMode[] = ["pixels", "proportions"];
-const COLUMNS = { base: 1, sm: 2 };
+const COLUMNS = { base: 1, sm: PLACEMENT_MODES.length };
 
 interface PlacementModePickerProps {
   value: PlacementMode;
@@ -13,7 +12,7 @@ interface PlacementModePickerProps {
   onChange: (mode: PlacementMode) => void;
 }
 
-/** Both placement modes side by side, each with its result. */
+/** All placement modes side by side, each with its result. */
 export function PlacementModePicker({ value, conversions, onChange }: PlacementModePickerProps) {
   const { t } = useTranslation();
   return (
@@ -23,7 +22,7 @@ export function PlacementModePicker({ value, conversions, onChange }: PlacementM
       aria-label={t("adjust.mode")}
     >
       <SimpleGrid cols={COLUMNS}>
-        {MODES.map((mode) => (
+        {PLACEMENT_MODES.map((mode) => (
           <Radio.Card key={mode} value={mode} p="md">
             <Stack h="100%">
               <Group wrap="nowrap" align="flex-start">
