@@ -51,7 +51,7 @@
       },
       "balanced": {
         "title": "Balanced",
-        "text": "Even outlines: every other row skips one repeated pixel per shape. The drawing is about 13% shorter."
+        "text": "Even outlines: every other row skips repeated pixels, from the center if it is symmetric. The drawing is about 13% shorter."
       },
       "proportions": {
         "title": "True to proportions",

@@ -104,6 +104,18 @@ describe("balanced", () => {
     expect(new Set(middles).size).toBe(1);
   });
 
+  it("keeps a symmetric drawing symmetric on every row", () => {
+    const face = cellsFromText(
+      ["...kk...", "..kwwk..", ".kwwwwk.", "kwkwwkwk", "kkkwwkkk", ".kk..kk."],
+      { k: "#1c1c1e", w: "#fafaf7" },
+    );
+    for (const shiftRows of [0, 1]) {
+      const { pattern, lostCells } = convert(face, { mode, shiftRows });
+      expect(lostCells).toEqual([]);
+      for (const row of pattern.rows) expect(row).toEqual(row.toReversed());
+    }
+  });
+
   it("fills the seams between boards", () => {
     const { pattern, lostCells, skippedCells } = convert(solid(44, 26), { mode });
     expect(pattern.boardsX).toBe(2);

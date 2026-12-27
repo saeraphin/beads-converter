@@ -91,12 +91,21 @@ export function placeCells(cells: CellGrid, board: Board, options: PlacementOpti
   }
 
   const unused = listCells(cells).filter((cell) => cell.color && !used.has(indexOf(cell)));
+  // Left out by the balancing itself, unlike cells whose slot is outside the boards
+  const leftOut = new Set(
+    Array.from(balancedRows).flatMap(([row, sources]) => {
+      const shown = new Set(sources);
+      return sources
+        .map((_source, column) => column)
+        .filter((column) => !shown.has(column))
+        .map((column) => indexOf({ row: cellRowOf(row), column }));
+    }),
+  );
   const skipped = new Set(
-    unused.filter(({ row, column, color }) => {
-      if (mode !== "balanced") return false;
-      const isTwin = (neighbor: number) =>
-        cellAt(cells, row, neighbor) === color && used.has(indexOf({ row, column: neighbor }));
-      return isTwin(column - 1) && isTwin(column + 1);
+    unused.filter((cell) => {
+      const isTwin = (column: number) =>
+        cellAt(cells, cell.row, column) === cell.color && used.has(indexOf({ ...cell, column }));
+      return leftOut.has(indexOf(cell)) && (isTwin(cell.column - 1) || isTwin(cell.column + 1));
     }),
   );
   return {
