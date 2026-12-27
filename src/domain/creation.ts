@@ -92,7 +92,13 @@ const isPhotoSettings = (value: unknown): value is PhotoSettings =>
   Number.isInteger(value.maxColors) &&
   Number(value.maxColors) >= MIN_PHOTO_COLORS &&
   Number(value.maxColors) <= MAX_PHOTO_COLORS &&
-  typeof value.removeBackground === "boolean";
+  typeof value.removeBackground === "boolean" &&
+  (value.light === undefined ||
+    (isRecord(value.light) &&
+      areNumbers([value.light.brightness, value.light.contrast, value.light.saturation]))) &&
+  [value.sharpOutlines, value.mergeIsolated].every(
+    (option) => option === undefined || typeof option === "boolean",
+  );
 
 function isSettings(value: unknown): value is PixelArtSettings {
   return (

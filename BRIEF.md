@@ -93,13 +93,14 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 
 - The boards are a fixed frame, and the image moves and zooms behind it. It fills the boards at first; it can also be smaller, with empty slots around it. 1 to 4 boards each way.
 - Images over 2048 px are reduced when opened, and this reduced version is the one saved.
-- Downscale by area averaging, computed in linear RGB, in a single pass.
+- Each slot takes the main color of its area ("Sharp outlines", on by default): outlines never mix two colors. An option uses the average instead, computed in linear RGB, in a single pass. Bilateral and Kuwahara filters were compared, and add almost nothing to the main color.
 - Adjustable maximum number of colors, 12 by default.
 - The background can be removed; on by default only when the border is almost entirely plain, as around a logo.
 - The result is a drawing like any other: it is retouched in Draw, then matched with beads in Colors.
-- To do: flattening of shades into plain areas; brightness, contrast and saturation settings, with an instant preview; switching between the two modes without importing again.
+- Brightness, contrast and saturation settings, with an instant preview.
+- A file can be converted the other way (image or pixel art) without importing it again.
 - Dithering off by default: it produces isolated beads, hard to read at this size.
-- To do: option to clean up isolated beads.
+- Option to merge isolated beads into the color around them. Off by default: it removes small details, such as an eye.
 
 ### 5.3 Pixel art mode
 
@@ -199,7 +200,7 @@ Stop after each step for validation.
 2. **Pixel art**: import, grid detection, several boards, pure color rendering, then the bead mapping table. Local Creations.
 3. **Output**: 1:1 printing, legend, exports. Real test with a board and beads.
 4. **Editor**: edits, undo/redo, palettes, then gestures and keyboard. Moved before Image: every conversion needs a few retouches.
-5. **Image**: framing and conversion, then flattening and light settings.
+5. **Image**: framing and conversion, then main colors, light settings and isolated beads.
 6. **Publication**: README with screenshots, license, guide for proposing a palette or a board.
 
 Ideas for later steps, to be specified:

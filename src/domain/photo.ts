@@ -1,10 +1,13 @@
 import { BACKGROUND_TOLERANCE } from "./cellGrid";
 import { colorDistance, toHex } from "./color";
 import { reduceColors } from "./colorReduction";
+import { dominantColor } from "./dominantColor";
 import { connectedSlots, paintSlots, type Drawing } from "./drawing";
 import { limitFrame, placeImage, type Frame, type FramedImage } from "./framing";
 import { listSlots, sizeMm } from "./geometry";
 import { averageArea, createLevels, type ImageLevels } from "./imageLevels";
+import { mergeIsolatedBeads } from "./isolatedBeads";
+import { adjustLight, NEUTRAL_LIGHT, type LightSettings } from "./light";
 import { createPattern } from "./pattern";
 import { pixelAt, type PixelImage } from "./pixelImage";
 import type { BoardCount } from "./placement";
@@ -16,6 +19,14 @@ export interface PhotoSettings {
   boards: BoardCount;
   maxColors: number;
   removeBackground: boolean;
+  /*
+   * The next settings are missing in the first creations made from images,
+   * which must keep the same result: no change of light, average colors, isolated beads kept.
+   */
+  light?: LightSettings;
+  /** Each bead takes the main color of its area, instead of the average. */
+  sharpOutlines?: boolean;
+  mergeIsolated?: boolean;
 }
 
 /** An image prepared once, for quick conversions. */
@@ -82,6 +93,9 @@ export function suggestPhotoSettings(photo: Photo): PhotoSettings {
     boards: { boardsX: 1, boardsY: 1 },
     maxColors: DEFAULT_MAX_COLORS,
     removeBackground: photo.hasPlainBackground,
+    light: NEUTRAL_LIGHT,
+    sharpOutlines: true,
+    mergeIsolated: false,
   };
 }
 
@@ -110,14 +124,26 @@ export function convertPhoto(photo: Photo, settings: PhotoSettings, board: Board
     settings.removeBackground && photo.background
       ? clearBackground(sampled, photo.background)
       : sampled;
-  return createPattern(board, settings.boards, reduceColors(drawing, settings.maxColors));
+  const { light = NEUTRAL_LIGHT, maxColors, mergeIsolated } = settings;
+  const lit = drawing.map((row) => row.map((color) => color && adjustLight(color, light)));
+  const reduced = reduceColors(lit, maxColors);
+  return createPattern(
+    board,
+    settings.boards,
+    mergeIsolated ? mergeIsolatedBeads(reduced) : reduced,
+  );
 }
 
 /**
- * Each bead takes the average color around its own center, short rows included:
+ * Each bead takes the color around its own center, short rows included:
  * proportions stay right, unlike with pixel art.
  */
-function sampleBeads(levels: ImageLevels, { frame, boards }: PhotoSettings, board: Board): Drawing {
+function sampleBeads(
+  levels: ImageLevels,
+  { frame, boards, sharpOutlines }: PhotoSettings,
+  board: Board,
+): Drawing {
+  const readColor = sharpOutlines ? dominantColor : averageArea;
   const { left, top, mmPerPixel } = placeImage(frameImage(levels[0]!, board, boards), frame);
   const pixelsPerBead = Math.min(board.pitchXMm, board.pitchYMm) / mmPerPixel;
   const wantedLevel = Math.floor(Math.log2(pixelsPerBead / MIN_PIXELS_PER_BEAD));
@@ -132,7 +158,7 @@ function sampleBeads(levels: ImageLevels, { frame, boards }: PhotoSettings, boar
   const drawing: Drawing = Array.from({ length: board.rows * boardsY }, () => []);
   for (const { row, x, y } of listSlots(board, boardsX, boardsY)) {
     const [centerX, centerY] = [x + radius, y + radius];
-    const { coverage, ...color } = averageArea(image, {
+    const { coverage, ...color } = readColor(image, {
       left: toX(centerX - board.pitchXMm / 2),
       right: toX(centerX + board.pitchXMm / 2),
       top: toY(centerY - board.pitchYMm / 2),
