@@ -8,7 +8,8 @@ Free, open source, and private: everything runs in your browser.
 > Unofficial tool, not affiliated with the maker of Aquabeads.
 
 **Status:** you can import pixel art, match its colors with your beads, save
-patterns on your device, print them at real size and share them as images.
+patterns on your device, print them at real size, share them as images and back
+them up to a file.
 Photos and bead by bead editing come later; see [BRIEF.md](BRIEF.md) for the
 roadmap.
 

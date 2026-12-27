@@ -3,6 +3,7 @@ import { defaultPalette } from "../data/palette";
 import {
   buildPalette,
   dropBead,
+  importBeads,
   NO_PALETTE_CHANGES,
   putBead,
   setTicked,
@@ -10,6 +11,7 @@ import {
   type PaletteBead,
   type PaletteChanges,
 } from "../domain/beadPalette";
+import type { BeadColor } from "../domain/types";
 import { loadPalette, savePalette } from "../platform/paletteStorage";
 
 /** The user's beads, shared by all patterns and kept on the device. */
@@ -24,6 +26,8 @@ interface PaletteState {
   editBead: (id: string, draft: BeadDraft) => void;
   /** Restores a default bead, or deletes an added one. */
   resetBead: (id: string) => void;
+  /** Adds the beads of a file, see `importBeads`. */
+  importBeads: (file: Parameters<typeof importBeads>[2]) => { added: number; kept: BeadColor[] };
 }
 
 export const usePaletteStore = create<PaletteState>()((set, get) => {
@@ -48,5 +52,10 @@ export const usePaletteStore = create<PaletteState>()((set, get) => {
     addBead: (draft) => editBead(crypto.randomUUID(), draft),
     editBead,
     resetBead: (id) => update(dropBead(get().changes, id)),
+    importBeads: (file) => {
+      const { changes: next, added, kept } = importBeads(defaultPalette, get().changes, file);
+      if (next !== get().changes) update(next);
+      return { added, kept };
+    },
   };
 });

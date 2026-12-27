@@ -79,6 +79,46 @@ export function nextSymbol(beads: readonly BeadColor[]): string {
   return Array.from(SYMBOLS).find((symbol) => !taken.has(symbol)) ?? "";
 }
 
+/**
+ * Adds the edited and added beads of a file. A bead that differs from the user's own is
+ * left out and returned in `kept`: other patterns may rely on it.
+ *
+ * `untickedIds` comes with full backups, which also restore an untouched palette.
+ */
+export function importBeads(
+  defaults: readonly BeadColor[],
+  changes: PaletteChanges,
+  { beads, untickedIds }: { beads: readonly BeadColor[]; untickedIds: string[] | null },
+): { changes: PaletteChanges; added: number; kept: BeadColor[] } {
+  const isUntouched = changes.beads.length === 0 && changes.untickedIds.length === 0;
+  if (untickedIds && isUntouched) {
+    return {
+      changes: { ...changes, beads: [...beads], untickedIds },
+      added: beads.length,
+      kept: [],
+    };
+  }
+
+  let next = changes;
+  let added = 0;
+  const kept: BeadColor[] = [];
+  for (const bead of beads) {
+    const palette = buildPalette(defaults, next);
+    const own = palette.find(({ id }) => id === bead.id);
+    if (own) {
+      // Symbols do not count: they can change on import
+      const isSame = own.name === bead.name && own.hex.toLowerCase() === bead.hex.toLowerCase();
+      if (!isSame) kept.push(own);
+      continue;
+    }
+    const isTaken = palette.some(({ symbol }) => symbol === bead.symbol);
+    const symbol = (isTaken && nextSymbol(palette)) || bead.symbol;
+    next = putBead(next, { ...bead, symbol });
+    added++;
+  }
+  return { changes: next, added, kept };
+}
+
 /** `others` are the beads that must not share its symbol. */
 export function checkBeadDraft(draft: BeadDraft, others: readonly BeadColor[]): BeadDraftErrors {
   const errors: BeadDraftErrors = {};
@@ -96,7 +136,7 @@ function isSymbol(value: string): boolean {
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
-function isBeadColor(value: unknown): value is BeadColor {
+export function isBeadColor(value: unknown): value is BeadColor {
   return (
     isRecord(value) &&
     typeof value.id === "string" &&

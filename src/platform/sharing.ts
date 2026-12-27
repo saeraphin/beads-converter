@@ -1,5 +1,21 @@
+/** A file ready to be shared or downloaded. */
+export interface SavedFile {
+  file: File;
+  /** Address to show or download it. Release it once the file is no longer used. */
+  url: string;
+  canShare: boolean;
+}
+
+export function prepareFile(file: File): SavedFile {
+  return { file, url: URL.createObjectURL(file), canShare: canShareFile(file) };
+}
+
+export function releaseFile({ url }: SavedFile): void {
+  URL.revokeObjectURL(url);
+}
+
 /** Whether the share menu accepts this file. On phones, it can save images to the photos. */
-export function canShareFile(file: File): boolean {
+function canShareFile(file: File): boolean {
   return navigator.canShare?.({ files: [file] }) ?? false;
 }
 
@@ -11,13 +27,4 @@ export async function shareFile(file: File): Promise<boolean> {
   } catch (error) {
     return error instanceof DOMException && error.name === "AbortError";
   }
-}
-
-/** Address to show or download a file. Release it once it is no longer used. */
-export function createFileUrl(file: File): string {
-  return URL.createObjectURL(file);
-}
-
-export function releaseFileUrl(url: string): void {
-  URL.revokeObjectURL(url);
 }

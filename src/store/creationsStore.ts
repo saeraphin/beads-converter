@@ -1,21 +1,32 @@
 import { create } from "zustand";
+import { planImport, type ImportPlan } from "../domain/backup";
 import { copyName, nameFromFile, type Creation } from "../domain/creation";
 import { countBeads } from "../domain/pattern";
 import {
   deleteCreation,
   lastOpenCreation,
+  listStoredIds,
   loadCreations,
+  readStored,
   rememberOpenCreation,
   requestPersistence,
   writeCopy,
   writeCreation,
+  writeImported,
   type OriginalImage,
+  type StoredCreation,
+  type StoredFile,
 } from "../platform/creationStorage";
 import { onPageHidden } from "../platform/pageLifecycle";
 import { usePatternStore } from "./patternStore";
 
 /** Groups quick changes, such as a slider being moved, into one save. */
 const SAVE_DELAY_MS = 500;
+
+export interface ImportedCreation {
+  creation: Creation;
+  original: StoredFile | null;
+}
 
 interface CreationsState {
   /** Saved creations, last modified first. */
@@ -34,6 +45,12 @@ interface CreationsState {
   rename: (id: string, name: string) => Promise<void>;
   duplicate: (id: string) => Promise<void>;
   remove: (id: string) => Promise<void>;
+  /** Reads creations as they are stored, once pending changes are saved. Rejects on failure. */
+  readForExport: (ids: readonly string[]) => Promise<StoredCreation[]>;
+  /** Adds all creations of a file or none, and never replaces any. Rejects on failure. */
+  addImported: (
+    items: readonly ImportedCreation[],
+  ) => Promise<Omit<ImportPlan<ImportedCreation>, "items">>;
   /** Saves pending changes now. Resolves when everything is written. */
   flush: () => Promise<void>;
 }
@@ -106,6 +123,16 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
         set({ actionFailed: true });
       }
     });
+  };
+
+  /** Runs after pending saves. Unlike `act`, passes failures on to the caller. */
+  const request = <Result>(task: () => Promise<Result>): Promise<Result> => {
+    const result = flush().then(task);
+    queue = result.then(
+      () => {},
+      () => {},
+    );
+    return result;
   };
 
   usePatternStore.subscribe((state, previous) => {
@@ -209,6 +236,22 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
           creations: creations.filter((creation) => creation.id !== id),
         }));
         if (usePatternStore.getState().id === id) usePatternStore.getState().clear();
+      }),
+
+    readForExport: (ids) => request(() => readStored(ids)),
+
+    addImported: (incoming) =>
+      request(async () => {
+        const { items, ...summary } = planImport(
+          incoming,
+          get().creations,
+          await listStoredIds(),
+          () => crypto.randomUUID(),
+        );
+        await writeImported(items);
+        for (const { creation } of items) put(creation);
+        if (items.length > 0) requestPersistence();
+        return summary;
       }),
 
     flush,

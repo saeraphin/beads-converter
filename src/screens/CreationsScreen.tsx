@@ -1,18 +1,29 @@
-import { Alert, Button, Loader, Stack, Text, Title } from "@mantine/core";
+import { Alert, Button, FileButton, Group, Loader, Stack, Text, Title } from "@mantine/core";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { paths } from "../app/paths";
 import { CreationCard } from "../components/CreationCard";
+import { ExportDialog } from "../components/ExportDialog";
+import { ImportReport } from "../components/ImportReport";
 import { PlainList } from "../components/PlainList";
+import { useBackupStore } from "../store/backupStore";
 import { useCreationsStore } from "../store/creationsStore";
 
 const COLUMNS = { base: 1, xs: 2, md: 3 };
+/** Some phones do not recognize the type of JSON files, only their extension. */
+const BACKUP_FILES = "application/json,.json";
 
 export function CreationsScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { creations, status, unreadable, actionFailed, open, rename, duplicate, remove } =
     useCreationsStore();
+
+  const backup = useBackupStore();
+  const { closeExport } = backup;
+  const resetFile = useRef<() => void>(null);
+  useEffect(() => closeExport, [closeExport]);
 
   const openAndEdit = async (id: string) => {
     await open(id);
@@ -27,6 +38,44 @@ export function CreationsScreen() {
       {actionFailed && <Alert color="red">{t("creations.actionFailed")}</Alert>}
       {unreadable > 0 && (
         <Alert color="orange">{t("creations.unreadable", { count: unreadable })}</Alert>
+      )}
+      {backup.error && backup.error !== "sharing" && (
+        <Alert color="red">{t(`backup.error.${backup.error}`)}</Alert>
+      )}
+      {backup.report && <ImportReport report={backup.report} onClose={backup.closeReport} />}
+      {status === "ready" && (
+        <Group>
+          <FileButton
+            accept={BACKUP_FILES}
+            resetRef={resetFile}
+            onChange={(file) => {
+              if (file) void backup.importFile(file);
+              // Otherwise, choosing the same file again does nothing
+              resetFile.current?.();
+            }}
+          >
+            {(props) => (
+              <Button
+                {...props}
+                variant="default"
+                loading={backup.busy === "importing"}
+                disabled={backup.busy === "exporting"}
+              >
+                {t("backup.import")}
+              </Button>
+            )}
+          </FileButton>
+          {creations.length > 0 && (
+            <Button
+              variant="default"
+              loading={backup.busy === "exporting"}
+              disabled={backup.busy === "importing"}
+              onClick={() => void backup.exportAll(t("backup.fileName"))}
+            >
+              {t("backup.exportAll")}
+            </Button>
+          )}
+        </Group>
       )}
       {status === "ready" && creations.length === 0 && (
         <Stack align="flex-start">
@@ -44,10 +93,19 @@ export function CreationsScreen() {
             onOpen={() => void openAndEdit(creation.id)}
             onRename={(name) => void rename(creation.id, name)}
             onDuplicate={() => void duplicate(creation.id)}
+            onExport={() =>
+              void backup.exportOne(creation.id, creation.name || t("creations.untitled"))
+            }
             onDelete={() => void remove(creation.id)}
           />
         ))}
       </PlainList>
+      <ExportDialog
+        exported={backup.exported}
+        sharingFailed={backup.error === "sharing"}
+        onShare={() => void backup.shareExport()}
+        onClose={closeExport}
+      />
       <Text size="sm" c="dimmed">
         {t("creations.onDevice")}
       </Text>

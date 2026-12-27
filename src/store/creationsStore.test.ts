@@ -1,7 +1,7 @@
 import "fake-indexeddb/auto";
 import { createStore, entries, setMany } from "idb-keyval";
 import { IDBFactory } from "fake-indexeddb";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { renderCells, sprite } from "../domain/testing/images";
 import type { PixelImage } from "../domain/pixelImage";
 
@@ -38,7 +38,14 @@ async function start() {
   const { useCreationsStore } = await import("./creationsStore");
   const { usePatternStore } = await import("./patternStore");
   await useCreationsStore.getState().load();
-  return { creations: useCreationsStore.getState, pattern: usePatternStore.getState };
+  const { useBackupStore } = await import("./backupStore");
+  const { usePaletteStore } = await import("./paletteStore");
+  return {
+    creations: useCreationsStore.getState,
+    pattern: usePatternStore.getState,
+    backup: useBackupStore.getState,
+    palette: usePaletteStore.getState,
+  };
 }
 
 async function startWithCactus() {
@@ -51,15 +58,22 @@ async function startWithCactus() {
 const rawEntries = async () =>
   new Map(await entries<string, unknown>(createStore("beads-converter", "creations")));
 
+/** What clearing the data of the browser does. */
+function clearStorage() {
+  vi.stubGlobal("indexedDB", new IDBFactory());
+  for (const name of ["sessionStorage", "localStorage"]) {
+    const content = new Map<string, string>();
+    vi.stubGlobal(name, {
+      getItem: (key: string) => content.get(key) ?? null,
+      setItem: (key: string, value: string) => content.set(key, value),
+      removeItem: (key: string) => content.delete(key),
+    });
+  }
+}
+
 beforeEach(() => {
   vi.restoreAllMocks();
-  vi.stubGlobal("indexedDB", new IDBFactory());
-  const session = new Map<string, string>();
-  vi.stubGlobal("sessionStorage", {
-    getItem: (key: string) => session.get(key) ?? null,
-    setItem: (key: string, value: string) => session.set(key, value),
-    removeItem: (key: string) => session.delete(key),
-  });
+  clearStorage();
 });
 
 it("saves an import, then finds everything again after a reload", async () => {
@@ -185,4 +199,89 @@ it("reports unreadable creations, keeps them and opens the others", async () => 
   await app.pattern().openImage();
   expect(app.pattern()).toMatchObject({ imageMissing: true, openedImage: null });
   expect((await rawEntries()).has("creation:future")).toBe(true);
+});
+
+describe("backup file", () => {
+  const mint = { name: "Mint", hex: "#AAF0D1", symbol: "8" };
+
+  /** Two creations with a custom bead, then their backup. */
+  async function startWithBackup() {
+    const app = await startWithCactus();
+    app.palette().addBead(mint);
+    app.palette().tickBeads(["red"], false);
+    const [color] = app.pattern().pattern!.sourceColors;
+    app.pattern().chooseBead(color!.id, app.palette().palette.at(-1)!.id);
+    await app.pattern().importImage(cactus());
+    app.pattern().updateSettings({ shiftRows: 2 });
+    await app.backup().exportAll("backup");
+    const { file, count } = app.backup().exported!;
+    expect([file.name, count]).toEqual(["backup.json", 2]);
+    return { app, file };
+  }
+
+  it("restores everything on an empty device, and changes nothing the second time", async () => {
+    const { app, file } = await startWithBackup();
+    const { creations } = app.creations();
+    const { changes } = app.palette();
+    const stored = await rawEntries();
+
+    clearStorage();
+    const other = await start();
+    await other.backup().importFile(file);
+    expect(other.backup()).toMatchObject({
+      error: null,
+      report: { added: 2, copies: 0, ignored: 0, beadsAdded: 1, beadsKept: [] },
+    });
+    expect(other.creations().creations).toEqual(creations);
+    expect(other.palette().changes).toEqual(changes);
+    expect(await rawEntries()).toEqual(stored);
+
+    await other.backup().importFile(file);
+    expect(other.backup().report).toMatchObject({ added: 0, copies: 0, ignored: 2, beadsAdded: 0 });
+    expect(await rawEntries()).toEqual(stored);
+  });
+
+  it("exports the last changes of one creation, and imports them next to the current one", async () => {
+    const app = await startWithCactus();
+    app.pattern().updateSettings({ shiftRows: 3 });
+    await app.backup().exportOne(app.pattern().id!, "cactus");
+    const { file } = app.backup().exported!;
+    app.pattern().updateSettings({ shiftRows: 0 });
+    await app.backup().importFile(file);
+    expect(app.backup().report).toMatchObject({ added: 0, copies: 1 });
+    const shifts = app
+      .creations()
+      .creations.map(({ name, source }) => [name, source!.settings.shiftRows]);
+    expect(new Map(shifts as [string, number][])).toEqual(
+      new Map([
+        ["cactus", 0],
+        ["cactus (2)", 3],
+      ]),
+    );
+  });
+
+  it("changes nothing when the file is damaged or the storage is full", async () => {
+    const { file } = await startWithBackup();
+    const text = await file.text();
+    clearStorage();
+    const app = await start();
+    const damaged = text.replace(/"beads":"[^"]{9}/, '"beads":"AAAAAAAAA');
+    for (const [content, error] of [
+      [text.slice(0, -9), "damaged"],
+      [damaged, "damaged"],
+      ["hello", "damaged"],
+      [text.replace('"version":1', '"version":2'), "unknownVersion"],
+    ] as const) {
+      await app.backup().importFile(new File([content], "backup.json"));
+      expect(app.backup()).toMatchObject({ error, report: null, busy: null });
+    }
+    vi.spyOn(IDBObjectStore.prototype, "put").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    await app.backup().importFile(file);
+    expect(app.backup()).toMatchObject({ error: "notSaved", report: null });
+    expect(app.creations().creations).toEqual([]);
+    expect(app.palette().changes.beads).toEqual([]);
+    expect((await rawEntries()).size).toBe(0);
+  });
 });

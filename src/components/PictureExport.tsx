@@ -1,16 +1,8 @@
-import {
-  Alert,
-  Button,
-  Center,
-  Group,
-  Image,
-  Loader,
-  SegmentedControl,
-  Switch,
-} from "@mantine/core";
+import { Alert, Center, Image, Loader, SegmentedControl, Switch } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import type { PrintSettings } from "../domain/printSettings";
 import { sizes } from "../theme/tokens";
+import { FileActions, type ReadyFile } from "./FileActions";
 import { Section } from "./Section";
 
 const VIEWS = ["beads", "pure"] as const;
@@ -18,7 +10,7 @@ const VIEWS = ["beads", "pure"] as const;
 interface PictureExportProps {
   settings: Pick<PrintSettings, "pictureView" | "pictureSymbols">;
   /** null while the image is drawn. */
-  picture: { url: string; file: File; canShare: boolean } | null;
+  picture: ReadyFile | null;
   error: "drawing" | "sharing" | null;
   onChange: (changes: Partial<PictureExportProps["settings"]>) => void;
   onShare: () => void;
@@ -50,17 +42,12 @@ export function PictureExport({ settings, picture, error, onChange, onShare }: P
         {!picture && !error && <Loader aria-label={t("common.loading")} />}
       </Center>
       {picture && (
-        <Group>
-          {picture.canShare && <Button onClick={onShare}>{t("print.share")}</Button>}
-          <Button
-            component="a"
-            href={picture.url}
-            download={picture.file.name}
-            variant={picture.canShare ? "default" : "filled"}
-          >
-            {t("print.download")}
-          </Button>
-        </Group>
+        <FileActions
+          file={picture}
+          shareLabel={t("print.share")}
+          downloadLabel={t("print.download")}
+          onShare={onShare}
+        />
       )}
     </Section>
   );
