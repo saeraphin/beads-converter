@@ -77,7 +77,7 @@ See `Board`, `BeadColor` and `Pattern` in `src/domain/types.ts`. Key points:
 
 ### 5.0 Screens
 
-Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has three steps: Adjust (crop, grid, size) → Colors (mapping) → Pattern (bead by bead).
+Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has four steps: Adjust (crop, grid, size) → Colors (mapping) → Pattern (bead by bead) → Print (image, real size print).
 
 The tabs and steps stay visible: at the bottom on phones, at the top on wider screens.
 
@@ -152,10 +152,13 @@ This is the heart of the project: pixel art is square, the board is not.
 ### 5.7 Output
 
 - 1:1 scale printing on A4, with a 50 mm control ruler and the instruction "Print at 100%, without fitting to page".
+- Browsers and printers may still change the scale: entering the measured length of the ruler corrects the next print.
+- Each printed page is a single SVG drawing in millimetres, so nothing on it can be scaled apart from the rest.
 - Pattern on several boards: one board per page if it fits, otherwise split with marks, plus a numbered assembly plan.
 - Mirror option.
 - Legend with symbol, name and number of beads per color, plus the total.
-- PNG export, and saving/reopening the pattern as JSON.
+- Image (PNG) cropped to the beads, on a white background: share menu on phones, download elsewhere.
+- Saving/reopening the pattern as JSON.
 
 ## 6. Out of scope for the first version
 

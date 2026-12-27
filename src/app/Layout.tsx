@@ -5,10 +5,11 @@ import { NavBar } from "../components/NavBar";
 import { SaveStatus } from "../components/SaveStatus";
 import { UpdatePrompt } from "../components/UpdatePrompt";
 import { useCreationsStore } from "../store/creationsStore";
+import print from "../theme/print.module.css";
 import { safeArea, sizes } from "../theme/tokens";
 import { paths } from "./paths";
 
-const PATTERN_PATHS: readonly string[] = [paths.adjust, paths.colors, paths.edit];
+const PATTERN_PATHS: readonly string[] = [paths.adjust, paths.colors, paths.edit, paths.print];
 
 export function Layout() {
   const { t } = useTranslation();
@@ -22,15 +23,29 @@ export function Layout() {
 
   return (
     // Same change of direction as in NavBar: it comes last on phones, first elsewhere
-    <Flex direction={{ base: "column-reverse", sm: "column" }} mih={sizes.page}>
+    <Flex
+      direction={{ base: "column-reverse", sm: "column" }}
+      mih={sizes.page}
+      className={print.plain}
+    >
       <NavBar>
         <UpdatePrompt beforeReload={flush} unsaved={saveStatus === "failed"} />
       </NavBar>
-      <Box component="main" flex="auto" p="md" pt={{ base: safeArea.topWithPadding, sm: "md" }}>
+      <Box
+        component="main"
+        className={print.plain}
+        flex="auto"
+        p="md"
+        pt={{ base: safeArea.topWithPadding, sm: "md" }}
+      >
         <Container>
-          {isEditing && saveStatus && <SaveStatus status={saveStatus} />}
+          {isEditing && saveStatus && (
+            <Box className={print.hidden}>
+              <SaveStatus status={saveStatus} />
+            </Box>
+          )}
           {reopening ? <Loader aria-label={t("common.loading")} /> : <Outlet />}
-          <Text size="xs" c="dimmed" ta="center" mt="xl">
+          <Text className={print.hidden} size="xs" c="dimmed" ta="center" mt="xl">
             {t("app.disclaimer")}
           </Text>
         </Container>

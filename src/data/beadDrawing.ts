@@ -1,0 +1,11 @@
+/* How beads are drawn, on screen, on paper and in saved images. */
+
+/** Gap that keeps neighboring beads visually separate. */
+export const BEAD_GAP_MM = 0.6;
+/** Fits one character inside a bead. */
+export const SYMBOL_SIZE_MM = 2.8;
+
+/** Sharp when zooming in on a phone. */
+export const PICTURE_PIXELS_PER_MM = 20;
+/** White space around the drawing. */
+export const PICTURE_MARGIN_MM = 5;

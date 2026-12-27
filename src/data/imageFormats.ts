@@ -6,5 +6,7 @@ export const imageFormats: Readonly<Record<string, { lossy: boolean }>> = {
   "image/webp": { lossy: true },
 };
 
-/** Largest accepted image. iOS cannot draw bigger ones. */
+/** Largest image to open or save. iOS cannot draw bigger ones. */
 export const MAX_IMAGE_MEGAPIXELS = 16;
+const PIXELS_PER_MEGAPIXEL = 1_000_000;
+export const MAX_IMAGE_PIXELS = MAX_IMAGE_MEGAPIXELS * PIXELS_PER_MEGAPIXEL;

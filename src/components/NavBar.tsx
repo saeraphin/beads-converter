@@ -5,11 +5,13 @@ import {
   IconLibraryPhoto,
   IconPalette,
   IconPencil,
+  IconPrinter,
 } from "@tabler/icons-react";
 import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router";
 import { paths } from "../app/paths";
+import print from "../theme/print.module.css";
 import { safeArea } from "../theme/tokens";
 import { BeadsIcon } from "./BeadsIcon";
 import classes from "./NavBar.module.css";
@@ -19,6 +21,7 @@ const STEPS = [
   { path: paths.adjust, label: "nav.adjust", icon: IconAdjustmentsHorizontal },
   { path: paths.colors, label: "nav.colors", icon: IconPalette },
   { path: paths.edit, label: "nav.pattern", icon: BeadsIcon },
+  { path: paths.print, label: "nav.print", icon: IconPrinter },
 ] as const;
 
 interface NavBarProps {
@@ -45,7 +48,7 @@ export function NavBar({ children }: NavBarProps) {
   return (
     <Flex
       component="header"
-      className={classes.bar}
+      className={`${classes.bar} ${print.hidden}`}
       direction={{ base: "column-reverse", sm: "column" }}
       pos="sticky"
       top={{ base: "auto", sm: 0 }}

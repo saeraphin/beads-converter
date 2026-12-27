@@ -1,0 +1,20 @@
+/* Always light, whatever the theme. Lengths of the drawing are in millimetres. */
+.page {
+  --mantine-color-text: var(--mantine-color-black);
+  --mantine-color-dimmed: var(--mantine-color-gray-7);
+  --mantine-color-default-hover: var(--mantine-color-white);
+
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--mantine-color-black);
+  fill: currentColor;
+  font-family: var(--mantine-font-family);
+  print-color-adjust: exact;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.25;
+}

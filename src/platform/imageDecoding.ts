@@ -1,7 +1,5 @@
-import { imageFormats, MAX_IMAGE_MEGAPIXELS } from "../data/imageFormats";
+import { imageFormats, MAX_IMAGE_PIXELS } from "../data/imageFormats";
 import type { PixelImage } from "../domain/pixelImage";
-
-const PIXELS_PER_MEGAPIXEL = 1_000_000;
 
 export type ImageError = "unsupported" | "unreadable" | "tooLarge";
 
@@ -27,7 +25,7 @@ export async function decodeImage(file: Blob): Promise<DecodedImage> {
 
   try {
     const { width, height } = bitmap;
-    if (width * height > MAX_IMAGE_MEGAPIXELS * PIXELS_PER_MEGAPIXEL) return { error: "tooLarge" };
+    if (width * height > MAX_IMAGE_PIXELS) return { error: "tooLarge" };
     const canvas = document.createElement("canvas");
     canvas.width = width;
     canvas.height = height;

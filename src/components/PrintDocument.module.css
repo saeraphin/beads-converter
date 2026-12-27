@@ -1,0 +1,9 @@
+.sheet {
+  background: var(--mantine-color-white);
+}
+
+@media print {
+  .sheet:not(:last-child) {
+    break-after: page;
+  }
+}
