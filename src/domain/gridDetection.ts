@@ -45,8 +45,8 @@ const REFINE_RANGE = 0.04;
 const RELIABLE_REGULARITY = 0.2;
 /** Positions are rounded to half a pixel. */
 const OFFSET_PRECISION = 0.5;
-/** Keeps manual settings responsive. */
-const MAX_CELLS_PER_SIDE = 512;
+/** Keeps manual settings responsive, with margins around the largest set of boards. */
+const MAX_CELLS_PER_SIDE = 256;
 /** Images up to this size are taken as original, non-enlarged pixel art. */
 const MAX_ORIGINAL_SIZE = 128;
 
@@ -216,6 +216,52 @@ export function detectGrid(image: PixelImage, targetCells: number): GridDetectio
 /** Smallest cell that can be set by hand. */
 export function minCellSize(image: PixelImage): number {
   return Math.max(1, Math.max(image.width, image.height) / MAX_CELLS_PER_SIDE);
+}
+
+/** Part of a cell that the last grid line may move by, for one step of the cell size. */
+const MAX_STEP_DRIFT = 0.25;
+const MIN_CELL_SIZE_STEP = 0.01;
+const DECIMAL_BASE = 10;
+
+/**
+ * Smallest useful change of the cell size: 1, 0.1 or 0.01 pixel. A change adds up over
+ * all cells, so images with many small cells need a finer one.
+ */
+export function cellSizeStep(image: PixelImage, cellSize: number): number {
+  const cells = Math.max(image.width, image.height) / cellSize;
+  const largest = (cellSize * MAX_STEP_DRIFT) / cells;
+  const step = DECIMAL_BASE ** Math.floor(Math.log10(largest));
+  return Math.min(1, Math.max(MIN_CELL_SIZE_STEP, step));
+}
+
+interface SizeRange {
+  min: number;
+  max: number;
+}
+
+/**
+ * Place of a cell size on a slider, from 0 to 1. Equal moves multiply the size by the
+ * same amount, because small sizes need more precision.
+ */
+export function cellSizeToPosition(cellSize: number, { min, max }: SizeRange): number {
+  return Math.log(cellSize / min) / Math.log(max / min);
+}
+
+export function positionToCellSize(
+  position: number,
+  { min, max }: SizeRange,
+  step: number,
+): number {
+  const steps = Math.round((min * (max / min) ** position) / step);
+  return Math.min(max, Math.max(min, Number((steps * step).toFixed(2))));
+}
+
+/** Next multiple of `step` above or below a cell size. */
+export function stepCellSize(cellSize: number, step: number, direction: 1 | -1): number {
+  // Rounding hides the errors of decimal numbers, such as 0.1 + 0.2
+  const steps = Number((cellSize / step).toFixed(2));
+  const next = direction > 0 ? Math.floor(steps) + 1 : Math.ceil(steps) - 1;
+  return Number((next * step).toFixed(2));
 }
 
 /** Best grid position for a cell size chosen by the user. */

@@ -46,6 +46,8 @@ export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
           label={t("beadForm.color")}
           description={t("beadForm.colorHelp")}
           format="hex"
+          // Below the field, the picker would cover the save button on phones
+          popoverProps={{ position: "top-start" }}
           value={draft.hex}
           error={errorText("hex")}
           onChange={(hex) => change("hex", hex)}

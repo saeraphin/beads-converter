@@ -86,6 +86,7 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 - File, drag and drop, or paste; PNG, JPEG, WebP and GIF (first frame).
 - Mode choice: "Image" or "Pixel art".
 - Drawings are centered, or one row lower when that avoids a bump in the outline.
+- Cell size: a slider for the overall size, and buttons whose step depends on the image for the fine adjustment.
 - Transparent areas = empty slots. A solid background, or a transparency checkerboard painted in the image, is removed by default; an option keeps it.
 
 ### 5.2 Image mode
@@ -160,7 +161,7 @@ This is the heart of the project: pixel art is square, the board is not.
 - Mirror option.
 - Legend with symbol, name and number of beads per color, plus the total.
 - Image (PNG) cropped to the beads, on a white background: share menu on phones, download elsewhere.
-- Saving/reopening the pattern as JSON.
+- One creation or all of them can be exported to a JSON file, with images, settings, bead choices and custom beads. Importing never replaces anything: an identical creation is ignored, another version is added as a copy, and the user's own beads win over those of the file.
 
 ## 6. Out of scope for the first version
 

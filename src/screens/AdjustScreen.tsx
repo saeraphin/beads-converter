@@ -11,7 +11,7 @@ import { MoveControls } from "../components/MoveControls";
 import { NoPattern } from "./NoPattern";
 import { PlacementModePicker } from "../components/PlacementModePicker";
 import { Section } from "../components/Section";
-import { minCellSize } from "../domain/gridDetection";
+import { cellSizeStep, minCellSize } from "../domain/gridDetection";
 import { usePatternStore } from "../store/patternStore";
 
 const COLUMNS = { base: 1, sm: 2 };
@@ -70,6 +70,7 @@ export function AdjustScreen() {
             grid={settings.grid}
             minCellSize={minCellSize(image)}
             maxCellSize={Math.max(image.width, image.height)}
+            cellSizeStep={cellSizeStep(image, settings.grid.cellSize)}
             onCellSize={setCellSize}
             onGrid={(grid) => updateSettings({ grid })}
           />

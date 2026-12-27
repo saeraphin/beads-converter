@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { sampleCells } from "./cellSampling";
 import { colorDistance } from "./color";
-import { alignGrid, detectGrid } from "./gridDetection";
+import {
+  alignGrid,
+  cellSizeStep,
+  cellSizeToPosition,
+  positionToCellSize,
+  detectGrid,
+  stepCellSize,
+} from "./gridDetection";
 import type { PixelImage } from "./pixelImage";
 import { createRandom, degrade, fillEmpty, renderCells, sprite } from "./testing/images";
 
@@ -92,4 +99,29 @@ describe("degraded images", () => {
 it("aligns a cell size chosen by hand", () => {
   const image = renderCells(opaqueSprite, { cellSize: 20, paddingX: 7, paddingColor: "#ffffff" });
   expect(alignGrid(image, 20)).toEqual({ cellSize: 20, offsetX: 7, offsetY: 0 });
+});
+
+it.each([
+  [1265, 74, 1],
+  [320, 20, 0.1],
+  [700, 8, 0.01],
+  [4000, 8, 0.01],
+  [100, 90, 1],
+])("adjusts a %i pixel image with cells of %i by %f", (width, cellSize, step) => {
+  const image = { width, height: 10, data: new Uint8ClampedArray() };
+  expect(cellSizeStep(image, cellSize)).toBe(step);
+});
+
+it("steps to round cell sizes", () => {
+  expect(stepCellSize(74.11, 1, -1)).toBe(74);
+  expect(stepCellSize(74, 1, 1)).toBe(75);
+  expect(stepCellSize(0.3, 0.1, 1)).toBe(0.4);
+  expect(stepCellSize(20.07, 0.1, -1)).toBe(20);
+});
+
+it("places cell sizes on a slider", () => {
+  const range = { min: 2, max: 800 };
+  expect([0, 1].map((position) => positionToCellSize(position, range, 1))).toEqual([2, 800]);
+  expect(cellSizeToPosition(40, range)).toBeCloseTo(0.5);
+  expect(positionToCellSize(cellSizeToPosition(48.4, range), range, 0.1)).toBe(48.4);
 });

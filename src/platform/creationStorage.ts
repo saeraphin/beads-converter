@@ -20,7 +20,7 @@ const originalKey = (id: string) => `image:${id}`;
 const OPEN_CREATION_KEY = "beads-converter.open-creation";
 
 /** Files are stored as bytes: older versions of Safari lose blobs. */
-interface StoredFile {
+export interface StoredFile {
   type: string;
   bytes: ArrayBuffer;
 }
@@ -28,6 +28,12 @@ interface StoredFile {
 export interface OriginalImage {
   file: Blob;
   image: PixelImage;
+}
+
+/** A creation with its original image, as stored. */
+export interface StoredCreation {
+  record: CreationRecord;
+  original: StoredFile | null;
 }
 
 type Entry = [key: string, value: CreationRecord | StoredFile];
@@ -69,7 +75,8 @@ function toRecord({ pattern, ...details }: Creation): CreationRecord {
   };
 }
 
-async function fromRecord(record: unknown): Promise<Creation | null> {
+/** null when the record is damaged, or made for an unknown board. */
+export async function readRecord(record: unknown): Promise<Creation | null> {
   if (!isCreationRecord(record)) return null;
   const board = findBoard(record.boardId);
   const { image } = await decodeImage(new Blob([record.beads], { type: "image/png" }));
@@ -85,7 +92,7 @@ export async function loadCreations(): Promise<{ creations: Creation[]; unreadab
   const creationKeys = (await keys<string>(database)).filter((key) =>
     key.startsWith(CREATION_PREFIX),
   );
-  const loaded = await Promise.all((await getMany(creationKeys, database)).map(fromRecord));
+  const loaded = await Promise.all((await getMany(creationKeys, database)).map(readRecord));
   const creations = loaded.filter((creation) => creation !== null);
   return { creations, unreadable: loaded.length - creations.length };
 }
@@ -106,6 +113,36 @@ export async function writeCopy(creation: Creation, originalId: string): Promise
   const entries: Entry[] = [[creationKey(creation.id), toRecord(creation)]];
   if (original) entries.push([originalKey(creation.id), original]);
   await writeAll(entries);
+}
+
+/** Exact content of the storage. Rejects if a creation is missing. */
+export async function readStored(ids: readonly string[]): Promise<StoredCreation[]> {
+  const records = await getMany<CreationRecord>(ids.map(creationKey), database);
+  const originals = await getMany<StoredFile | undefined>(ids.map(originalKey), database);
+  return records.map((record, index) => {
+    if (!record) throw new Error(`Missing creation: ${ids[index]}`);
+    return { record, original: originals[index] ?? null };
+  });
+}
+
+/** Ids in use, including those of unreadable creations. */
+export async function listStoredIds(): Promise<string[]> {
+  return (await keys<string>(database)).flatMap((key) =>
+    key.startsWith(CREATION_PREFIX) ? [key.slice(CREATION_PREFIX.length)] : [],
+  );
+}
+
+/** Writes all creations or none. */
+export async function writeImported(
+  items: readonly { creation: Creation; original: StoredFile | null }[],
+): Promise<void> {
+  await writeAll(
+    items.flatMap(({ creation, original }) => {
+      const entries: Entry[] = [[creationKey(creation.id), toRecord(creation)]];
+      if (original) entries.push([originalKey(creation.id), original]);
+      return entries;
+    }),
+  );
 }
 
 export async function deleteCreation(id: string): Promise<void> {

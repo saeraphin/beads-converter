@@ -1,4 +1,13 @@
-import { Button, Checkbox, ColorSwatch, Container, createTheme, Paper, Title } from "@mantine/core";
+import {
+  Button,
+  Checkbox,
+  ColorSwatch,
+  Container,
+  createTheme,
+  Input,
+  Paper,
+  Title,
+} from "@mantine/core";
 import { colors, sizes } from "./tokens";
 
 /** Visual defaults. Components only override them when they really differ. */
@@ -14,6 +23,8 @@ export const theme = createTheme({
     ColorSwatch: ColorSwatch.extend({ defaultProps: { size: sizes.beadSwatch.md } }),
     // Containers only limit the width; the page already adds the padding
     Container: Container.extend({ defaultProps: { size: "md", p: 0, w: "100%" } }),
+    // 16 px text: Safari on iPhone zooms the page when a smaller field gets the focus
+    Input: Input.extend({ defaultProps: { size: "md" } }),
     Paper: Paper.extend({ defaultProps: { p: "md", shadow: "md", withBorder: true } }),
     Title: Title.extend({ defaultProps: { order: 1, size: "h2" } }),
   },

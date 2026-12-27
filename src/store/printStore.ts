@@ -17,18 +17,12 @@ import type { BeadColor, Board, Pattern } from "../domain/types";
 import { drawPicture } from "../platform/pictureDrawing";
 import { printPage } from "../platform/printing";
 import { loadPrintSettings, savePrintSettings } from "../platform/printSettingsStorage";
-import { canShareFile, createFileUrl, releaseFileUrl, shareFile } from "../platform/sharing";
-
-interface SavedPicture {
-  file: File;
-  url: string;
-  canShare: boolean;
-}
+import { prepareFile, releaseFile, shareFile, type SavedFile } from "../platform/sharing";
 
 interface PrintState {
   settings: PrintSettings;
   /** Image ready to be saved. null while it is drawn, or without beads. */
-  picture: SavedPicture | null;
+  picture: SavedFile | null;
   pictureError: "drawing" | "sharing" | null;
   change: (changes: Partial<Omit<PrintSettings, "version" | "correction">>) => void;
   /** Takes the ruler of the last print into account. False when the length is not plausible. */
@@ -57,7 +51,7 @@ export const usePrintStore = create<PrintState>()((set, get) => {
   const clearPicture = () => {
     latestDrawing++;
     const { picture } = get();
-    if (picture) releaseFileUrl(picture.url);
+    if (picture) releaseFile(picture);
     set({ picture: null, pictureError: null });
   };
 
@@ -102,7 +96,7 @@ export const usePrintStore = create<PrintState>()((set, get) => {
         const blob = await drawPicture(layout);
         if (drawing !== latestDrawing) return;
         const file = new File([blob], `${name}.png`, { type: blob.type });
-        set({ picture: { file, url: createFileUrl(file), canShare: canShareFile(file) } });
+        set({ picture: prepareFile(file) });
       } catch {
         if (drawing === latestDrawing) set({ pictureError: "drawing" });
       }

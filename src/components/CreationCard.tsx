@@ -1,4 +1,4 @@
-import { Button, Group, Modal, Paper, Stack, Text } from "@mantine/core";
+import { Button, Modal, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { Creation } from "../domain/creation";
@@ -6,11 +6,14 @@ import { ConfirmDialog } from "./ConfirmDialog";
 import { PatternThumbnail } from "./PatternThumbnail";
 import { RenameForm } from "./RenameForm";
 
+const ACTION_COLUMNS = 2;
+
 interface CreationCardProps {
   creation: Creation;
   onOpen: () => void;
   onRename: (name: string) => void;
   onDuplicate: () => void;
+  onExport: () => void;
   onDelete: () => void;
 }
 
@@ -20,6 +23,7 @@ export function CreationCard({
   onOpen,
   onRename,
   onDuplicate,
+  onExport,
   onDelete,
 }: CreationCardProps) {
   const { t } = useTranslation();
@@ -42,7 +46,7 @@ export function CreationCard({
         <Button aria-label={t("creations.openNamed", { name })} onClick={onOpen}>
           {t("creations.open")}
         </Button>
-        <Group gap="xs" justify="space-between">
+        <SimpleGrid cols={ACTION_COLUMNS} spacing="xs" verticalSpacing="xs">
           <Button
             size="compact-sm"
             variant="subtle"
@@ -62,13 +66,21 @@ export function CreationCard({
           <Button
             size="compact-sm"
             variant="subtle"
+            aria-label={t("creations.exportNamed", { name })}
+            onClick={onExport}
+          >
+            {t("creations.export")}
+          </Button>
+          <Button
+            size="compact-sm"
+            variant="subtle"
             color="red"
             aria-label={t("creations.deleteNamed", { name })}
             onClick={() => setDialog("delete")}
           >
             {t("creations.delete")}
           </Button>
-        </Group>
+        </SimpleGrid>
       </Stack>
 
       <Modal
