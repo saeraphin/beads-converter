@@ -20,8 +20,11 @@ also look at the result at phone and desktop widths, in light and dark mode.
 
 ## Language
 
-Everything in the repository is in English: code, comments, interface, docs,
+Everything in the repository is in English: code, comments, docs,
 commits.
+
+The interface is translated: a text added to `en.json` goes into every other locale
+file. Keep translations short, they must fit at 320 px.
 
 ## Architecture
 

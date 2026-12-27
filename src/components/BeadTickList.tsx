@@ -37,6 +37,7 @@ export function BeadTickList({ beads, onTick, onEdit }: BeadTickListProps) {
             }
           />
           <Button
+            flex="none"
             size="compact-sm"
             variant="subtle"
             aria-label={t("colors.editBead", { bead: beadDescription(t, bead) })}

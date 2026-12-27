@@ -34,7 +34,8 @@
     "blank": "Start with a blank board",
     "viewColors": "See the bead colors",
     "privacy": "Your images stay on your device. Nothing is ever uploaded.",
-    "continue": "Continue: {{name}}"
+    "continue": "Continue: {{name}}",
+    "language": "Language"
   },
   "adjust": {
     "title": "Adjust image",

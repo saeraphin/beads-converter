@@ -16,7 +16,7 @@ Audience: parents, children with an adult, and craft hobbyists. The tool will be
 - 100% static site: no server, no account, no API key.
 - Images are processed in the browser and never sent anywhere. No trackers.
 - Usable on phone, tablet and computer.
-- Interface in English first. Internationalization is in place from the start, with all texts in locale files.
+- Interface in English and French, with all texts in locale files. It follows the language of the browser, until another one is chosen on the home page.
 - Code, comments and documentation in English.
 - Project name distinct from the brand, with no official logo or artwork. Visible notice: "Unofficial tool, not affiliated with the maker of Aquabeads".
 - No licensed characters or artwork in the examples provided.

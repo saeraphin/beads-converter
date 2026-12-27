@@ -1,6 +1,6 @@
 # Beads Converter
 
-Turn images, photos and pixel art into water bead patterns. Free, open source and private: everything runs in your browser.
+Turn images, photos and pixel art into water bead patterns. Free, open source and private: everything runs in your browser. In English and French.
 
 **[Open the app](https://saeraphin.github.io/beads-converter/)**
 
