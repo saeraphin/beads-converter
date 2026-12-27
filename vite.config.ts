@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
-import { defineConfig, type Plugin } from "vite";
+import type { Plugin } from "vite";
 import { VitePWA, type ManifestOptions } from "vite-plugin-pwa";
+import { defineConfig } from "vitest/config";
 import en from "./src/i18n/locales/en.json" with { type: "json" };
 import { colors } from "./src/theme/tokens.ts";
 
@@ -50,4 +51,6 @@ export default defineConfig({
       manifest,
     }),
   ],
+  // Keeps the class names of the stylesheets, for the images written by src/docs
+  test: { css: { modules: { classNameStrategy: "non-scoped" } } },
 });

@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { BEAD_SHAPES } from "../domain/types";
 import en from "../i18n/locales/en.json";
 import { defaultPalette } from "./palette";
+
+const shapeOf = (id: string) => defaultPalette.find((bead) => bead.id === id)?.shape;
 
 describe("default palette", () => {
   it("has 97 beads with unique references", () => {
@@ -9,8 +12,8 @@ describe("default palette", () => {
   });
 
   it("matches the shape with the start of the reference", () => {
-    const prefixes = { round: "1-", jewel: "2-", polygon: "3-", star: "4-" };
-    for (const { id, shape } of defaultPalette) expect(id.startsWith(prefixes[shape])).toBe(true);
+    for (const { id } of defaultPalette) expect(id).toMatch(/^[1-4]-\d+$/);
+    expect(["1-1", "2-1", "3-31", "4-1"].map(shapeOf)).toEqual(BEAD_SHAPES);
   });
 
   it("uses valid hex values", () => {

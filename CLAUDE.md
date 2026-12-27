@@ -12,9 +12,10 @@ npm run format  # oxfmt, default settings
 npm run lint    # oxlint, warnings fail
 npm test
 npm run build   # type check + production build
+npm run docs    # rewrites BEADS.md and its images, after a palette or drawing change
 ```
 
-Run all four before every commit; CI does too. For interface changes,
+Run format, lint, test and build before every commit; CI does too. For interface changes,
 also look at the result at phone and desktop widths, in light and dark mode.
 
 ## Language
@@ -35,6 +36,7 @@ commits.
 | `src/components` | Reusable interface pieces                           | `domain`, `data`, `theme`, `i18n`, `app/paths` |
 | `src/screens`    | One component per route                             | the above, `store`, `components`               |
 | `src/app`        | Providers, routes, layout                           | everything                                     |
+| `src/docs`       | Writes `BEADS.md` and `docs/`; never in the app     | `domain`, `data`, `i18n`, `components`         |
 
 - `domain` and `data` never import React, Mantine, Zustand or browser globals.
 - Browser services that a native app would replace (files, storage, printing) live in
@@ -67,7 +69,8 @@ This rule is strict. It applies from the first draft, not as later cleanup.
   They must work in light and dark mode.
 - Hex values are allowed only for bead colors in `src/data/palette.ts`, drawing
   palettes in `src/data/drawingPalettes.ts`, survey results in
-  `src/data/colorSurvey.ts`, in tests, and in the icon artwork in `public/`.
+  `src/data/colorSurvey.ts`, in tests, in the icon artwork in `public/`,
+  and in the files written by `npm run docs`.
 - Prefer, in this order: an existing Mantine component, its style props, a CSS
   module next to the component. No inline `style`, except for values computed at
   runtime.

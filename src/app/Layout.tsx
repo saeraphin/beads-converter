@@ -53,7 +53,10 @@ export function Layout() {
           </Text>
         </Container>
       </Box>
-      <FinishDefs />
+      {/* Not hidden with CSS: browsers would then ignore the definitions */}
+      <Box component="svg" pos="absolute" w={0} h={0} aria-hidden>
+        <FinishDefs />
+      </Box>
       <ScrollRestoration />
     </Flex>
   );
