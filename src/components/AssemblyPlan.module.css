@@ -1,0 +1,18 @@
+/* Lengths are in millimetres. */
+.edge {
+  fill: none;
+  stroke: var(--mantine-color-text);
+  stroke-width: 1;
+}
+
+.badge {
+  fill: var(--mantine-color-white);
+  stroke: var(--mantine-color-text);
+  stroke-width: 1;
+}
+
+.number {
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: central;
+}

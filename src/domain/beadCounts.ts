@@ -16,3 +16,13 @@ export function countByBead<Bead extends BeadColor>(rows: (Bead | null)[][]): Be
   }
   return [...counts.values()].toSorted((a, b) => b.count - a.count);
 }
+
+/** #rrggbb of the bead in each slot. */
+export function beadColors(rows: (BeadColor | null)[][]): (string | null)[][] {
+  return rows.map((row) => row.map((bead) => bead?.hex ?? null));
+}
+
+/** Symbol of the bead in each slot. */
+export function beadSymbols(rows: (BeadColor | null)[][]): (string | null)[][] {
+  return rows.map((row) => row.map((bead) => bead?.symbol ?? null));
+}

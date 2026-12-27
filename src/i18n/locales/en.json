@@ -14,7 +14,8 @@
     "adjust": "Adjust",
     "colors": "Colors",
     "edit": "Edit",
-    "pattern": "Pattern"
+    "pattern": "Pattern",
+    "print": "Print"
   },
   "home": {
     "mode": "Image type",
@@ -129,6 +130,35 @@
     "beads_other": "{{count}} beads",
     "seams_one": "Includes {{count}} bead to add between boards, shown with a dashed outline.",
     "seams_other": "Includes {{count}} beads to add between boards, shown with a dashed outline."
+  },
+  "print": {
+    "title": "Print and share",
+    "empty": "There is no bead to print yet.",
+    "picture": "Image",
+    "pictureLabel": "Image of the pattern",
+    "symbols": "Show symbols",
+    "share": "Share image",
+    "download": "Download image",
+    "error": {
+      "drawing": "This browser could not create the image.",
+      "sharing": "The image could not be shared. Download it instead."
+    },
+    "realSize": "Real size print",
+    "realSizeHelp": "Slide the page under your board and place the beads. Print on A4 paper, at 100%.",
+    "mirror": "Mirror the pattern",
+    "print": "Print",
+    "measured": "Printed ruler length (mm)",
+    "measuredHelp": "Measure the ruler at the bottom of a printed page. If it is not {{length}} mm, enter its length to correct the next print.",
+    "measuredRefused": "With this length, the pattern would not fit the page. Check the measure and print at 100%.",
+    "correct": "Correct the scale",
+    "correction": "Corrected to {{correction, number(style: percent; maximumFractionDigits: 1)}}",
+    "resetCorrection": "Reset",
+    "ruler": "{{length}} mm.",
+    "scaleHelp": "Print at 100%, without fitting to page.",
+    "board": "Board {{number}} of {{count}}",
+    "plan": "Assembly plan",
+    "mirroredTitle": "{{title}} (mirrored)",
+    "entry": "{{count, number}} × {{bead}}"
   },
   "creations": {
     "title": "Creations",
