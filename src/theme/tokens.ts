@@ -17,9 +17,9 @@ export const colors = {
 };
 
 export const sizes = {
-  headerHeight: rem(56),
-  /** Bottom navigation, on phones only. */
-  bottomNavHeight: rem(62),
+  /** Full screen, even when the browser bars of a phone show or hide. */
+  page: "100dvh",
+  navIcon: rem(24),
   beadSwatch: { sm: rem(24), md: rem(44) },
   logo: rem(112),
   /** Longest side of the previews in the creations. */
@@ -28,6 +28,11 @@ export const sizes = {
   imagePreview: "60vh",
 };
 
-/** Distance from the bottom edge that clears the navigation and the phone's home indicator. */
-export const aboveBottomNav =
-  "calc(var(--app-shell-footer-offset, 0px) + env(safe-area-inset-bottom, 0px))";
+const SAFE_TOP = "env(safe-area-inset-top, 0px)";
+
+/** Screen edges covered by the notch or the home indicator of phones. */
+export const safeArea = {
+  top: SAFE_TOP,
+  topWithPadding: `calc(${SAFE_TOP} + var(--mantine-spacing-md))`,
+  bottom: "env(safe-area-inset-bottom, 0px)",
+};

@@ -1,7 +1,7 @@
 import { Stack, Text, Title } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { BillOfMaterials } from "../components/BillOfMaterials";
-import { NoPattern } from "../components/NoPattern";
+import { NoPattern } from "./NoPattern";
 import { PatternView } from "../components/PatternView";
 import { findBoard } from "../data/boards";
 import { countSlots, sizeMm } from "../domain/geometry";

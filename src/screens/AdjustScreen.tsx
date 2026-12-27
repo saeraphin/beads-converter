@@ -8,7 +8,7 @@ import { ColorCleanupControls } from "../components/ColorCleanupControls";
 import { GridControls } from "../components/GridControls";
 import { GridPreview } from "../components/GridPreview";
 import { MoveControls } from "../components/MoveControls";
-import { NoPattern } from "../components/NoPattern";
+import { NoPattern } from "./NoPattern";
 import { PlacementModePicker } from "../components/PlacementModePicker";
 import { Section } from "../components/Section";
 import { minCellSize } from "../domain/gridDetection";

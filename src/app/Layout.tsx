@@ -1,58 +1,41 @@
-import { AppShell, Box, Container, Group, Loader, Text } from "@mantine/core";
+import { Box, Container, Flex, Loader, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { Link, Outlet, ScrollRestoration, useLocation } from "react-router";
-import { NavLinks, type NavKey } from "../components/NavLinks";
+import { Outlet, ScrollRestoration, useLocation } from "react-router";
+import { NavBar } from "../components/NavBar";
 import { SaveStatus } from "../components/SaveStatus";
+import { UpdatePrompt } from "../components/UpdatePrompt";
 import { useCreationsStore } from "../store/creationsStore";
+import { safeArea, sizes } from "../theme/tokens";
 import { paths } from "./paths";
 
-const MAIN_NAV: readonly NavKey[] = ["home", "creations"];
-const PATTERN_STEPS: readonly NavKey[] = ["adjust", "colors", "edit"];
+const PATTERN_PATHS: readonly string[] = [paths.adjust, paths.colors, paths.edit];
 
 export function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
-  const inPatternSteps = PATTERN_STEPS.some((step) => paths[step] === pathname);
+  const isEditing = PATTERN_PATHS.includes(pathname);
 
+  const flush = useCreationsStore((state) => state.flush);
   const saveStatus = useCreationsStore((state) => state.saveStatus);
   // After a reload, the open pattern comes back from the creations
-  const reopening = useCreationsStore((state) => state.status === "loading") && inPatternSteps;
+  const reopening = useCreationsStore((state) => state.status === "loading") && isEditing;
 
   return (
-    <AppShell>
-      <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Text component={Link} to={paths.home} fw="bold" size="lg" c="inherit" td="none">
-            {t("app.name")}
-          </Text>
-          <Box component="nav" aria-label={t("nav.main")} visibleFrom="sm">
-            <NavLinks items={MAIN_NAV} />
-          </Box>
-        </Group>
-      </AppShell.Header>
-
-      <AppShell.Main>
+    // Same change of direction as in NavBar: it comes last on phones, first elsewhere
+    <Flex direction={{ base: "column-reverse", sm: "column" }} mih={sizes.page}>
+      <NavBar>
+        <UpdatePrompt beforeReload={flush} unsaved={saveStatus === "failed"} />
+      </NavBar>
+      <Box component="main" flex="auto" p="md" pt={{ base: safeArea.topWithPadding, sm: "md" }}>
         <Container>
-          {inPatternSteps && (
-            <Box component="nav" aria-label={t("nav.steps")} mb="lg">
-              <NavLinks items={PATTERN_STEPS} grow />
-            </Box>
-          )}
-          {inPatternSteps && saveStatus && <SaveStatus status={saveStatus} />}
+          {isEditing && saveStatus && <SaveStatus status={saveStatus} />}
           {reopening ? <Loader aria-label={t("common.loading")} /> : <Outlet />}
           <Text size="xs" c="dimmed" ta="center" mt="xl">
             {t("app.disclaimer")}
           </Text>
         </Container>
-      </AppShell.Main>
-
-      {/* No bottom padding: AppShell uses it for the home indicator */}
-      <AppShell.Footer hiddenFrom="sm" px="xs" pt="xs">
-        <nav aria-label={t("nav.main")}>
-          <NavLinks items={MAIN_NAV} grow />
-        </nav>
-      </AppShell.Footer>
+      </Box>
       <ScrollRestoration />
-    </AppShell>
+    </Flex>
   );
 }
