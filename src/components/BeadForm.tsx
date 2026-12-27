@@ -1,4 +1,13 @@
-import { Button, ColorInput, Group, NativeSelect, Stack, TextInput } from "@mantine/core";
+import {
+  Anchor,
+  Button,
+  ColorInput,
+  Group,
+  NativeSelect,
+  Stack,
+  Text,
+  TextInput,
+} from "@mantine/core";
 import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { checkBeadDraft, type BeadDraft, type BeadDraftErrors } from "../domain/beadPalette";
@@ -10,10 +19,12 @@ interface BeadFormProps {
   hasFixedType?: boolean;
   /** Restores or deletes the bead. */
   reset?: { label: string; onReset: () => void };
+  /** Page to suggest this color for the default list. */
+  correctionUrl?: (hex: string) => string;
   onSave: (draft: BeadDraft) => void;
 }
 
-export function BeadForm({ initial, hasFixedType, reset, onSave }: BeadFormProps) {
+export function BeadForm({ initial, hasFixedType, reset, correctionUrl, onSave }: BeadFormProps) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(initial);
   const [errors, setErrors] = useState<BeadDraftErrors>({});
@@ -72,6 +83,15 @@ export function BeadForm({ initial, hasFixedType, reset, onSave }: BeadFormProps
               }
             />
           </>
+        )}
+        {correctionUrl && (
+          <Text size="sm" c="dimmed">
+            <Anchor href={correctionUrl(draft.hex)} target="_blank" rel="noreferrer" inherit>
+              {t("beadForm.suggest")}
+            </Anchor>
+            <br />
+            {t("beadForm.suggestHelp")}
+          </Text>
         )}
         <Group justify="flex-end">
           {reset && (

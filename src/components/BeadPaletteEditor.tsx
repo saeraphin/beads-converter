@@ -1,6 +1,7 @@
 import { Accordion, Button, Group, Modal, Stack } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { beadCorrectionUrl } from "../data/feedback";
 import { groupBeads, type BeadDraft, type PaletteBead } from "../domain/beadPalette";
 import { beadColorName } from "../i18n";
 import { BeadForm } from "./BeadForm";
@@ -98,6 +99,9 @@ export function BeadPaletteEditor({
           <BeadForm
             initial={{ ...draftOf(edited), name: beadColorName(t, edited) }}
             hasFixedType={edited.origin !== "added"}
+            correctionUrl={
+              edited.origin === "added" ? undefined : (hex) => beadCorrectionUrl(edited.id, hex)
+            }
             reset={
               edited.origin === "default"
                 ? undefined

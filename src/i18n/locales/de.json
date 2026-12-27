@@ -370,7 +370,9 @@
       "noColor": "Gib eine Farbe ein, zum Beispiel #FF7A1A."
     },
     "shape": "Form",
-    "finish": "Oberfläche"
+    "finish": "Oberfläche",
+    "suggest": "Korrektur vorschlagen",
+    "suggestHelp": "Auf GitHub, mit kostenlosem Konto. Für die Liste aller."
   },
   "view": {
     "label": "Ansicht",

@@ -9,6 +9,8 @@ The forms below need a GitHub account, but no code.
 3. If you can, read the color in the middle of a bead with a color picker, away from reflections.
 4. **[Send the color](https://github.com/saeraphin/beads-converter/issues/new?template=bead-color.yml)** with the reference of the bead. References are in [BEADS.md](BEADS.md).
 
+In the app, "Suggest a correction" in the window of a bead opens the same form, with the reference filled in.
+
 To change it yourself, edit the line of the bead in `src/data/palette.ts`, set its source to `checked`, then update the list:
 
 ```bash
