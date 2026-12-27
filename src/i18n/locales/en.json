@@ -39,7 +39,7 @@
     "offsetX": "Horizontal offset",
     "offsetY": "Vertical offset",
     "cleanup": "Colors",
-    "removeBackground": "Remove the plain background",
+    "removeBackground": "Remove the background",
     "mergeThreshold": "Merge similar colors",
     "mergeHelp": "At 0, every original color is kept.",
     "colorCount_one": "{{count}} color",
@@ -86,7 +86,8 @@
     "approximate": "Colors are approximate: edit them to match your real beads.",
     "matches": "Matches",
     "matchesHelp": "Each color of the drawing gets the closest bead you own. Change any of them.",
-    "beadFor": "Bead for {{color}}",
+    "bead": "Bead",
+    "beadFor": "Bead for {{name}} ({{hex}})",
     "noBead": "No bead",
     "quality": {
       "close": "Close",
@@ -274,5 +275,72 @@
     "saved": "Saved",
     "failed": "Not saved",
     "failedHelp": "This browser refused to save the pattern: storage is full or blocked. Keep this page open, free some space, then make a change to try again."
+  },
+  "colorNames": {
+    "white": {
+      "light": "White",
+      "plain": "White",
+      "dark": "White"
+    },
+    "black": {
+      "light": "Black",
+      "plain": "Black",
+      "dark": "Black"
+    },
+    "gray": {
+      "light": "Light gray",
+      "plain": "Gray",
+      "dark": "Dark gray"
+    },
+    "red": {
+      "light": "Light red",
+      "plain": "Red",
+      "dark": "Dark red"
+    },
+    "orange": {
+      "light": "Light orange",
+      "plain": "Orange",
+      "dark": "Dark orange"
+    },
+    "yellow": {
+      "light": "Light yellow",
+      "plain": "Yellow",
+      "dark": "Dark yellow"
+    },
+    "green": {
+      "light": "Light green",
+      "plain": "Green",
+      "dark": "Dark green"
+    },
+    "blue": {
+      "light": "Light blue",
+      "plain": "Blue",
+      "dark": "Dark blue"
+    },
+    "purple": {
+      "light": "Light purple",
+      "plain": "Purple",
+      "dark": "Dark purple"
+    },
+    "pink": {
+      "light": "Light pink",
+      "plain": "Pink",
+      "dark": "Dark pink"
+    },
+    "brown": {
+      "light": "Light brown",
+      "plain": "Brown",
+      "dark": "Dark brown"
+    },
+    "beige": {
+      "light": "Light beige",
+      "plain": "Beige",
+      "dark": "Dark beige"
+    },
+    "turquoise": {
+      "light": "Light turquoise",
+      "plain": "Turquoise",
+      "dark": "Dark turquoise"
+    }
   }
 }

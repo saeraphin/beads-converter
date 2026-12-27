@@ -65,8 +65,8 @@ This rule is strict. It applies from the first draft, not as later cleanup.
 - Interface colors are Mantine color names (`c="dimmed"`) or CSS variables
   (`var(--mantine-color-default-border)`). Never hex, `rgb()` or CSS color names.
   They must work in light and dark mode.
-- Hex values are allowed only for bead colors in `src/data/palette.ts`, in tests,
-  and in the icon artwork in `public/`.
+- Hex values are allowed only for bead colors in `src/data/palette.ts`, survey results
+  in `src/data/colorSurvey.ts`, in tests, and in the icon artwork in `public/`.
 - Prefer, in this order: an existing Mantine component, its style props, a CSS
   module next to the component. No inline `style`, except for values computed at
   runtime.

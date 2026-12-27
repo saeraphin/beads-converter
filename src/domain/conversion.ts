@@ -1,4 +1,5 @@
 import { removeBackground, trimEmptyBorders, type CellGrid, type CellPosition } from "./cellGrid";
+import { clearCheckerboard } from "./checkerboard";
 import { sampleCells } from "./cellSampling";
 import { mergeSimilarColors } from "./colorMerging";
 import { detectGrid, type Grid } from "./gridDetection";
@@ -38,12 +39,12 @@ export function suggestSettings(
   board: Board,
   lossy: boolean,
 ): { settings: PixelArtSettings; gridReliable: boolean } {
-  const { grid, reliable } = detectGrid(image, board.longRowBeads);
+  const { grid, reliable } = detectGrid(clearCheckerboard(image), board.longRowBeads);
   return {
     gridReliable: reliable,
     settings: {
       grid,
-      removeBackground: false,
+      removeBackground: true,
       mergeThreshold: lossy ? LOSSY_MERGE_THRESHOLD : 0,
       mode: "merge",
       boards: null,
@@ -61,8 +62,9 @@ export interface Drawing {
 }
 
 export function extractDrawing(image: PixelImage, settings: PixelArtSettings): Drawing {
-  const sampled = sampleCells(image, settings.grid);
-  const cleaned = settings.removeBackground ? removeBackground(sampled) : sampled;
+  const cleaned = settings.removeBackground
+    ? removeBackground(sampleCells(clearCheckerboard(image), settings.grid))
+    : sampleCells(image, settings.grid);
   return trimEmptyBorders(mergeSimilarColors(cleaned, settings.mergeThreshold));
 }
 

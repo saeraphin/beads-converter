@@ -58,10 +58,33 @@ const FIT_SHORT_ROW: Record<PlacementMode, (colors: (string | null)[]) => (numbe
   balanced: (colors) => [null, ...balanceRow(colors)],
 };
 
+/**
+ * Full-width rows that stick out on one side of the drawing: without identical neighbors to
+ * merge, they keep all their beads, which shows as a bump in the outline.
+ */
+function countBumps(cells: CellGrid, firstRow: number, mode: PlacementMode): number {
+  return Array.from({ length: cells.rows }, (_row, row) => row).filter((row) => {
+    if (!isShortRow(firstRow + row)) return false;
+    const colors = rowColors(cells, row);
+    if (!colors[0] || !colors.at(-1)) return false;
+    const beads = FIT_SHORT_ROW[mode](colors).map((source) => source !== null && colors[source]);
+    return Boolean(beads[0]) !== Boolean(beads[cells.columns]);
+  }).length;
+}
+
+/** Board row of the first cells: centered, or one row lower if the outline is smoother. */
+function centeredRow(cells: CellGrid, boardRows: number, mode: PlacementMode): number {
+  const freeRows = boardRows - cells.rows;
+  const centered = Math.floor(freeRows / 2);
+  const lower = centered + 1;
+  if (freeRows < 1) return centered;
+  return countBumps(cells, lower, mode) < countBumps(cells, centered, mode) ? lower : centered;
+}
+
 export function placeCells(cells: CellGrid, board: Board, options: PlacementOptions): Placement {
   const { mode, boardsX, boardsY, shiftColumns, shiftRows } = options;
   const firstColumn = Math.floor((board.longRowBeads * boardsX - cells.columns) / 2) + shiftColumns;
-  const firstRow = Math.floor((board.rows * boardsY - cells.rows) / 2) + shiftRows;
+  const firstRow = centeredRow(cells, board.rows * boardsY, mode) + shiftRows;
   const indexOf = ({ row, column }: CellPosition) => row * cells.columns + column;
 
   const rows: (string | null)[][] = Array.from({ length: board.rows * boardsY }, () => []);

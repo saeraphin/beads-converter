@@ -15,6 +15,8 @@ export interface CellPosition {
 
 /** Perceived color difference under which a cell still belongs to the background. */
 const BACKGROUND_TOLERANCE = 0.04;
+/** Share of the border that a background fills. Below it, the drawing fills the image. */
+const MIN_BACKGROUND_SHARE = 0.5;
 
 export function cellAt(cells: CellGrid, row: number, column: number): string | null {
   if (row < 0 || row >= cells.rows || column < 0 || column >= cells.columns) return null;
@@ -42,14 +44,17 @@ export function countColors(
 
 /**
  * Empties the plain background connected to the borders.
- * Areas of the same color enclosed in the drawing are kept.
+ * Areas of the same color enclosed in the drawing are kept, and so are drawings that
+ * already have a transparent border or that a removal would empty.
  */
 export function removeBackground(cells: CellGrid): CellGrid {
   const isBorder = ({ row, column }: CellPosition) =>
     row === 0 || column === 0 || row === cells.rows - 1 || column === cells.columns - 1;
   const border = listCells(cells).filter(isBorder);
-  const background = countColors(border.map(({ color }) => color))[0]?.color;
-  if (!background) return cells;
+  if (border.some(({ color }) => color === null)) return cells;
+  const [mostFrequent] = countColors(border.map(({ color }) => color));
+  const background = mostFrequent?.color;
+  if (!background || mostFrequent.count < border.length * MIN_BACKGROUND_SHARE) return cells;
 
   const backgroundColors = new Set(
     [...new Set(cells.colors)].filter(
@@ -72,7 +77,7 @@ export function removeBackground(cells: CellGrid): CellGrid {
       { row, column: column + 1 },
     );
   }
-  return { ...cells, colors };
+  return colors.some(Boolean) ? { ...cells, colors } : cells;
 }
 
 /** Drops empty rows and columns around the drawing. */
