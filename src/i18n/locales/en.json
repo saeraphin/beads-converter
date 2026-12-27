@@ -45,18 +45,25 @@
     "size": "Drawing: {{columns}} × {{rows}} pixels",
     "mode": "Placement style",
     "modes": {
-      "pixels": {
-        "title": "True to pixels",
-        "text": "1 pixel = 1 bead. Every detail stays, but every other row shifts to the right. Also about 13% shorter."
-      },
       "balanced": {
         "title": "Balanced",
-        "text": "Even outlines: every other row skips repeated pixels, from the center if it is symmetric. The drawing is about 13% shorter."
+        "text": "Even outlines: every other row skips a repeated pixel, wherever it shows least."
       },
-      "proportions": {
-        "title": "True to proportions",
-        "text": "The shape is right, but some rows are doubled."
+      "centered": {
+        "title": "Centered",
+        "text": "Even outlines: every other row is adjusted in the middle of the drawing."
+      },
+      "pixels": {
+        "title": "True to pixels",
+        "text": "1 pixel = 1 bead. Every detail stays, but every other row shifts to the right."
       }
+    },
+    "shorter": "Bead rows are closer together than pixels, so drawings get about 13% shorter.",
+    "middle": "Middle pixel(s)",
+    "middleHelp": "For the Centered style. Spread turns 2 middle pixels into 3 on every other row, merge turns them into 1.",
+    "middleOptions": {
+      "spread": "Spread",
+      "merge": "Merge"
     },
     "boardCount_one": "{{count}} board ({{x}} × {{y}})",
     "boardCount_other": "{{count}} boards ({{x}} × {{y}})",
@@ -73,7 +80,8 @@
     "skipped_other": "{{count}} repeated pixels skipped to keep outlines even.",
     "lost_one": "{{count}} pixel has no bead",
     "lost_other": "{{count}} pixels have no bead",
-    "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards."
+    "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards.",
+    "lostSpread": "Merging the middle pixels also makes the drawing narrower."
   },
   "colors": {
     "title": "Bead colors",

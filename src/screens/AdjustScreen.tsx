@@ -6,6 +6,7 @@ import { BoardCountControls } from "../components/BoardCountControls";
 import { ColorCleanupControls } from "../components/ColorCleanupControls";
 import { GridControls } from "../components/GridControls";
 import { GridPreview } from "../components/GridPreview";
+import { MiddlePixelsControl } from "../components/MiddlePixelsControl";
 import { MoveControls } from "../components/MoveControls";
 import { NoPattern } from "../components/NoPattern";
 import { PlacementModePicker } from "../components/PlacementModePicker";
@@ -81,6 +82,9 @@ export function AdjustScreen() {
         {lostCells.length > 0 && (
           <Alert color="orange" title={t("adjust.lost", { count: lostCells.length })}>
             {t("adjust.lostHelp")}
+            {settings.mode === "centered" && settings.middlePixels === "spread" && (
+              <Text size="sm">{t("adjust.lostSpread")}</Text>
+            )}
           </Alert>
         )}
         <SimpleGrid cols={COLUMNS}>
@@ -90,7 +94,14 @@ export function AdjustScreen() {
             onChange={(boards) => updateSettings({ boards })}
           />
           <MoveControls shift={settings} onChange={updateSettings} />
+          <MiddlePixelsControl
+            value={settings.middlePixels}
+            onChange={(middlePixels) => updateSettings({ middlePixels })}
+          />
         </SimpleGrid>
+        <Text size="sm" c="dimmed">
+          {t("adjust.shorter")}
+        </Text>
         <PlacementModePicker
           value={settings.mode}
           conversions={conversions}

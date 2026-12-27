@@ -137,10 +137,11 @@ This is the heart of the project: pixel art is square, the board is not.
 - **Image mode:** sample the color around the actual center of each bead, never on a square grid shifted afterwards. Proportions are then preserved.
 - **Vocabulary:** a "beadxel" is a pixel turned into a bead. Used as a wink in the interface; the app keeps its name.
 - **Pixel art mode, three options with a side-by-side preview:**
-  - _Balanced_ (default): like _True to pixels_, but short rows skip a repeated pixel. A symmetric row merges its two central pixels, so it stays symmetric; in other rows, each shape does the same if it is symmetric, or skips one pixel of its longest plain run (3 pixels or more). Outlines stay centered and no color is invented. Skipped pixels are counted.
-  - _True to pixels_: 1 pixel = 1 bead, every other row shifted. All details remain, but the pattern is about 13% shorter and vertical lines wobble.
-  - _True to proportions_: the drawing is resampled at the bead centers. The shape is right, but one-pixel details may change.
-- **Width:** up to 21 pixels, everything fits. At 22 pixels, the last pixel of short rows has no hole: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
+  - _Balanced_ (default): short rows skip a repeated pixel. A symmetric row merges its two central pixels, so it stays symmetric; in other rows, each shape does the same if it is symmetric, or skips one pixel of its longest plain run (3 pixels or more).
+  - _Centered_: short rows are always adjusted in the middle of the drawing, symmetric or not. "Middle pixel(s)" sets how. _Spread_ (default) turns 2 pixels into 3, or 1 into 2: every detail stays, but one board only fits 20 pixels. _Merge_ turns 2 identical pixels into 1, using the closest identical pair if the middle ones differ.
+  - _True to pixels_: 1 pixel = 1 bead, every other row shifted. All details remain, but vertical lines wobble.
+- In all three, no color is invented, skipped pixels are counted, and the pattern is about 13% shorter. A fourth option that resampled rows to keep proportions was dropped: doubled rows looked bad.
+- **Width:** in _True to pixels_, everything fits up to 21 pixels. At 22 pixels, the last pixel of short rows has no hole: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
 - **Several boards side by side:** each short row leaves a missing hole at the junction. Show these beads as "to add during assembly" and count them in the legend. Vertically, since 26 is even, the alternation continues unbroken.
 - **Editor:** fill uses a bead's 6 neighbors, not 4.
 

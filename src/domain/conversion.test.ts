@@ -6,7 +6,7 @@ import { mergeSimilarColors } from "./colorMerging";
 import { extractDrawing, placeDrawing, suggestSettings, type PixelArtSettings } from "./conversion";
 import { beadCenter, isSeamBead } from "./geometry";
 import { pureColors } from "./pattern";
-import type { PlacementMode } from "./placement";
+import type { MiddlePixels } from "./placement";
 import { createRandom, cellsFromText, fillEmpty, renderCells, sprite } from "./testing/images";
 
 const RED = "#d91e2a";
@@ -15,8 +15,6 @@ const solid = (columns: number, rows: number): CellGrid => ({
   rows,
   colors: Array<string>(columns * rows).fill(RED),
 });
-
-const span = (values: number[]) => Math.max(...values) - Math.min(...values);
 
 /** Converts "true to pixels" unless told otherwise. */
 function convert(cells: CellGrid, changes: Partial<PixelArtSettings> = {}) {
@@ -145,38 +143,46 @@ describe("balanced", () => {
   });
 });
 
-describe("true to proportions", () => {
-  const diameter = 20;
-  const circle: CellGrid = {
-    columns: diameter,
-    rows: diameter,
-    colors: Array.from({ length: diameter ** 2 }, (_cell, index) => {
-      const x = (index % diameter) + 0.5 - diameter / 2;
-      const y = Math.floor(index / diameter) + 0.5 - diameter / 2;
-      return Math.hypot(x, y) <= diameter / 2 ? RED : null;
-    }),
-  };
+const countBeads = (rows: (string | null)[][]) => rows.flat().filter(Boolean).length;
 
-  const sizeOnBoard = (mode: PlacementMode) => {
-    const { rows } = convert(circle, { mode }).pattern;
-    const centers = rows.flatMap((row, r) =>
-      row.flatMap((color, c) => (color ? [beadCenter(board, r, c)] : [])),
-    );
-    return { width: span(centers.map(({ x }) => x)), height: span(centers.map(({ y }) => y)) };
-  };
+const countLost = (columns: number, middlePixels: MiddlePixels) =>
+  convert(solid(columns, 26), { mode: "centered", middlePixels }).lostCells.length;
 
-  it("keeps a circle round, within one bead", () => {
-    const { width, height } = sizeOnBoard("proportions");
-    expect(Math.abs(width - height)).toBeLessThanOrEqual(board.beadDiameterMm);
+describe("centered", () => {
+  const mode = "centered";
+  // Different on each side, and different middle cells on some rows
+  const drawing = cellsFromText(
+    ["..kkkk..", ".kwyyyk.", "kywyyyyk", "kyykryyk", "kyyyyrrk", "kkkkkkkk"],
+    { k: "#1c1c1e", w: "#fafaf7", y: "#ffd21f", r: RED },
+  );
+
+  it("spreads: one more bead on every short row, nothing lost", () => {
+    const { pattern, lostCells, skippedCells } = convert(drawing, { mode });
+    expect([lostCells, skippedCells]).toEqual([[], 0]);
+    expect(countBeads(pattern.rows)).toBe(drawing.colors.filter(Boolean).length + 3);
   });
 
-  it("is what makes the difference: the other mode flattens it", () => {
-    const { width, height } = sizeOnBoard("pixels");
-    expect(width - height).toBeGreaterThan(board.beadDiameterMm);
+  it("merges: one less bead on every short row, counted as skipped", () => {
+    const { pattern, lostCells, skippedCells } = convert(drawing, { mode, middlePixels: "merge" });
+    expect([lostCells, skippedCells]).toEqual([[], 3]);
+    expect(countBeads(pattern.rows)).toBe(drawing.colors.filter(Boolean).length - 3);
   });
 
-  it("uses every cell row", () => {
-    expect(convert(solid(21, 20), { mode: "proportions" }).lostCells).toEqual([]);
+  it("keeps the outline centered on every row", () => {
+    for (const middlePixels of ["spread", "merge"] as const) {
+      const { rows } = convert(drawing, { mode, middlePixels }).pattern;
+      for (const row of rows) {
+        const shape = row.map(Boolean);
+        expect(shape).toEqual(shape.toReversed());
+      }
+    }
+  });
+
+  it("fits 20 columns when spreading, 22 when merging", () => {
+    expect(countLost(20, "spread")).toBe(0);
+    expect(countLost(21, "spread")).toBe(13);
+    expect(countLost(22, "spread")).toBe(2 * 13);
+    expect(countLost(22, "merge")).toBe(0);
   });
 });
 
