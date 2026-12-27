@@ -5,12 +5,13 @@ import { useTranslation } from "react-i18next";
 import { imageFormats } from "../data/imageFormats";
 
 interface ImageDropzoneProps {
+  title: string;
   loading: boolean;
   onFile: (file: File) => void;
 }
 
 /** Takes one image by click, drop or paste. The receiver checks the format. */
-export function ImageDropzone({ loading, onFile }: ImageDropzoneProps) {
+export function ImageDropzone({ title, loading, onFile }: ImageDropzoneProps) {
   const { t } = useTranslation();
   const handleFirst = (files: (File | null)[]) => {
     const [file] = files;
@@ -26,10 +27,10 @@ export function ImageDropzone({ loading, onFile }: ImageDropzoneProps) {
       loading={loading}
       onDrop={handleFirst}
       onReject={(rejections) => handleFirst(rejections.map(({ file }) => file))}
-      aria-label={t("home.dropTitle")}
+      aria-label={title}
     >
       <Text fw="bold" size="lg">
-        {t("home.dropTitle")}
+        {title}
       </Text>
       <Text size="sm" c="dimmed">
         {t("home.dropHint")}

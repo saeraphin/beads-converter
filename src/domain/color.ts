@@ -30,6 +30,15 @@ export function srgbToLinear(channel: number): number {
     : ((value + SRGB.offset) / (1 + SRGB.offset)) ** SRGB.gamma;
 }
 
+/** Encodes linear light (0 to 1) into one sRGB channel (0 to 255, rounded). */
+export function linearToSrgb(light: number): number {
+  const value =
+    light <= SRGB.linearLimit / SRGB.linearSlope
+      ? light * SRGB.linearSlope
+      : (1 + SRGB.offset) * light ** (1 / SRGB.gamma) - SRGB.offset;
+  return Math.round(value * MAX_CHANNEL);
+}
+
 export interface Rgb {
   red: number;
   green: number;

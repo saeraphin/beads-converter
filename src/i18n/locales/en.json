@@ -21,8 +21,15 @@
   "home": {
     "mode": "Image type",
     "pixelArt": "Pixel art",
-    "photo": "Photo (coming soon)",
-    "dropTitle": "Import pixel art",
+    "photo": "Image",
+    "dropTitle": {
+      "pixelArt": "Import pixel art",
+      "photo": "Import an image"
+    },
+    "modeHelp": {
+      "pixelArt": "Each pixel of the drawing becomes one bead.",
+      "photo": "Photos, drawings and logos, reduced to the size of the boards."
+    },
     "dropHint": "Choose a file, drop it here or paste it. PNG, JPEG, WebP or GIF.",
     "blank": "Start with a blank board",
     "viewColors": "See the bead colors",
@@ -92,6 +99,20 @@
     "removeEditsTitle": "Remove your edits?",
     "removeEditsText": "The drawing goes back to the converted image. Bead choices are kept.",
     "removeEditsConfirm": "Remove edits"
+  },
+  "photo": {
+    "framing": "Framing",
+    "frame": "Image under the boards",
+    "frameHelp": "Drag the image to move it, and pinch or use the slider to zoom. The arrow keys work too.",
+    "result": "Result",
+    "size": "Size",
+    "zoom": "Zoom",
+    "fill": "Fill the boards",
+    "whole": "Whole image",
+    "maxColors": "Maximum number of colors",
+    "maxColorsHelp": "Fewer colors give plainer areas, which are easier to make.",
+    "number": "{{value, number}}",
+    "backgroundHelp": "Empties the plain color that touches the edges."
   },
   "draw": {
     "title": "Draw",

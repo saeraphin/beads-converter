@@ -118,7 +118,7 @@ it("saves the last pattern before opening another one", async () => {
   await app.creations().open(first);
   expect(app.pattern().id).toBe(first);
   const saved = app.creations().creations.find(({ id }) => id === second)!;
-  expect(saved.source!.settings.shiftRows).toBe(2);
+  expect(saved.source).toMatchObject({ settings: { shiftRows: 2 } });
 });
 
 it("keeps the last of several quick changes", async () => {
@@ -129,7 +129,7 @@ it("keeps the last of several quick changes", async () => {
   }
   await app.creations().flush();
   const reloaded = await start();
-  expect(reloaded.pattern().source!.settings.shiftRows).toBe(3);
+  expect(reloaded.pattern().source).toMatchObject({ settings: { shiftRows: 3 } });
 });
 
 it("never claims a refused save succeeded, then saves the next one with its image", async () => {
@@ -173,8 +173,8 @@ it("renames, copies and deletes without touching the others", async () => {
   app.pattern().updateSettings({ shiftRows: 5 });
   await app.creations().flush();
   const saved = (id: string) => app.creations().creations.find((creation) => creation.id === id);
-  expect(saved(copy.id)!.source!.settings.shiftRows).toBe(5);
-  expect(saved(original)!.source!.settings.shiftRows).toBe(0);
+  expect(saved(copy.id)!.source).toMatchObject({ settings: { shiftRows: 5 } });
+  expect(saved(original)!.source).toMatchObject({ settings: { shiftRows: 0 } });
 
   await app.creations().remove(copy.id);
   expect(app.pattern().pattern).toBeNull();
@@ -251,7 +251,10 @@ describe("backup file", () => {
     expect(app.backup().report).toMatchObject({ added: 0, copies: 1 });
     const shifts = app
       .creations()
-      .creations.map(({ name, source }) => [name, source!.settings.shiftRows]);
+      .creations.map(({ name, source }) => [
+        name,
+        source && "shiftRows" in source.settings && source.settings.shiftRows,
+      ]);
     expect(new Map(shifts as [string, number][])).toEqual(
       new Map([
         ["cactus", 0],

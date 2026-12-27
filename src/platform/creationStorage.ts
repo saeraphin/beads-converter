@@ -5,6 +5,7 @@ import {
   isCreationRecord,
   type Creation,
   type CreationRecord,
+  type ImageKind,
 } from "../domain/creation";
 import { createPattern } from "../domain/pattern";
 import { imageToRows, patternToImage } from "../domain/patternImage";
@@ -152,11 +153,11 @@ export async function deleteCreation(id: string): Promise<void> {
 }
 
 /** null when the image is missing or cannot be read. */
-export async function loadOriginal(id: string): Promise<PixelImage | null> {
+export async function loadOriginal(id: string, kind: ImageKind): Promise<PixelImage | null> {
   try {
     const stored = await get<StoredFile>(originalKey(id), database);
     if (!stored) return null;
-    const { image } = await decodeImage(new Blob([stored.bytes], { type: stored.type }));
+    const { image } = await decodeImage(new Blob([stored.bytes], { type: stored.type }), kind);
     return image ?? null;
   } catch {
     return null;

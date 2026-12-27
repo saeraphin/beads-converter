@@ -92,3 +92,30 @@ it("never loses hand-made changes, unless asked", async () => {
   state().startBlank();
   expect(state().history.past).toEqual([]);
 });
+
+it("converts other images, keeps bead choices, and stops at the first edit", async () => {
+  vi.mocked(decodeImage).mockResolvedValue({
+    image: renderCells(sprite, { cellSize: 20, paddingX: 60, paddingColor: "#ffffff" }),
+    lossy: true,
+  });
+  const state = usePatternStore.getState;
+  await state().importImage(new Blob(), "photo");
+  expect(state().source).toMatchObject({ kind: "photo", settings: { maxColors: 12 } });
+  const converted = state().pattern!;
+  const [color] = converted.sourceColors.map(({ id }) => id) as [string];
+  state().checkColor(color, "blue");
+
+  state().updateSettings({ shiftRows: 1 });
+  expect(state().pattern!.rows).toBe(converted.rows);
+  state().updatePhoto({ maxColors: 2, boards: { boardsX: 2, boardsY: 1 } });
+  expect(state().pattern!.sourceColors).toHaveLength(2);
+  expect(state().pattern!.rows[0]).toHaveLength(44);
+  expect(state().pattern!.checkedColors).toEqual([color]);
+
+  const { rows } = state().pattern!;
+  state().draw(paintSlots(rows, [{ row: 0, col: 0 }], "#123456"));
+  state().updatePhoto({ maxColors: 3 });
+  expect(state().source).toMatchObject({ edited: true, settings: { maxColors: 2 } });
+  state().removeEdits();
+  expect(state().pattern!.rows).toBe(rows);
+});

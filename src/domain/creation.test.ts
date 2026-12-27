@@ -81,6 +81,14 @@ it("recognizes valid saved data only", () => {
   };
   expect(isCreationRecord(record)).toBe(true);
   expect(isCreationRecord({ ...record, source: null })).toBe(true);
+  const photoSettings = {
+    frame: { centerX: 0.5, centerY: 0.5, zoom: 1 },
+    boards: { boardsX: 1, boardsY: 1 },
+    maxColors: 12,
+    removeBackground: false,
+  };
+  const photo = { kind: "photo", settings: photoSettings };
+  expect(isCreationRecord({ ...record, source: photo })).toBe(true);
   expect(isCreationRecord({ ...record, checkedColors: ["#000000"] })).toBe(true);
   const settings = { ...source.settings, mode: "pixels" };
   for (const changes of [
@@ -91,6 +99,9 @@ it("recognizes valid saved data only", () => {
     { overrides: { "0,0": 3 } },
     { source: { ...source, settings } },
     { source: {} },
+    { source: { ...photo, settings: { ...photoSettings, maxColors: 0 } } },
+    { source: { ...photo, kind: "film" } },
+    { source: { ...source, kind: "photo" } },
     { beads: "png" },
   ]) {
     expect(isCreationRecord({ ...record, ...changes })).toBe(false);

@@ -6,6 +6,7 @@ import type { Grid } from "../domain/gridDetection";
 import type { PixelImage } from "../domain/pixelImage";
 import { sizes } from "../theme/tokens";
 import classes from "./GridPreview.module.css";
+import { toCanvas } from "./pixelCanvas";
 
 /** Resolution of the canvas, on its long side. CSS fits it into a square. */
 const CANVAS_LONG_SIDE = 1200;
@@ -90,12 +91,4 @@ export function GridPreview({ image, grid, lostCells, label }: GridPreviewProps)
       className={classes.canvas}
     />
   );
-}
-
-function toCanvas({ width, height, data }: PixelImage): HTMLCanvasElement {
-  const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  canvas.getContext("2d")?.putImageData(new ImageData(new Uint8ClampedArray(data), width), 0, 0);
-  return canvas;
 }
