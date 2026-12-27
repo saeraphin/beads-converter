@@ -12,14 +12,14 @@ const RADIUS_MM = (SIZE_MM - BEAD_GAP_MM) / 2;
 const VIEW_BOX = [-SIZE_MM / 2, -SIZE_MM / 2, SIZE_MM, SIZE_MM].join(" ");
 
 interface BeadIconProps {
-  bead: Pick<BeadColor, "hex" | "shape">;
+  bead: Pick<BeadColor, "hex" | "shape" | "finish">;
   /** Character of the bead on the pattern. */
   symbol?: string;
   size?: keyof typeof sizes.beadIcon;
 }
 
-/** A bead as it looks on the board: color, shape and symbol. */
-export function BeadIcon({ bead: { hex, shape }, symbol, size = "md" }: BeadIconProps) {
+/** A bead as it looks on the board: color, shape, finish and symbol. */
+export function BeadIcon({ bead: { hex, shape, finish }, symbol, size = "md" }: BeadIconProps) {
   const { t } = useTranslation();
   // Most beads are round: only the others are worth hearing
   const label = [symbol, shape !== "round" && t(`beadShapes.${shape}`)].filter(Boolean).join(", ");
@@ -32,7 +32,15 @@ export function BeadIcon({ bead: { hex, shape }, symbol, size = "md" }: BeadIcon
       flex="none"
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
-      <BeadMark hex={hex} shape={shape} symbol={symbol} x={0} y={0} radius={RADIUS_MM} />
+      <BeadMark
+        hex={hex}
+        shape={shape}
+        finish={finish}
+        symbol={symbol}
+        x={0}
+        y={0}
+        radius={RADIUS_MM}
+      />
     </Box>
   );
 }

@@ -7,19 +7,20 @@ import type { BeadColor } from "../domain/types";
  * - Ids are the maker's references, shape then number. The same number can be another
  *   color in another shape. Sets sold with a theme may contain other references.
  * - The maker publishes no color values. Those of most opaque beads were measured on the
- *   flat colors of the printed legend, the others on photos. So is black 1-16: its legend is
- *   a dark grey (#4A484B), lighter than dark brown, which would turn black outlines brown.
+ *   flat colors of the printed legend, the others on photos.
+ * - White, black, red 1-1, yellow 1-3 and blue 1-6 are set by hand instead, purer than
+ *   measured: drawings use pure colors, and the measured blue was the same as neon 1-46.
  * - Names are ours, in src/i18n/locales, under `beads`.
  *
  * At equal distance, the first bead of the list wins.
  */
 export const defaultPalette: readonly BeadColor[] = [
-  { id: "1-1", nameKey: "red", hex: "#E60813", shape: "round", finish: "opaque" },
+  { id: "1-1", nameKey: "red", hex: "#E8000B", shape: "round", finish: "opaque" },
   { id: "1-2", nameKey: "orange", hex: "#F3AA05", shape: "round", finish: "opaque" },
-  { id: "1-3", nameKey: "yellow", hex: "#FDE007", shape: "round", finish: "opaque" },
+  { id: "1-3", nameKey: "yellow", hex: "#FFDD00", shape: "round", finish: "opaque" },
   { id: "1-4", nameKey: "pink", hex: "#E789B0", shape: "round", finish: "opaque" },
   { id: "1-5", nameKey: "purple", hex: "#6F5FA7", shape: "round", finish: "opaque" },
-  { id: "1-6", nameKey: "blue", hex: "#0274BE", shape: "round", finish: "opaque" },
+  { id: "1-6", nameKey: "blue", hex: "#0066CC", shape: "round", finish: "opaque" },
   { id: "1-7", nameKey: "light_blue", hex: "#36BEF0", shape: "round", finish: "opaque" },
   { id: "1-8", nameKey: "light_green", hex: "#ACCB0D", shape: "round", finish: "opaque" },
   { id: "1-9", nameKey: "green", hex: "#04A042", shape: "round", finish: "opaque" },
@@ -27,9 +28,9 @@ export const defaultPalette: readonly BeadColor[] = [
   { id: "1-11", nameKey: "light_brown", hex: "#AD7B2D", shape: "round", finish: "opaque" },
   { id: "1-12", nameKey: "light_orange", hex: "#EFAD7E", shape: "round", finish: "opaque" },
   { id: "1-13", nameKey: "cream", hex: "#F5E88F", shape: "round", finish: "opaque" },
-  { id: "1-14", nameKey: "white", hex: "#F3F3F3", shape: "round", finish: "opaque" },
+  { id: "1-14", nameKey: "white", hex: "#FFFFFF", shape: "round", finish: "opaque" },
   { id: "1-15", nameKey: "grey", hex: "#9E9C9F", shape: "round", finish: "opaque" },
-  { id: "1-16", nameKey: "black", hex: "#33303A", shape: "round", finish: "opaque" },
+  { id: "1-16", nameKey: "black", hex: "#000000", shape: "round", finish: "opaque" },
   { id: "1-17", nameKey: "light_pink", hex: "#EEBCCE", shape: "round", finish: "opaque" },
   { id: "1-18", nameKey: "lavender", hex: "#B8BCDF", shape: "round", finish: "opaque" },
   { id: "1-19", nameKey: "sky_blue", hex: "#AFDBD9", shape: "round", finish: "opaque" },
@@ -85,7 +86,7 @@ export const defaultPalette: readonly BeadColor[] = [
   { id: "4-7", nameKey: "light_blue", hex: "#37BEF0", shape: "star", finish: "opaque" },
   { id: "4-11", nameKey: "light_brown", hex: "#B8843E", shape: "star", finish: "opaque" },
   { id: "4-13", nameKey: "cream", hex: "#FFFCC7", shape: "star", finish: "opaque" },
-  { id: "4-14", nameKey: "white", hex: "#F7F7F7", shape: "star", finish: "opaque" },
+  { id: "4-14", nameKey: "white", hex: "#FFFFFF", shape: "star", finish: "opaque" },
   { id: "4-17", nameKey: "light_pink", hex: "#EE87B4", shape: "star", finish: "opaque" },
   { id: "4-18", nameKey: "lavender", hex: "#AFC0DC", shape: "star", finish: "opaque" },
   { id: "4-19", nameKey: "sky_blue", hex: "#B4D5CD", shape: "star", finish: "opaque" },

@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import {
   BEAD_GAP_MM,
-  FACET_OPACITY,
   PICTURE_MARGIN_MM,
   PICTURE_PIXELS_PER_MM,
   SYMBOL_SIZE_MM,
@@ -92,7 +91,6 @@ export const usePrintStore = create<PrintState>()((set, get) => {
             marginMm: PICTURE_MARGIN_MM,
             beadGapMm: BEAD_GAP_MM,
             symbolSizeMm: SYMBOL_SIZE_MM,
-            facetOpacity: FACET_OPACITY,
           },
         );
       if (!layout) return;

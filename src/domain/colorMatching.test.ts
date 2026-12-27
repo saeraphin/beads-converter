@@ -7,7 +7,7 @@ import { beadsOnBoard, matchColors, matchQuality, rankBeads } from "./colorMatch
 import { checkColor, chooseBead, countBeads, countSeamBeads, createPattern } from "./pattern";
 import type { BeadColor, Pattern } from "./types";
 
-const [RED, PALE_RED, WHITE] = ["#e60813", "#d91e2a", "#fafaf7"];
+const [RED, PALE_RED, WHITE] = ["#e8000b", "#d91e2a", "#fafaf7"];
 
 const paletteWithout = (...ids: string[]) =>
   buildPalette(defaultPalette, setTicked(NO_PALETTE_CHANGES, ids, false));
@@ -64,10 +64,26 @@ describe("suggestions", () => {
   });
 
   it("prefers an opaque bead when the difference is invisible", () => {
-    const neonBlue = "#0275ba";
-    const pattern = createPattern(board, { boardsX: 1, boardsY: 1 }, [[neonBlue]]);
-    expect(convert(pattern).lineOf(neonBlue).bead!.id).toBe("1-6");
-    expect(convert(pattern, paletteWithout("1-6")).lineOf(neonBlue).bead!.id).toBe("1-46");
+    const opaque: BeadColor = { id: "a", hex: "#0274be", shape: "round", finish: "opaque" };
+    const neon: BeadColor = { id: "b", hex: "#0275ba", shape: "round", finish: "neon" };
+    const pattern = createPattern(board, { boardsX: 1, boardsY: 1 }, [[neon.hex]]);
+    const suggested = (beads: BeadColor[]) =>
+      convert(pattern, buildPalette(beads, NO_PALETTE_CHANGES)).lineOf(neon.hex).bead!.id;
+    expect(suggested([neon, opaque])).toBe("a");
+    expect(suggested([neon])).toBe("b");
+  });
+
+  it.each([
+    ["#ffffff", "1-14"],
+    ["#f0f0f0", "1-14"],
+    ["#000000", "1-16"],
+    ["#1c1c1e", "1-16"],
+    ["#ff0000", "1-1"],
+    ["#ffff00", "1-3"],
+    ["#0000ff", "1-6"],
+  ])("gives %s the plain bead %s", (hex, id) => {
+    const pattern = createPattern(board, { boardsX: 1, boardsY: 1 }, [[hex]]);
+    expect(convert(pattern).lineOf(hex).bead!.id).toBe(id);
   });
 
   it("flags colors that share a bead and suggests a free, ticked, round one", () => {

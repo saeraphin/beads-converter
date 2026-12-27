@@ -18,7 +18,7 @@ export function PrintedBoard({ board, area, ...dots }: PrintedBoardProps) {
   const left = (area.width - sizeMm(board).width) / 2;
   return (
     <g transform={`translate(${left + radius} ${radius})`}>
-      <BeadDots board={board} {...dots} />
+      <BeadDots plain board={board} {...dots} />
     </g>
   );
 }

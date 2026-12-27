@@ -61,9 +61,11 @@ Check during the first print test: 108.3 mm between the centers of the first and
 
 The 97 beads sold in refills, with the maker's references: 44 round, 8 jewel (faceted), 13 polygon and 32 star beads, in up to five finishes (opaque, neon, shiny, watercolor, transparent). References start with the shape: 1-14 is round, 4-14 is a star. The same number can be another color in another shape.
 
-The maker publishes no color values: they were measured on the printed legend, or on photos when there is none. They are estimates, and every bead can be edited.
+The maker publishes no color values: they were measured on the printed legend, or on photos when there is none. White, black and the basic red, yellow and blue were then made purer by hand, closer to what drawings use. They are estimates, and every bead can be edited.
 
 Only round beads are suggested. The other shapes are chosen by hand.
+
+On screen and in saved images, each finish has its own look: a glow for neon, a reflection for shiny, swirls for watercolor, a lit center for transparent. On paper, beads are flat to save ink, and the list names the finish.
 
 The list lives in `src/data/palette.ts`, and the names in `src/i18n/locales/en.json`.
 
@@ -206,7 +208,3 @@ Stop after each step for validation.
 4. **Editor**: edits, undo/redo, palettes, then gestures and keyboard. Moved before Image: every conversion needs a few retouches.
 5. **Image**: framing and conversion, then main colors, light settings and isolated beads.
 6. **Publication**: README with screenshots, license, guide for proposing a palette or a board.
-
-Ideas for later steps, to be specified:
-
-- **Finishes on screen**: neon, shiny, watercolor and transparent beads are only told apart by their name.
