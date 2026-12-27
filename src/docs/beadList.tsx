@@ -109,7 +109,8 @@ function shapeSection(shape: BeadShape): string {
     `\`${bead.hex}\``,
     colorSources.get(bead.id)!,
   ]);
-  const headers = ["", "Name", "Reference", "Finish", "Color", "Source"];
+  // The first title keeps the column as wide as the images on phones
+  const headers = ["Bead", "Name", "Reference", "Finish", "Color", "Source"];
   return `## ${t(`beadShapes.${shape}`)} (${lines.length})\n\n${markdownTable(headers, lines)}`;
 }
 

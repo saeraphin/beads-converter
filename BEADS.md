@@ -17,7 +17,7 @@ Unofficial list, not affiliated with the maker of Aquabeads.
 
 ## Round (44)
 
-|                                        | Name         | Reference | Finish      | Color     | Source   |
+| Bead                                   | Name         | Reference | Finish      | Color     | Source   |
 | -------------------------------------- | ------------ | --------- | ----------- | --------- | -------- |
 | <img src="docs/beads/1-1.svg" alt="">  | Red          | 1-1       | Opaque      | `#E8000B` | adjusted |
 | <img src="docs/beads/1-2.svg" alt="">  | Orange       | 1-2       | Opaque      | `#F3AA05` | legend   |
@@ -66,7 +66,7 @@ Unofficial list, not affiliated with the maker of Aquabeads.
 
 ## Jewel (8)
 
-|                                       | Name   | Reference | Finish      | Color     | Source |
+| Bead                                  | Name   | Reference | Finish      | Color     | Source |
 | ------------------------------------- | ------ | --------- | ----------- | --------- | ------ |
 | <img src="docs/beads/2-1.svg" alt=""> | Red    | 2-1       | Transparent | `#E82A16` | photo  |
 | <img src="docs/beads/2-2.svg" alt=""> | Orange | 2-2       | Transparent | `#F39909` | photo  |
@@ -79,7 +79,7 @@ Unofficial list, not affiliated with the maker of Aquabeads.
 
 ## Polygon (13)
 
-|                                        | Name       | Reference | Finish      | Color     | Source |
+| Bead                                   | Name       | Reference | Finish      | Color     | Source |
 | -------------------------------------- | ---------- | --------- | ----------- | --------- | ------ |
 | <img src="docs/beads/3-21.svg" alt=""> | Red        | 3-21      | Shiny       | `#C04345` | photo  |
 | <img src="docs/beads/3-23.svg" alt=""> | Purple     | 3-23      | Shiny       | `#504576` | photo  |
@@ -97,7 +97,7 @@ Unofficial list, not affiliated with the maker of Aquabeads.
 
 ## Star (32)
 
-|                                        | Name         | Reference | Finish      | Color     | Source   |
+| Bead                                   | Name         | Reference | Finish      | Color     | Source   |
 | -------------------------------------- | ------------ | --------- | ----------- | --------- | -------- |
 | <img src="docs/beads/4-1.svg" alt="">  | Red          | 4-1       | Opaque      | `#E70012` | legend   |
 | <img src="docs/beads/4-2.svg" alt="">  | Orange       | 4-2       | Opaque      | `#E8960E` | legend   |
