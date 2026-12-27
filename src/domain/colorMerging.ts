@@ -1,5 +1,5 @@
 import { countColors, type CellGrid } from "./cellGrid";
-import { oklabDistance, toOklab } from "./color";
+import { perceptualDistance, toPerceptual } from "./color";
 import type { Triplet } from "./oklabMatrices";
 
 interface KeptColor {
@@ -12,7 +12,7 @@ interface KeptColor {
 const NEIGHBOR_STEPS = [-1, 0, 1];
 
 /**
- * Colors sorted into cubes of OKLab space, `reach` wide. Similar colors are then
+ * Colors sorted into cubes of perceptual space, `reach` wide. Similar colors are then
  * in the same cube or next to it, which avoids comparing every pair.
  */
 class ColorIndex {
@@ -37,7 +37,7 @@ class ColorIndex {
         for (const dz of NEIGHBOR_STEPS) {
           for (const kept of this.cubes.get([x + dx, y + dy, z + dz].join()) ?? []) {
             if (first && first.rank < kept.rank) break;
-            if (oklabDistance(kept.lab, lab) <= this.reach) first = kept;
+            if (perceptualDistance(kept.lab, lab) <= this.reach) first = kept;
           }
         }
       }
@@ -53,7 +53,7 @@ class ColorIndex {
 
 /**
  * Replaces near-identical colors with the most frequent one.
- * `threshold` is an OKLab distance; 0 keeps every color untouched.
+ * `threshold` is a perceived distance; 0 keeps every color untouched.
  */
 export function mergeSimilarColors(cells: CellGrid, threshold: number): CellGrid {
   if (threshold <= 0) return cells;
@@ -62,7 +62,7 @@ export function mergeSimilarColors(cells: CellGrid, threshold: number): CellGrid
   const replacements = new Map<string, string>();
   for (const { color } of countColors(cells.colors)) {
     if (!color) continue;
-    const lab = toOklab(color);
+    const lab = toPerceptual(color);
     const similar = kept.findSimilar(lab);
     if (!similar) kept.add(color, lab);
     replacements.set(color, similar ?? color);

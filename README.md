@@ -3,10 +3,14 @@
 Turn images and pixel art into water bead patterns, on a staggered board.
 Free, open source, and private: everything runs in your browser.
 
+**[Open the app](https://saeraphin.github.io/beads-converter/)**
+
 > Unofficial tool, not affiliated with the maker of Aquabeads.
 
-**Status:** foundation only. You can open a blank board and browse the bead
-colors. Image import comes next; see [BRIEF.md](BRIEF.md) for the roadmap.
+**Status:** you can import pixel art, match its colors with your beads, save
+patterns on your device, print them at real size and share them as images.
+Photos and bead by bead editing come later; see [BRIEF.md](BRIEF.md) for the
+roadmap.
 
 ## Development
 

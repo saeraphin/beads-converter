@@ -1,7 +1,7 @@
 import { Input, Slider, Stack, Switch, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 
-/** Beyond this OKLab distance, clearly different colors would merge. */
+/** Beyond this perceived distance, clearly different colors would merge. */
 const MAX_THRESHOLD = 0.2;
 const THRESHOLD_STEP = 0.01;
 const FULL_PERCENT = 100;

@@ -53,6 +53,16 @@ describe("suggestions", () => {
     expect(lineOf(PALE_RED).alternative!.id).toBe(ranking[2]);
   });
 
+  it("does not call the black bead far from pure black", () => {
+    const [closest] = rankBeads("#000000", paletteWithout());
+    expect(closest!.bead.id).toBe("black");
+    expect(matchQuality(closest!.distance)).toBe("approximate");
+  });
+
+  it("keeps the hue of a reddish brown", () => {
+    expect(rankBeads("#af5a35", paletteWithout())[0]!.bead.id).toBe("dark_orange");
+  });
+
   it("grades differences", () => {
     expect([0, 0.08, 0.3].map(matchQuality)).toEqual(["close", "approximate", "far"]);
   });

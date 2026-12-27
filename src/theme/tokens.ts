@@ -26,8 +26,8 @@ export const sizes = {
   thumbnail: rem(120),
   /** Fixed, so that the page does not jump while the image is drawn. */
   picture: rem(320),
-  /** Leaves room for the controls on small screens. */
-  imagePreview: "60vh",
+  /** Largest side of the square around the imported image. */
+  imagePreview: rem(480),
 };
 
 const SAFE_TOP = "env(safe-area-inset-top, 0px)";

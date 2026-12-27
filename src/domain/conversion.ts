@@ -10,7 +10,7 @@ import type { Board, Pattern } from "./types";
 export interface PixelArtSettings {
   grid: Grid;
   removeBackground: boolean;
-  /** OKLab distance under which colors are merged; 0 = keep all. */
+  /** Perceived distance under which colors are merged; 0 = keep all. */
   mergeThreshold: number;
   mode: PlacementMode;
   /** null = as many as needed. */
