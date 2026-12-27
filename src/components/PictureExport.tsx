@@ -1,4 +1,4 @@
-import { Alert, Center, Image, Loader, SegmentedControl, Switch } from "@mantine/core";
+import { Alert, Center, Image, Loader, SegmentedControl, Stack, Switch, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import type { PrintSettings } from "../domain/printSettings";
 import { sizes } from "../theme/tokens";
@@ -42,12 +42,19 @@ export function PictureExport({ settings, picture, error, onChange, onShare }: P
         {!picture && !error && <Loader aria-label={t("common.loading")} />}
       </Center>
       {picture && (
-        <FileActions
-          file={picture}
-          shareLabel={t("print.share")}
-          downloadLabel={t("print.download")}
-          onShare={onShare}
-        />
+        <Stack gap="xs">
+          <FileActions
+            file={picture}
+            shareLabel={t("print.share")}
+            downloadLabel={t("print.download")}
+            onShare={onShare}
+          />
+          {picture.canShare && (
+            <Text size="sm" c="dimmed">
+              {t("print.shareHelp")}
+            </Text>
+          )}
+        </Stack>
       )}
     </Section>
   );

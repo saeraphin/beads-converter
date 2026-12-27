@@ -1,11 +1,10 @@
-import { Input, Slider, Stack, Switch, Text } from "@mantine/core";
+import { Stack, Switch, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
+import { LabeledSlider } from "./LabeledSlider";
 
 /** Beyond this perceived distance, clearly different colors would merge. */
 const MAX_THRESHOLD = 0.2;
 const THRESHOLD_STEP = 0.01;
-const FULL_PERCENT = 100;
-const toPercent = (threshold: number) => Math.round((threshold / MAX_THRESHOLD) * FULL_PERCENT);
 
 interface ColorCleanupControlsProps {
   removeBackground: boolean;
@@ -30,17 +29,15 @@ export function ColorCleanupControls({
         checked={removeBackground}
         onChange={(event) => onRemoveBackground(event.currentTarget.checked)}
       />
-      <Input.Wrapper label={t("adjust.mergeThreshold")} description={t("adjust.mergeHelp")}>
-        <Slider
-          mt="xs"
-          value={mergeThreshold}
-          max={MAX_THRESHOLD}
-          step={THRESHOLD_STEP}
-          label={toPercent}
-          onChange={onMergeThreshold}
-          thumbLabel={t("adjust.mergeThreshold")}
-        />
-      </Input.Wrapper>
+      <LabeledSlider
+        label={t("adjust.mergeThreshold")}
+        description={t("adjust.mergeHelp")}
+        value={mergeThreshold}
+        valueText={t("adjust.percent", { value: mergeThreshold / MAX_THRESHOLD })}
+        max={MAX_THRESHOLD}
+        step={THRESHOLD_STEP}
+        onChange={onMergeThreshold}
+      />
       <Text size="sm">{t("adjust.colorCount", { count: colorCount })}</Text>
     </Stack>
   );

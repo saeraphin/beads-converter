@@ -1,4 +1,5 @@
 import { Group, Radio, SimpleGrid, Stack, Text } from "@mantine/core";
+import { useDeferredValue } from "react";
 import { useTranslation } from "react-i18next";
 import type { Conversion } from "../domain/conversion";
 import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
@@ -15,6 +16,8 @@ interface PlacementModePickerProps {
 /** All placement modes side by side, each with its result. */
 export function PlacementModePicker({ value, conversions, onChange }: PlacementModePickerProps) {
   const { t } = useTranslation();
+  // Drawing many boards is slow: a slider being moved comes first
+  const previews = useDeferredValue(conversions);
   return (
     <Radio.Group
       value={value}
@@ -34,7 +37,7 @@ export function PlacementModePicker({ value, conversions, onChange }: PlacementM
                   </Text>
                 </div>
               </Group>
-              <PatternBoard pattern={conversions[mode].pattern} />
+              <PatternBoard pattern={previews[mode].pattern} />
             </Stack>
           </Radio.Card>
         ))}
