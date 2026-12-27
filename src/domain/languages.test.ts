@@ -8,6 +8,8 @@ it.each([
   [["en-US", "fr"], "en"],
   [["ja-JP"], "en"],
   [["fry"], "en"],
+  [["pt-BR"], "pt"],
+  [["zh-CN", "de-AT"], "de"],
   [[], "en"],
 ])("picks a language for %j: %s", (preferred, language) => {
   expect(pickLanguage(preferred)).toBe(language);

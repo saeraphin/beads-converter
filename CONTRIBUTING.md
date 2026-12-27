@@ -32,12 +32,14 @@ Measuring across the whole board makes the error on each bead very small. Boards
 
 ## Translate the app
 
-1. Copy `src/i18n/locales/en.json`, name it after your language, such as `it.json`, and translate the texts.
+1. Copy `src/i18n/locales/en.json`, name it after your language, such as `nl.json`, and translate the texts.
 2. Keep the texts short, above all in `nav`, `draw.tools` and `view`: they must fit on a small phone. Leave what is between `{{` and `}}` as it is.
 3. Add the language to `src/domain/languages.ts` and `src/i18n/index.ts`.
 4. Open a pull request. `npm test` finds missing texts.
 
 The app follows the language of the browser, and the menu on the home page changes it.
+
+The translations still need a review by native speakers. Corrections are welcome, even for one word.
 
 ## Report a problem
 

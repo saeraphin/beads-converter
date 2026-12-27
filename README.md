@@ -1,6 +1,6 @@
-# Beads Converter
+# Beadxel Creator
 
-Turn images, photos and pixel art into water bead patterns. Free, open source and private: everything runs in your browser. In English and French.
+Turn images, photos and pixel art into water bead patterns. Free, open source and private: everything runs in your browser. In English, French, Spanish, German, Italian and Portuguese.
 
 **[Open the app](https://saeraphin.github.io/beads-converter/)**
 

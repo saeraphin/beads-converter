@@ -1,7 +1,7 @@
 {
   "app": {
-    "name": "Beads Converter",
-    "shortName": "Beads",
+    "name": "Beadxel Creator",
+    "shortName": "Beadxel",
     "tagline": "Changez vos pixels en beadxels.",
     "description": "Transformez images et pixel art en modèles de perles à eau.",
     "disclaimer": "Outil non officiel, sans lien avec le fabricant d’Aquabeads."
@@ -285,7 +285,7 @@
     "exportHelp": "Pour l’ouvrir plus tard, sur n’importe quel appareil : « Importer un fichier » sur cette page.",
     "share": "Partager",
     "download": "Télécharger",
-    "fileName": "beads-converter",
+    "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "Le fichier n’a pas pu être créé. Réessayez.",
       "sharing": "Le partage a échoué. Téléchargez plutôt le fichier.",

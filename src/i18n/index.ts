@@ -3,16 +3,31 @@ import { initReactI18next } from "react-i18next";
 import type { ColorName } from "../domain/colorNaming";
 import type { Language } from "../domain/languages";
 import type { BeadColor } from "../domain/types";
+import de from "./locales/de.json";
 import en from "./locales/en.json";
+import es from "./locales/es.json";
 import fr from "./locales/fr.json";
+import it from "./locales/it.json";
+import pt from "./locales/pt.json";
 
 /** To add a language, see CONTRIBUTING.md. */
 const resources: Record<Language, { translation: typeof en }> = {
   en: { translation: en },
   fr: { translation: fr },
+  es: { translation: es },
+  de: { translation: de },
+  it: { translation: it },
+  pt: { translation: pt },
 };
 
-export const languageNames: Record<Language, string> = { en: "English", fr: "Français" };
+export const languageNames: Record<Language, string> = {
+  en: "English",
+  fr: "Français",
+  es: "Español",
+  de: "Deutsch",
+  it: "Italiano",
+  pt: "Português",
+};
 
 declare module "i18next" {
   interface CustomTypeOptions {

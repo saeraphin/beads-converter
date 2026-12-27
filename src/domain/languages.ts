@@ -1,5 +1,5 @@
 /** Codes of the translated languages, in display order. The first one is the default. */
-export const LANGUAGES = ["en", "fr"] as const;
+export const LANGUAGES = ["en", "fr", "es", "de", "it", "pt"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 export function isLanguage(value: unknown): value is Language {

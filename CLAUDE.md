@@ -1,4 +1,7 @@
-# Beads Converter
+# Beadxel Creator
+
+The repository, its URL and the storage keys keep the first name, `beads-converter`:
+changing them would break installed apps and lose saved creations.
 
 Static PWA that turns images and pixel art into water bead patterns.
 Requirements and roadmap: [BRIEF.md](BRIEF.md). Work on one step at a time and

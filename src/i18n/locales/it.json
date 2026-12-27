@@ -1,0 +1,480 @@
+{
+  "app": {
+    "name": "Beadxel Creator",
+    "shortName": "Beadxel",
+    "tagline": "Trasforma i tuoi pixel in beadxel.",
+    "description": "Trasforma immagini e pixel art in schemi di perline ad acqua.",
+    "disclaimer": "Strumento non ufficiale, senza legami con il produttore di Aquabeads."
+  },
+  "nav": {
+    "main": "Navigazione principale",
+    "steps": "Fasi dello schema",
+    "home": "Home",
+    "creations": "Creazioni",
+    "adjust": "Regola",
+    "locked": "Bloccato",
+    "draw": "Disegno",
+    "colors": "Colori",
+    "edit": "Modifica",
+    "print": "Stampa"
+  },
+  "home": {
+    "mode": "Tipo di immagine",
+    "pixelArt": "Pixel art",
+    "photo": "Immagine",
+    "dropTitle": {
+      "pixelArt": "Importa una pixel art",
+      "photo": "Importa un’immagine"
+    },
+    "modeHelp": {
+      "pixelArt": "Ogni pixel del disegno diventa una perlina.",
+      "photo": "Foto, disegni e loghi, ridotti alla misura delle basi."
+    },
+    "dropHint": "Scegli, trascina o incolla un file PNG, JPEG, WebP o GIF.",
+    "blank": "Inizia da una base vuota",
+    "viewColors": "Vedi i colori delle perline",
+    "privacy": "Le tue immagini restano sul tuo dispositivo. Nulla viene inviato.",
+    "continue": "Continua: {{name}}",
+    "language": "Lingua"
+  },
+  "adjust": {
+    "title": "Regola l’immagine",
+    "noImage": "Questo schema non ha un’immagine da regolare.",
+    "kind": {
+      "pixelArt": "Convertita come pixel art.",
+      "photo": "Convertita come immagine."
+    },
+    "switchKind": {
+      "pixelArt": "Converti come immagine",
+      "photo": "Converti come pixel art"
+    },
+    "grid": "Griglia",
+    "gridHelp": "Ogni cella diventa una perlina. Le linee devono seguire i pixel del disegno.",
+    "gridUnreliable": "Nessuna griglia chiara trovata. Regola la misura delle celle finché le linee seguono il disegno. Se è una foto o un logo, convertilo come immagine.",
+    "gridLabel": "Immagine importata con la sua griglia",
+    "cellSize": "Misura delle celle",
+    "cellSizeHelp": "I pulsanti regolano con precisione.",
+    "smaller": "Celle più piccole",
+    "larger": "Celle più grandi",
+    "pixels": "{{value, number(maximumFractionDigits: 2)}} px",
+    "percent": "{{value, number(style: percent; maximumFractionDigits: 0)}}",
+    "offsetX": "Spostamento orizzontale",
+    "offsetY": "Spostamento verticale",
+    "cleanup": "Colori",
+    "removeBackground": "Togli lo sfondo",
+    "mergeThreshold": "Unisci i colori simili",
+    "mergeHelp": "Con 0 restano tutti i colori.",
+    "colorCount_one": "{{count}} colore",
+    "colorCount_other": "{{count}} colori",
+    "placement": "Posizione",
+    "size": "Disegno: {{columns}} × {{rows}} pixel",
+    "mode": "Stile di posizionamento",
+    "modes": {
+      "merge": {
+        "title": "Centro unito",
+        "text": "Una riga su due, i 2 pixel centrali fanno 1 perlina."
+      },
+      "spread": {
+        "title": "Centro allargato",
+        "text": "Una riga su due, i 2 pixel centrali fanno 3 perline. Nessun pixel viene saltato."
+      },
+      "balanced": {
+        "title": "Equilibrato",
+        "text": "Una riga su due salta un pixel ripetuto, dove si nota meno."
+      }
+    },
+    "shorter": "Le righe di perline sono più vicine dei pixel: il disegno perde circa il 13% in altezza.",
+    "boardCount_one": "{{count}} base ({{x}} × {{y}})",
+    "boardCount_other": "{{count}} basi ({{x}} × {{y}})",
+    "autoBoards": "Tante basi quante servono",
+    "boardsX": "Basi in larghezza",
+    "boardsY": "Basi in altezza",
+    "move": "Sposta il disegno",
+    "moveLeft": "A sinistra",
+    "moveRight": "A destra",
+    "moveUp": "In alto",
+    "moveDown": "In basso",
+    "center": "Centra",
+    "skipped_one": "{{count}} pixel ripetuto saltato per mantenere contorni regolari.",
+    "skipped_other": "{{count}} pixel ripetuti saltati per mantenere contorni regolari.",
+    "lost_one": "{{count}} pixel senza perlina",
+    "lost_other": "{{count}} pixel senza perlina",
+    "lostHelp": "Sono barrati sull’immagine. Sposta il disegno o cambia il numero di basi.",
+    "lostSpread": "«Centro unito» rende anche il disegno più stretto.",
+    "imageMissing": "L’immagine originale non è leggibile: griglia e posizione non possono più cambiare. Lo schema è intatto.",
+    "edited": "Disegno modificato a mano",
+    "editedHelp": "Cambiare queste regolazioni convertirebbe di nuovo l’immagine e cancellerebbe i tuoi ritocchi. Per conservarli, duplica prima lo schema in Creazioni.",
+    "removeEdits": "Togli i ritocchi",
+    "removeEditsTitle": "Togliere i tuoi ritocchi?",
+    "removeEditsText": "Il disegno torna all’immagine convertita. Le perline scelte restano.",
+    "removeEditsConfirm": "Togli"
+  },
+  "photo": {
+    "framing": "Inquadratura",
+    "frame": "Immagine sotto le basi",
+    "frameHelp": "Trascina l’immagine per spostarla, pizzica o usa il cursore per lo zoom. Funzionano anche le frecce della tastiera.",
+    "result": "Risultato",
+    "size": "Misura",
+    "zoom": "Zoom",
+    "fill": "Riempi le basi",
+    "whole": "Immagine intera",
+    "maxColors": "Numero massimo di colori",
+    "maxColorsHelp": "Meno colori danno zone più uniformi, più facili da fare.",
+    "number": "{{value, number}}",
+    "sharpOutlines": "Contorni netti",
+    "sharpOutlinesHelp": "Ogni perlina prende il colore principale della sua zona, senza mescolarlo.",
+    "mergeIsolated": "Unisci le perline isolate",
+    "mergeIsolatedHelp": "Più facile da fare, ma piccoli dettagli come gli occhi possono sparire.",
+    "light": "Luce",
+    "brightness": "Luminosità",
+    "contrast": "Contrasto",
+    "saturation": "Saturazione",
+    "change": "{{value, number(style: percent; maximumFractionDigits: 0; signDisplay: exceptZero)}}",
+    "resetLight": "Ripristina",
+    "backgroundHelp": "Svuota il colore uniforme che tocca i bordi."
+  },
+  "draw": {
+    "title": "Disegno",
+    "tool": "Strumento",
+    "tools": {
+      "move": "Mano",
+      "pencil": "Matita",
+      "eraser": "Gomma",
+      "pick": "Prendi",
+      "fill": "Riempi"
+    },
+    "undo": "Annulla",
+    "redo": "Ripeti",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Riduci",
+    "zoom": "{{value, number(maximumFractionDigits: 1)}}×",
+    "board": "Area di disegno",
+    "help": "Ctrl o ⌘ + rotella per lo zoom, Spazio + trascinamento per spostare. Da tastiera, le frecce vanno di perlina in perlina e Invio usa lo strumento.",
+    "slot": "Riga {{row, number}}, perlina {{bead, number}}: {{color}}",
+    "emptySlot": "vuota",
+    "colors": "Colori",
+    "palette": "Tavolozza",
+    "openPalette": "Scegli un colore. Attuale: {{name}}",
+    "palettes": {
+      "drawing": "Questo disegno",
+      "beads": "Le mie perline",
+      "pico8": "PICO-8",
+      "gameBoy": "Game Boy"
+    },
+    "empty": {
+      "drawing": "I colori del disegno appariranno qui.",
+      "beads": "Nessuna perlina spuntata nella tua lista, in Colori."
+    },
+    "colorOption": "{{name}} ({{hex}})",
+    "otherColor": "Altro colore",
+    "current": "Colore attuale: {{name}}"
+  },
+  "colors": {
+    "title": "Colori delle perline",
+    "approximate": "Il produttore non pubblica i suoi colori: sono stime. Correggile in base alle tue perline vere.",
+    "matches": "Abbinamenti",
+    "matchesHelp": "Ogni colore del disegno riceve la perlina rotonda più vicina tra le tue. Cambiale se vuoi e spunta quelle che vanno bene.",
+    "beadFor": "Perlina per {{name}} ({{hex}}): {{bead}}",
+    "check": "Conferma {{name}} ({{hex}})",
+    "checkedCount": "{{count, number}} su {{total, number}} confermate",
+    "noBead": "Nessuna perlina",
+    "quality": {
+      "close": "Vicino",
+      "similar": "Medio",
+      "far": "Lontano"
+    },
+    "locked": "Scelta da te",
+    "unlock": "Torna al suggerimento",
+    "unticked": "Avevi scelto {{bead}}, che non è più spuntata. Tieni questa sostituzione o scegli un’altra perlina.",
+    "deleted": "La perlina scelta è stata eliminata. Tieni questa sostituzione o scegli un’altra perlina.",
+    "keep": "Tieni {{bead}}",
+    "shared": "Un altro colore usa la stessa perlina. Un contorno o un’ombra può sparire.",
+    "use": "Usa {{bead}}",
+    "many": "Questo disegno ha {{count, number}} colori. Per averne meno, unisci i colori simili in Regola.",
+    "showMore": "Mostra altri (ancora {{count, number}})",
+    "noneTicked": "Spunta almeno una perlina qui sotto.",
+    "myBeads": "Le mie perline",
+    "myBeadsHelp": "Togli la spunta alle perline che non hai: non verranno mai usate.",
+    "add": "Aggiungi una perlina",
+    "edit": "Cambia",
+    "editBead": "Cambia {{bead}}",
+    "storage": {
+      "unreadable": "Le tue perline salvate non sono leggibili. Vengono usate quelle predefinite.",
+      "notSaved": "Questo browser non ha salvato le tue perline. Chiudendo la pagina perderai le modifiche."
+    },
+    "reuse": "Riusa i colori di un’altra creazione",
+    "reuseHelp": "Copia le sue perline per gli stessi colori. Quelle scelte da te restano.",
+    "reusePlaceholder": "Scegli una creazione",
+    "reuseOption_one": "{{name}} ({{count}} colore)",
+    "reuseOption_other": "{{name}} ({{count}} colori)",
+    "allBeads": "Tutte le perline",
+    "tickedCount": "{{count, number}} su {{total, number}}",
+    "noRoundTicked": "Nessuna perlina rotonda è spuntata, quindi nessun suggerimento: vengono suggerite solo le rotonde. Spuntane qualcuna qui sotto o scegli una perlina per ogni colore.",
+    "showBeads": "{{shape}}: mostra o nascondi"
+  },
+  "edit": {
+    "slots_one": "{{count}} posto",
+    "slots_other": "{{count}} posti",
+    "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
+    "beads_one": "{{count}} perlina",
+    "beads_other": "{{count}} perline",
+    "seams_one": "Inclusa {{count}} perlina da aggiungere tra le basi, tratteggiata.",
+    "seams_other": "Incluse {{count}} perline da aggiungere tra le basi, tratteggiate."
+  },
+  "print": {
+    "title": "Stampa e condividi",
+    "empty": "Ancora nessuna perlina da stampare.",
+    "picture": "Immagine",
+    "pictureLabel": "Immagine dello schema",
+    "symbols": "Mostra i simboli",
+    "share": "Salva o condividi",
+    "shareHelp": "Su iPhone, scegli «Salva immagine» nel menu per aggiungerla alle tue foto.",
+    "download": "Scarica l’immagine",
+    "error": {
+      "drawing": "Questo browser non è riuscito a creare l’immagine.",
+      "sharing": "Condivisione non riuscita. Scarica l’immagine."
+    },
+    "realSize": "Stampa a grandezza reale",
+    "realSizeHelp": "Metti la pagina sotto la base e posa le perline. Stampa su A4, al 100%.",
+    "mirror": "Stampa a specchio",
+    "print": "Stampa",
+    "measured": "Lunghezza del righello stampato (mm)",
+    "measuredHelp": "Misura il righello in fondo a una pagina stampata. Se non è di {{length}} mm, inserisci la sua lunghezza per correggere la prossima stampa.",
+    "measuredRefused": "Con questa lunghezza lo schema non entrerebbe nella pagina. Controlla la misura e stampa al 100%.",
+    "correct": "Correggi la scala",
+    "correction": "Corretto al {{correction, number(style: percent; maximumFractionDigits: 1)}}",
+    "resetCorrection": "Ripristina",
+    "ruler": "{{length}} mm.",
+    "scaleHelp": "Stampa al 100%, senza adattare alla pagina.",
+    "board": "Base {{number}} di {{count}}",
+    "plan": "Schema di montaggio",
+    "mirroredTitle": "{{title}} (a specchio)",
+    "entry": "{{count, number}} × {{bead}}"
+  },
+  "creations": {
+    "title": "Creazioni",
+    "empty": "Ancora nessuno schema. Le immagini importate vengono salvate qui automaticamente.",
+    "untitled": "Senza titolo",
+    "updated": "{{date, datetime(dateStyle: medium; timeStyle: short)}}",
+    "open": "Apri",
+    "openNamed": "Apri {{name}}",
+    "rename": "Rinomina",
+    "renameNamed": "Rinomina {{name}}",
+    "renameTitle": "Rinomina la creazione",
+    "name": "Nome",
+    "duplicate": "Duplica",
+    "duplicateNamed": "Duplica {{name}}",
+    "export": "Esporta",
+    "exportNamed": "Esporta {{name}}",
+    "delete": "Elimina",
+    "deleteNamed": "Elimina {{name}}",
+    "deleteTitle": "Eliminare questa creazione?",
+    "deleteText": "«{{name}}» e la sua immagine verranno eliminati da questo dispositivo. Non si può annullare.",
+    "unavailable": "Questo browser blocca la memoria: impossibile salvare o aprire creazioni. Può dipendere dalla navigazione privata.",
+    "actionFailed": "Questa modifica non è stata salvata. Riprova.",
+    "unreadable_one": "{{count}} creazione non è leggibile. Non è stata modificata.",
+    "unreadable_other": "{{count}} creazioni non sono leggibili. Non sono state modificate.",
+    "onDevice": "Le creazioni restano solo su questo dispositivo. Cancellare i dati del browser le elimina, e alcuni browser lo fanno da soli dopo un po’. Installare l’app riduce il rischio, e un file di backup le protegge."
+  },
+  "backup": {
+    "import": "Importa un file",
+    "exportAll": "Salva tutto in un file",
+    "exportTitle": "File pronto",
+    "exportText_one": "Contiene {{count}} creazione, con immagine, regolazioni e perline scelte.",
+    "exportText_other": "Contiene {{count}} creazioni, con immagini, regolazioni e perline scelte.",
+    "exportHelp": "Per aprirlo più tardi, su qualsiasi dispositivo: «Importa un file» in questa pagina.",
+    "share": "Condividi",
+    "download": "Scarica",
+    "fileName": "beadxel-creator",
+    "error": {
+      "exportFailed": "Il file non è stato creato. Riprova.",
+      "sharing": "Condivisione non riuscita. Scarica il file.",
+      "damaged": "Questo file è danneggiato o non viene da questa app. Nulla è cambiato.",
+      "unknownVersion": "Questo file viene da un’altra versione dell’app. Aggiorna l’app e riprova. Nulla è cambiato.",
+      "notSaved": "Le creazioni non sono state salvate: forse la memoria è piena. Nulla è cambiato."
+    },
+    "reportTitle": "Importazione finita",
+    "added_one": "{{count}} creazione aggiunta.",
+    "added_other": "{{count}} creazioni aggiunte.",
+    "copies_one": "{{count}} creazione era diversa qui: la versione importata è stata aggiunta come copia.",
+    "copies_other": "{{count}} creazioni erano diverse qui: le versioni importate sono state aggiunte come copie.",
+    "ignored_one": "{{count}} creazione era già qui.",
+    "ignored_other": "{{count}} creazioni erano già qui.",
+    "empty": "Il file non contiene creazioni.",
+    "beadsAdded_one": "{{count}} perlina aggiunta a Le mie perline.",
+    "beadsAdded_other": "{{count}} perline aggiunte a Le mie perline.",
+    "beadsKept": "Queste perline sono diverse nel file, le tue sono state tenute: {{names, list}}."
+  },
+  "noPattern": {
+    "title": "Nessuno schema",
+    "text": "Importa un’immagine o inizia da una base vuota.",
+    "action": "Vai alla home"
+  },
+  "update": {
+    "title": "Aggiornamento disponibile",
+    "text": "Ricarica per usarlo. Prima vengono salvati i tuoi schemi.",
+    "reload": "Ricarica",
+    "later": "Più tardi",
+    "unsaved": "Le tue ultime modifiche non sono state salvate. Ricaricando le perderai."
+  },
+  "beads": {
+    "red": "Rosso",
+    "orange": "Arancione",
+    "yellow": "Giallo",
+    "pink": "Rosa",
+    "purple": "Viola",
+    "blue": "Blu",
+    "light_blue": "Azzurro",
+    "light_green": "Verde chiaro",
+    "green": "Verde",
+    "brown": "Marrone",
+    "light_brown": "Marrone chiaro",
+    "light_orange": "Arancione chiaro",
+    "cream": "Crema",
+    "white": "Bianco",
+    "grey": "Grigio",
+    "black": "Nero",
+    "light_pink": "Rosa chiaro",
+    "lavender": "Lavanda",
+    "sky_blue": "Celeste",
+    "lime": "Lime",
+    "gold": "Oro",
+    "ochre": "Ocra",
+    "peach": "Pesca",
+    "blue_pink": "Blu-rosa",
+    "pale_green": "Verde pallido",
+    "clear": "Incolore",
+    "dark_brown": "Marrone scuro",
+    "silver": "Argento",
+    "copper": "Rame",
+    "burgundy": "Bordeaux",
+    "blue_purple": "Blu-viola",
+    "orange_brown": "Marrone aranciato"
+  },
+  "importError": {
+    "title": "Impossibile importare questa immagine",
+    "unsupported": "Usa un file PNG, JPEG, WebP o GIF.",
+    "unreadable": "Il file sembra danneggiato. Provane un altro.",
+    "tooLarge": "L’immagine supera i {{megapixels, number}} megapixel. Riducila e riprova."
+  },
+  "beadForm": {
+    "addTitle": "Aggiungi una perlina",
+    "editTitle": "Modifica la perlina",
+    "name": "Nome",
+    "color": "Colore",
+    "colorHelp": "Per esempio #FF7A1A",
+    "restore": "Ripristina",
+    "delete": "Elimina",
+    "errors": {
+      "noName": "Inserisci un nome.",
+      "noColor": "Inserisci un colore, come #FF7A1A."
+    },
+    "shape": "Forma",
+    "finish": "Finitura"
+  },
+  "view": {
+    "label": "Vista",
+    "pure": "Puri",
+    "beads": "Perline",
+    "both": "Entrambi",
+    "pureLabel": "Schema in colori puri, {{rows}} righe sfalsate",
+    "beadsLabel": "Schema in perline, {{rows}} righe sfalsate"
+  },
+  "materials": {
+    "title": "Perline da preparare",
+    "total": "{{beads}}, {{colors}}",
+    "empty": "Nessuna perlina per questo schema. Spunta o scegli perline in Colori."
+  },
+  "common": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "loading": "Caricamento"
+  },
+  "save": {
+    "saving": "Salvataggio…",
+    "saved": "Salvato",
+    "failed": "Non salvato",
+    "failedHelp": "Questo browser non ha salvato lo schema: la memoria è piena o bloccata. Tieni aperta questa pagina, libera spazio e fai una modifica per riprovare."
+  },
+  "colorNames": {
+    "white": {
+      "light": "Bianco",
+      "plain": "Bianco",
+      "dark": "Bianco"
+    },
+    "black": {
+      "light": "Nero",
+      "plain": "Nero",
+      "dark": "Nero"
+    },
+    "gray": {
+      "light": "Grigio chiaro",
+      "plain": "Grigio",
+      "dark": "Grigio scuro"
+    },
+    "red": {
+      "light": "Rosso chiaro",
+      "plain": "Rosso",
+      "dark": "Rosso scuro"
+    },
+    "orange": {
+      "light": "Arancione chiaro",
+      "plain": "Arancione",
+      "dark": "Arancione scuro"
+    },
+    "yellow": {
+      "light": "Giallo chiaro",
+      "plain": "Giallo",
+      "dark": "Giallo scuro"
+    },
+    "green": {
+      "light": "Verde chiaro",
+      "plain": "Verde",
+      "dark": "Verde scuro"
+    },
+    "blue": {
+      "light": "Blu chiaro",
+      "plain": "Blu",
+      "dark": "Blu scuro"
+    },
+    "purple": {
+      "light": "Viola chiaro",
+      "plain": "Viola",
+      "dark": "Viola scuro"
+    },
+    "pink": {
+      "light": "Rosa chiaro",
+      "plain": "Rosa",
+      "dark": "Rosa scuro"
+    },
+    "brown": {
+      "light": "Marrone chiaro",
+      "plain": "Marrone",
+      "dark": "Marrone scuro"
+    },
+    "beige": {
+      "light": "Beige chiaro",
+      "plain": "Beige",
+      "dark": "Beige scuro"
+    },
+    "turquoise": {
+      "light": "Turchese chiaro",
+      "plain": "Turchese",
+      "dark": "Turchese scuro"
+    }
+  },
+  "beadShapes": {
+    "round": "Rotonda",
+    "jewel": "Gioiello",
+    "polygon": "Poligono",
+    "star": "Stella"
+  },
+  "beadFinishes": {
+    "opaque": "Opaca",
+    "neon": "Neon",
+    "shiny": "Brillante",
+    "watercolor": "Acquerello",
+    "transparent": "Trasparente"
+  }
+}
