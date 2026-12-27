@@ -1,0 +1,480 @@
+{
+  "app": {
+    "name": "Beadxel Creator",
+    "shortName": "Beadxel",
+    "tagline": "Transforme os seus píxeis em beadxels.",
+    "description": "Transforme imagens e pixel art em moldes de contas de água.",
+    "disclaimer": "Ferramenta não oficial, sem ligação ao fabricante da Aquabeads."
+  },
+  "nav": {
+    "main": "Navegação principal",
+    "steps": "Etapas do molde",
+    "home": "Início",
+    "creations": "Criações",
+    "adjust": "Ajustes",
+    "locked": "Bloqueado",
+    "draw": "Desenho",
+    "colors": "Cores",
+    "edit": "Editar",
+    "print": "Imprimir"
+  },
+  "home": {
+    "mode": "Tipo de imagem",
+    "pixelArt": "Pixel art",
+    "photo": "Imagem",
+    "dropTitle": {
+      "pixelArt": "Importar pixel art",
+      "photo": "Importar uma imagem"
+    },
+    "modeHelp": {
+      "pixelArt": "Cada píxel do desenho torna-se uma conta.",
+      "photo": "Fotos, desenhos e logótipos, reduzidos ao tamanho das placas."
+    },
+    "dropHint": "Escolha, largue ou cole um ficheiro PNG, JPEG, WebP ou GIF.",
+    "blank": "Começar com uma placa vazia",
+    "viewColors": "Ver as cores das contas",
+    "privacy": "As suas imagens ficam no seu dispositivo. Nada é enviado.",
+    "continue": "Continuar: {{name}}",
+    "language": "Idioma"
+  },
+  "adjust": {
+    "title": "Ajustar a imagem",
+    "noImage": "Este molde não tem imagem para ajustar.",
+    "kind": {
+      "pixelArt": "Convertida como pixel art.",
+      "photo": "Convertida como imagem."
+    },
+    "switchKind": {
+      "pixelArt": "Converter como imagem",
+      "photo": "Converter como pixel art"
+    },
+    "grid": "Grelha",
+    "gridHelp": "Cada célula torna-se uma conta. As linhas devem seguir os píxeis do desenho.",
+    "gridUnreliable": "Nenhuma grelha nítida encontrada. Ajuste o tamanho das células até as linhas seguirem o desenho. Se for uma foto ou um logótipo, converta como imagem.",
+    "gridLabel": "Imagem importada com a sua grelha",
+    "cellSize": "Tamanho das células",
+    "cellSizeHelp": "Os botões ajustam com precisão.",
+    "smaller": "Células mais pequenas",
+    "larger": "Células maiores",
+    "pixels": "{{value, number(maximumFractionDigits: 2)}} px",
+    "percent": "{{value, number(style: percent; maximumFractionDigits: 0)}}",
+    "offsetX": "Desvio horizontal",
+    "offsetY": "Desvio vertical",
+    "cleanup": "Cores",
+    "removeBackground": "Remover o fundo",
+    "mergeThreshold": "Unir cores parecidas",
+    "mergeHelp": "Com 0, todas as cores são mantidas.",
+    "colorCount_one": "{{count}} cor",
+    "colorCount_other": "{{count}} cores",
+    "placement": "Posição",
+    "size": "Desenho: {{columns}} × {{rows}} píxeis",
+    "mode": "Estilo de posicionamento",
+    "modes": {
+      "merge": {
+        "title": "Centro unido",
+        "text": "Linha sim, linha não, os 2 píxeis do meio formam 1 conta."
+      },
+      "spread": {
+        "title": "Centro alargado",
+        "text": "Linha sim, linha não, os 2 píxeis do meio formam 3 contas. Nenhum píxel é saltado."
+      },
+      "balanced": {
+        "title": "Equilibrado",
+        "text": "Linha sim, linha não, um píxel repetido é saltado, onde menos se nota."
+      }
+    },
+    "shorter": "As linhas de contas estão mais juntas do que os píxeis: o desenho perde cerca de 13% em altura.",
+    "boardCount_one": "{{count}} placa ({{x}} × {{y}})",
+    "boardCount_other": "{{count}} placas ({{x}} × {{y}})",
+    "autoBoards": "Tantas placas quantas necessárias",
+    "boardsX": "Placas na largura",
+    "boardsY": "Placas na altura",
+    "move": "Mover o desenho",
+    "moveLeft": "Para a esquerda",
+    "moveRight": "Para a direita",
+    "moveUp": "Para cima",
+    "moveDown": "Para baixo",
+    "center": "Centrar",
+    "skipped_one": "{{count}} píxel repetido saltado para manter contornos regulares.",
+    "skipped_other": "{{count}} píxeis repetidos saltados para manter contornos regulares.",
+    "lost_one": "{{count}} píxel sem conta",
+    "lost_other": "{{count}} píxeis sem conta",
+    "lostHelp": "Estão riscados na imagem. Mova o desenho ou altere o número de placas.",
+    "lostSpread": "«Centro unido» também torna o desenho mais estreito.",
+    "imageMissing": "Não foi possível ler a imagem original: a grelha e a posição já não podem mudar. O molde está intacto.",
+    "edited": "Desenho alterado à mão",
+    "editedHelp": "Mudar estes ajustes voltaria a converter a imagem e apagaria os seus retoques. Para os manter, duplique primeiro o molde em Criações.",
+    "removeEdits": "Remover os retoques",
+    "removeEditsTitle": "Remover os seus retoques?",
+    "removeEditsText": "O desenho volta à imagem convertida. As contas escolhidas são mantidas.",
+    "removeEditsConfirm": "Remover"
+  },
+  "photo": {
+    "framing": "Enquadramento",
+    "frame": "Imagem sob as placas",
+    "frameHelp": "Arraste a imagem para a mover, e use dois dedos ou o controlo para o zoom. As setas do teclado também funcionam.",
+    "result": "Resultado",
+    "size": "Tamanho",
+    "zoom": "Zoom",
+    "fill": "Encher as placas",
+    "whole": "Imagem inteira",
+    "maxColors": "Número máximo de cores",
+    "maxColorsHelp": "Menos cores dão zonas mais lisas, mais fáceis de fazer.",
+    "number": "{{value, number}}",
+    "sharpOutlines": "Contornos nítidos",
+    "sharpOutlinesHelp": "Cada conta fica com a cor principal da sua zona, sem mistura.",
+    "mergeIsolated": "Unir contas isoladas",
+    "mergeIsolatedHelp": "Mais fácil de fazer, mas pequenos detalhes como os olhos podem desaparecer.",
+    "light": "Luz",
+    "brightness": "Brilho",
+    "contrast": "Contraste",
+    "saturation": "Saturação",
+    "change": "{{value, number(style: percent; maximumFractionDigits: 0; signDisplay: exceptZero)}}",
+    "resetLight": "Repor",
+    "backgroundHelp": "Esvazia a cor lisa que toca nas margens."
+  },
+  "draw": {
+    "title": "Desenho",
+    "tool": "Ferramenta",
+    "tools": {
+      "move": "Mover",
+      "pencil": "Lápis",
+      "eraser": "Apagar",
+      "pick": "Pipeta",
+      "fill": "Balde"
+    },
+    "undo": "Anular",
+    "redo": "Refazer",
+    "zoomIn": "Ampliar",
+    "zoomOut": "Reduzir",
+    "zoom": "{{value, number(maximumFractionDigits: 1)}}×",
+    "board": "Zona de desenho",
+    "help": "Ctrl ou ⌘ + roda para o zoom, Espaço + arrastar para mover. Com o teclado, as setas vão de conta em conta e Enter usa a ferramenta.",
+    "slot": "Linha {{row, number}}, conta {{bead, number}}: {{color}}",
+    "emptySlot": "vazia",
+    "colors": "Cores",
+    "palette": "Paleta",
+    "openPalette": "Escolher uma cor. Atual: {{name}}",
+    "palettes": {
+      "drawing": "Este desenho",
+      "beads": "As minhas contas",
+      "pico8": "PICO-8",
+      "gameBoy": "Game Boy"
+    },
+    "empty": {
+      "drawing": "As cores do desenho aparecerão aqui.",
+      "beads": "Nenhuma conta marcada na sua lista, em Cores."
+    },
+    "colorOption": "{{name}} ({{hex}})",
+    "otherColor": "Outra cor",
+    "current": "Cor atual: {{name}}"
+  },
+  "colors": {
+    "title": "Cores das contas",
+    "approximate": "O fabricante não publica as suas cores: são estimativas. Corrija-as de acordo com as suas contas reais.",
+    "matches": "Correspondências",
+    "matchesHelp": "Cada cor do desenho recebe a conta redonda mais próxima entre as suas. Mude as que quiser e marque as que lhe agradam.",
+    "beadFor": "Conta para {{name}} ({{hex}}): {{bead}}",
+    "check": "Validar {{name}} ({{hex}})",
+    "checkedCount": "{{count, number}} de {{total, number}} validadas",
+    "noBead": "Sem conta",
+    "quality": {
+      "close": "Perto",
+      "similar": "Médio",
+      "far": "Longe"
+    },
+    "locked": "Escolhida por si",
+    "unlock": "Voltar à sugestão",
+    "unticked": "Escolheu {{bead}}, que já não está marcada. Mantenha esta substituição ou escolha outra conta.",
+    "deleted": "A conta que escolheu foi eliminada. Mantenha esta substituição ou escolha outra conta.",
+    "keep": "Manter {{bead}}",
+    "shared": "Outra cor usa a mesma conta. Um contorno ou uma sombra pode desaparecer.",
+    "use": "Usar {{bead}}",
+    "many": "Este desenho tem {{count, number}} cores. Para ter menos, una as cores parecidas em Ajustes.",
+    "showMore": "Mostrar mais (faltam {{count, number}})",
+    "noneTicked": "Marque pelo menos uma conta abaixo.",
+    "myBeads": "As minhas contas",
+    "myBeadsHelp": "Desmarque as contas que não tem: nunca serão usadas.",
+    "add": "Adicionar uma conta",
+    "edit": "Editar",
+    "editBead": "Editar {{bead}}",
+    "storage": {
+      "unreadable": "Não foi possível ler as suas contas guardadas. São usadas as predefinidas.",
+      "notSaved": "Este navegador não guardou as suas contas. As alterações perdem-se ao fechar a página."
+    },
+    "reuse": "Reutilizar as cores de outra criação",
+    "reuseHelp": "Copia as suas contas para as mesmas cores. As que já escolheu ficam.",
+    "reusePlaceholder": "Escolha uma criação",
+    "reuseOption_one": "{{name}} ({{count}} cor)",
+    "reuseOption_other": "{{name}} ({{count}} cores)",
+    "allBeads": "Todas as contas",
+    "tickedCount": "{{count, number}} de {{total, number}}",
+    "noRoundTicked": "Nenhuma conta redonda está marcada, por isso não há sugestões: só as redondas são sugeridas. Marque algumas abaixo ou escolha uma conta para cada cor.",
+    "showBeads": "{{shape}}: mostrar ou ocultar"
+  },
+  "edit": {
+    "slots_one": "{{count}} lugar",
+    "slots_other": "{{count}} lugares",
+    "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
+    "beads_one": "{{count}} conta",
+    "beads_other": "{{count}} contas",
+    "seams_one": "Inclui {{count}} conta a juntar entre as placas, a tracejado.",
+    "seams_other": "Inclui {{count}} contas a juntar entre as placas, a tracejado."
+  },
+  "print": {
+    "title": "Imprimir e partilhar",
+    "empty": "Ainda não há contas para imprimir.",
+    "picture": "Imagem",
+    "pictureLabel": "Imagem do molde",
+    "symbols": "Mostrar símbolos",
+    "share": "Guardar ou partilhar",
+    "shareHelp": "No iPhone, escolha «Guardar imagem» no menu para a adicionar às suas fotos.",
+    "download": "Descarregar a imagem",
+    "error": {
+      "drawing": "Este navegador não conseguiu criar a imagem.",
+      "sharing": "Não foi possível partilhar. Descarregue a imagem."
+    },
+    "realSize": "Impressão em tamanho real",
+    "realSizeHelp": "Ponha a página sob a placa e coloque as contas. Imprima em A4, a 100%.",
+    "mirror": "Imprimir em espelho",
+    "print": "Imprimir",
+    "measured": "Comprimento da régua impressa (mm)",
+    "measuredHelp": "Meça a régua no fundo de uma página impressa. Se não tiver {{length}} mm, indique o comprimento para corrigir a próxima impressão.",
+    "measuredRefused": "Com este comprimento, o molde não caberia na página. Verifique a medida e imprima a 100%.",
+    "correct": "Corrigir a escala",
+    "correction": "Corrigido para {{correction, number(style: percent; maximumFractionDigits: 1)}}",
+    "resetCorrection": "Repor",
+    "ruler": "{{length}} mm.",
+    "scaleHelp": "Imprima a 100%, sem ajustar à página.",
+    "board": "Placa {{number}} de {{count}}",
+    "plan": "Plano de montagem",
+    "mirroredTitle": "{{title}} (espelho)",
+    "entry": "{{count, number}} × {{bead}}"
+  },
+  "creations": {
+    "title": "Criações",
+    "empty": "Ainda não há moldes. As imagens importadas são guardadas aqui automaticamente.",
+    "untitled": "Sem título",
+    "updated": "{{date, datetime(dateStyle: medium; timeStyle: short)}}",
+    "open": "Abrir",
+    "openNamed": "Abrir {{name}}",
+    "rename": "Renomear",
+    "renameNamed": "Renomear {{name}}",
+    "renameTitle": "Renomear a criação",
+    "name": "Nome",
+    "duplicate": "Duplicar",
+    "duplicateNamed": "Duplicar {{name}}",
+    "export": "Exportar",
+    "exportNamed": "Exportar {{name}}",
+    "delete": "Eliminar",
+    "deleteNamed": "Eliminar {{name}}",
+    "deleteTitle": "Eliminar esta criação?",
+    "deleteText": "«{{name}}» e a sua imagem serão eliminadas deste dispositivo. Não é possível anular.",
+    "unavailable": "Este navegador bloqueia o armazenamento: não é possível guardar nem abrir criações. A navegação privada pode ser a causa.",
+    "actionFailed": "Não foi possível guardar esta alteração. Tente de novo.",
+    "unreadable_one": "Não foi possível ler {{count}} criação. Não foi alterada.",
+    "unreadable_other": "Não foi possível ler {{count}} criações. Não foram alteradas.",
+    "onDevice": "As criações ficam apenas neste dispositivo. Limpar os dados do navegador elimina-as, e alguns navegadores fazem-no sozinhos ao fim de algum tempo. Instalar a app reduz esse risco, e uma cópia de segurança protege-as."
+  },
+  "backup": {
+    "import": "Importar um ficheiro",
+    "exportAll": "Guardar cópia de tudo",
+    "exportTitle": "Ficheiro pronto",
+    "exportText_one": "Contém {{count}} criação, com a imagem, os ajustes e as contas escolhidas.",
+    "exportText_other": "Contém {{count}} criações, com as imagens, os ajustes e as contas escolhidas.",
+    "exportHelp": "Para o abrir mais tarde, em qualquer dispositivo: «Importar um ficheiro» nesta página.",
+    "share": "Partilhar",
+    "download": "Descarregar",
+    "fileName": "beadxel-creator",
+    "error": {
+      "exportFailed": "Não foi possível criar o ficheiro. Tente de novo.",
+      "sharing": "Não foi possível partilhar. Descarregue o ficheiro.",
+      "damaged": "Este ficheiro está danificado ou não é desta app. Nada mudou.",
+      "unknownVersion": "Este ficheiro é de outra versão da app. Atualize a app e tente de novo. Nada mudou.",
+      "notSaved": "Não foi possível guardar as criações: o armazenamento pode estar cheio. Nada mudou."
+    },
+    "reportTitle": "Importação concluída",
+    "added_one": "{{count}} criação adicionada.",
+    "added_other": "{{count}} criações adicionadas.",
+    "copies_one": "{{count}} criação era diferente aqui: a versão importada foi adicionada como cópia.",
+    "copies_other": "{{count}} criações eram diferentes aqui: as versões importadas foram adicionadas como cópias.",
+    "ignored_one": "{{count}} criação já estava aqui.",
+    "ignored_other": "{{count}} criações já estavam aqui.",
+    "empty": "O ficheiro não contém criações.",
+    "beadsAdded_one": "{{count}} conta adicionada a As minhas contas.",
+    "beadsAdded_other": "{{count}} contas adicionadas a As minhas contas.",
+    "beadsKept": "Estas contas são diferentes no ficheiro e as suas foram mantidas: {{names, list}}."
+  },
+  "noPattern": {
+    "title": "Sem molde",
+    "text": "Importe uma imagem ou comece com uma placa vazia.",
+    "action": "Ir para o início"
+  },
+  "update": {
+    "title": "Atualização disponível",
+    "text": "Recarregue para a usar. Os seus moldes são guardados primeiro.",
+    "reload": "Recarregar",
+    "later": "Mais tarde",
+    "unsaved": "Não foi possível guardar as suas últimas alterações. Ao recarregar, perdem-se."
+  },
+  "beads": {
+    "red": "Vermelho",
+    "orange": "Laranja",
+    "yellow": "Amarelo",
+    "pink": "Rosa",
+    "purple": "Roxo",
+    "blue": "Azul",
+    "light_blue": "Azul-claro",
+    "light_green": "Verde-claro",
+    "green": "Verde",
+    "brown": "Castanho",
+    "light_brown": "Castanho-claro",
+    "light_orange": "Laranja-claro",
+    "cream": "Creme",
+    "white": "Branco",
+    "grey": "Cinzento",
+    "black": "Preto",
+    "light_pink": "Rosa-claro",
+    "lavender": "Lavanda",
+    "sky_blue": "Azul-celeste",
+    "lime": "Lima",
+    "gold": "Ouro",
+    "ochre": "Ocre",
+    "peach": "Pêssego",
+    "blue_pink": "Azul-rosa",
+    "pale_green": "Verde-pálido",
+    "clear": "Incolor",
+    "dark_brown": "Castanho-escuro",
+    "silver": "Prata",
+    "copper": "Cobre",
+    "burgundy": "Bordô",
+    "blue_purple": "Azul-roxo",
+    "orange_brown": "Castanho-alaranjado"
+  },
+  "importError": {
+    "title": "Não foi possível importar esta imagem",
+    "unsupported": "Use um ficheiro PNG, JPEG, WebP ou GIF.",
+    "unreadable": "O ficheiro parece danificado. Experimente outro.",
+    "tooLarge": "A imagem tem mais de {{megapixels, number}} megapíxeis. Reduza-a e tente de novo."
+  },
+  "beadForm": {
+    "addTitle": "Adicionar uma conta",
+    "editTitle": "Editar a conta",
+    "name": "Nome",
+    "color": "Cor",
+    "colorHelp": "Por exemplo, #FF7A1A",
+    "restore": "Repor",
+    "delete": "Eliminar",
+    "errors": {
+      "noName": "Indique um nome.",
+      "noColor": "Indique uma cor, como #FF7A1A."
+    },
+    "shape": "Forma",
+    "finish": "Acabamento"
+  },
+  "view": {
+    "label": "Vista",
+    "pure": "Puras",
+    "beads": "Contas",
+    "both": "Ambas",
+    "pureLabel": "Molde em cores puras, {{rows}} linhas alternadas",
+    "beadsLabel": "Molde em contas, {{rows}} linhas alternadas"
+  },
+  "materials": {
+    "title": "Contas a preparar",
+    "total": "{{beads}}, {{colors}}",
+    "empty": "Nenhuma conta para este molde. Marque ou escolha contas em Cores."
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "loading": "A carregar"
+  },
+  "save": {
+    "saving": "A guardar…",
+    "saved": "Guardado",
+    "failed": "Não guardado",
+    "failedHelp": "Este navegador não guardou o molde: o armazenamento está cheio ou bloqueado. Mantenha esta página aberta, liberte espaço e faça uma alteração para tentar de novo."
+  },
+  "colorNames": {
+    "white": {
+      "light": "Branco",
+      "plain": "Branco",
+      "dark": "Branco"
+    },
+    "black": {
+      "light": "Preto",
+      "plain": "Preto",
+      "dark": "Preto"
+    },
+    "gray": {
+      "light": "Cinzento-claro",
+      "plain": "Cinzento",
+      "dark": "Cinzento-escuro"
+    },
+    "red": {
+      "light": "Vermelho-claro",
+      "plain": "Vermelho",
+      "dark": "Vermelho-escuro"
+    },
+    "orange": {
+      "light": "Laranja-claro",
+      "plain": "Laranja",
+      "dark": "Laranja-escuro"
+    },
+    "yellow": {
+      "light": "Amarelo-claro",
+      "plain": "Amarelo",
+      "dark": "Amarelo-escuro"
+    },
+    "green": {
+      "light": "Verde-claro",
+      "plain": "Verde",
+      "dark": "Verde-escuro"
+    },
+    "blue": {
+      "light": "Azul-claro",
+      "plain": "Azul",
+      "dark": "Azul-escuro"
+    },
+    "purple": {
+      "light": "Roxo-claro",
+      "plain": "Roxo",
+      "dark": "Roxo-escuro"
+    },
+    "pink": {
+      "light": "Rosa-claro",
+      "plain": "Rosa",
+      "dark": "Rosa-escuro"
+    },
+    "brown": {
+      "light": "Castanho-claro",
+      "plain": "Castanho",
+      "dark": "Castanho-escuro"
+    },
+    "beige": {
+      "light": "Bege-claro",
+      "plain": "Bege",
+      "dark": "Bege-escuro"
+    },
+    "turquoise": {
+      "light": "Turquesa-claro",
+      "plain": "Turquesa",
+      "dark": "Turquesa-escuro"
+    }
+  },
+  "beadShapes": {
+    "round": "Redonda",
+    "jewel": "Joia",
+    "polygon": "Polígono",
+    "star": "Estrela"
+  },
+  "beadFinishes": {
+    "opaque": "Opaca",
+    "neon": "Néon",
+    "shiny": "Brilhante",
+    "watercolor": "Aguarela",
+    "transparent": "Transparente"
+  }
+}

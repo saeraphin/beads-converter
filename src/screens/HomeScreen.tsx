@@ -1,6 +1,7 @@
 import {
   Alert,
   Button,
+  Center,
   Container,
   Image,
   SegmentedControl,
@@ -13,9 +14,11 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { paths } from "../app/paths";
 import { ImageDropzone } from "../components/ImageDropzone";
+import { LanguageSelect } from "../components/LanguageSelect";
 import { MAX_IMAGE_MEGAPIXELS } from "../data/imageFormats";
 import type { ImageKind } from "../domain/creation";
 import { useCreationsStore } from "../store/creationsStore";
+import { useLanguageStore } from "../store/languageStore";
 import { usePatternStore } from "../store/patternStore";
 import { sizes } from "../theme/tokens";
 
@@ -29,6 +32,9 @@ export function HomeScreen() {
   const lastCreation = useCreationsStore((state) => state.creations[0]);
   const openCreation = useCreationsStore((state) => state.open);
   const startBlank = usePatternStore((state) => state.startBlank);
+
+  const language = useLanguageStore((state) => state.language);
+  const setLanguage = useLanguageStore((state) => state.setLanguage);
 
   const importAndAdjust = async (file: File) => {
     if (await importImage(file, kind)) await navigate(paths.adjust);
@@ -90,6 +96,9 @@ export function HomeScreen() {
         <Text size="sm" c="dimmed">
           {t("home.privacy")}
         </Text>
+        <Center>
+          <LanguageSelect value={language} onChange={setLanguage} />
+        </Center>
       </Stack>
     </Container>
   );

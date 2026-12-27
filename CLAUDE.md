@@ -1,4 +1,7 @@
-# Beads Converter
+# Beadxel Creator
+
+The repository, its URL and the storage keys keep the first name, `beads-converter`:
+changing them would break installed apps and lose saved creations.
 
 Static PWA that turns images and pixel art into water bead patterns.
 Requirements and roadmap: [BRIEF.md](BRIEF.md). Work on one step at a time and
@@ -20,8 +23,11 @@ also look at the result at phone and desktop widths, in light and dark mode.
 
 ## Language
 
-Everything in the repository is in English: code, comments, interface, docs,
+Everything in the repository is in English: code, comments, docs,
 commits.
+
+The interface is translated: a text added to `en.json` goes into every other locale
+file. Keep translations short, they must fit at 320 px.
 
 ## Architecture
 

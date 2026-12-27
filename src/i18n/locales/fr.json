@@ -1,0 +1,480 @@
+{
+  "app": {
+    "name": "Beadxel Creator",
+    "shortName": "Beadxel",
+    "tagline": "Changez vos pixels en beadxels.",
+    "description": "Transformez images et pixel art en modèles de perles à eau.",
+    "disclaimer": "Outil non officiel, sans lien avec le fabricant d’Aquabeads."
+  },
+  "nav": {
+    "main": "Navigation principale",
+    "steps": "Étapes du modèle",
+    "home": "Accueil",
+    "creations": "Créations",
+    "adjust": "Réglages",
+    "locked": "Verrouillé",
+    "draw": "Dessin",
+    "colors": "Couleurs",
+    "edit": "Édition",
+    "print": "Impression"
+  },
+  "home": {
+    "mode": "Type d’image",
+    "pixelArt": "Pixel art",
+    "photo": "Image",
+    "dropTitle": {
+      "pixelArt": "Importer un pixel art",
+      "photo": "Importer une image"
+    },
+    "modeHelp": {
+      "pixelArt": "Chaque pixel du dessin devient une perle.",
+      "photo": "Photos, dessins et logos, réduits à la taille des plaques."
+    },
+    "dropHint": "Choisissez, déposez ou collez un fichier PNG, JPEG, WebP ou GIF.",
+    "blank": "Partir d’une plaque vide",
+    "viewColors": "Voir les couleurs de perles",
+    "privacy": "Vos images restent sur votre appareil. Rien n’est envoyé.",
+    "continue": "Reprendre : {{name}}",
+    "language": "Langue"
+  },
+  "adjust": {
+    "title": "Régler l’image",
+    "noImage": "Ce modèle n’a pas d’image à régler.",
+    "kind": {
+      "pixelArt": "Convertie en pixel art.",
+      "photo": "Convertie comme image."
+    },
+    "switchKind": {
+      "pixelArt": "Convertir comme image",
+      "photo": "Convertir en pixel art"
+    },
+    "grid": "Grille",
+    "gridHelp": "Chaque case devient une perle. Les lignes doivent suivre les pixels du dessin.",
+    "gridUnreliable": "Aucune grille nette trouvée. Réglez la taille des cases pour que les lignes suivent le dessin. Pour une photo ou un logo, convertissez comme image.",
+    "gridLabel": "Image importée avec sa grille",
+    "cellSize": "Taille des cases",
+    "cellSizeHelp": "Les boutons règlent finement.",
+    "smaller": "Cases plus petites",
+    "larger": "Cases plus grandes",
+    "pixels": "{{value, number(maximumFractionDigits: 2)}} px",
+    "percent": "{{value, number(style: percent; maximumFractionDigits: 0)}}",
+    "offsetX": "Décalage horizontal",
+    "offsetY": "Décalage vertical",
+    "cleanup": "Couleurs",
+    "removeBackground": "Retirer le fond",
+    "mergeThreshold": "Fusionner les couleurs proches",
+    "mergeHelp": "À 0, toutes les couleurs sont gardées.",
+    "colorCount_one": "{{count}} couleur",
+    "colorCount_other": "{{count}} couleurs",
+    "placement": "Placement",
+    "size": "Dessin : {{columns}} × {{rows}} pixels",
+    "mode": "Style de placement",
+    "modes": {
+      "merge": {
+        "title": "Centre fusionné",
+        "text": "Une rangée sur deux, les 2 pixels du milieu font 1 perle."
+      },
+      "spread": {
+        "title": "Centre étalé",
+        "text": "Une rangée sur deux, les 2 pixels du milieu font 3 perles. Aucun pixel n’est sauté."
+      },
+      "balanced": {
+        "title": "Équilibré",
+        "text": "Une rangée sur deux saute un pixel répété, là où ça se voit le moins."
+      }
+    },
+    "shorter": "Les rangées de perles sont plus serrées que les pixels : le dessin perd environ 13 % en hauteur.",
+    "boardCount_one": "{{count}} plaque ({{x}} × {{y}})",
+    "boardCount_other": "{{count}} plaques ({{x}} × {{y}})",
+    "autoBoards": "Autant de plaques que nécessaire",
+    "boardsX": "Plaques en largeur",
+    "boardsY": "Plaques en hauteur",
+    "move": "Déplacer le dessin",
+    "moveLeft": "Vers la gauche",
+    "moveRight": "Vers la droite",
+    "moveUp": "Vers le haut",
+    "moveDown": "Vers le bas",
+    "center": "Centrer",
+    "skipped_one": "{{count}} pixel répété sauté pour garder des contours réguliers.",
+    "skipped_other": "{{count}} pixels répétés sautés pour garder des contours réguliers.",
+    "lost_one": "{{count}} pixel sans perle",
+    "lost_other": "{{count}} pixels sans perle",
+    "lostHelp": "Ils sont barrés sur l’image. Déplacez le dessin ou changez le nombre de plaques.",
+    "lostSpread": "« Centre fusionné » rend aussi le dessin plus étroit.",
+    "imageMissing": "L’image d’origine est illisible : la grille et le placement ne peuvent plus changer. Le modèle est intact.",
+    "edited": "Dessin modifié à la main",
+    "editedHelp": "Changer ces réglages convertirait de nouveau l’image et effacerait vos retouches. Pour les garder, dupliquez d’abord le modèle dans Créations.",
+    "removeEdits": "Retirer les retouches",
+    "removeEditsTitle": "Retirer vos retouches ?",
+    "removeEditsText": "Le dessin revient à l’image convertie. Vos choix de perles sont gardés.",
+    "removeEditsConfirm": "Retirer"
+  },
+  "photo": {
+    "framing": "Cadrage",
+    "frame": "Image sous les plaques",
+    "frameHelp": "Glissez l’image pour la déplacer, pincez ou utilisez le curseur pour zoomer. Les flèches du clavier marchent aussi.",
+    "result": "Résultat",
+    "size": "Taille",
+    "zoom": "Zoom",
+    "fill": "Remplir les plaques",
+    "whole": "Image entière",
+    "maxColors": "Nombre maximum de couleurs",
+    "maxColorsHelp": "Moins de couleurs donne des zones plus unies, plus faciles à faire.",
+    "number": "{{value, number}}",
+    "sharpOutlines": "Contours nets",
+    "sharpOutlinesHelp": "Chaque perle prend la couleur principale de sa zone, sans mélange.",
+    "mergeIsolated": "Fusionner les perles isolées",
+    "mergeIsolatedHelp": "Plus facile à faire, mais de petits détails comme les yeux peuvent disparaître.",
+    "light": "Lumière",
+    "brightness": "Luminosité",
+    "contrast": "Contraste",
+    "saturation": "Saturation",
+    "change": "{{value, number(style: percent; maximumFractionDigits: 0; signDisplay: exceptZero)}}",
+    "resetLight": "Réinitialiser",
+    "backgroundHelp": "Vide la couleur unie qui touche les bords."
+  },
+  "draw": {
+    "title": "Dessin",
+    "tool": "Outil",
+    "tools": {
+      "move": "Main",
+      "pencil": "Crayon",
+      "eraser": "Gomme",
+      "pick": "Pipette",
+      "fill": "Seau"
+    },
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "zoomIn": "Zoomer",
+    "zoomOut": "Dézoomer",
+    "zoom": "{{value, number(maximumFractionDigits: 1)}}×",
+    "board": "Zone de dessin",
+    "help": "Ctrl ou ⌘ + molette pour zoomer, Espace + glisser pour déplacer. Au clavier, les flèches vont de perle en perle et Entrée utilise l’outil.",
+    "slot": "Rangée {{row, number}}, perle {{bead, number}} : {{color}}",
+    "emptySlot": "vide",
+    "colors": "Couleurs",
+    "palette": "Palette",
+    "openPalette": "Choisir une couleur. Actuelle : {{name}}",
+    "palettes": {
+      "drawing": "Ce dessin",
+      "beads": "Mes perles",
+      "pico8": "PICO-8",
+      "gameBoy": "Game Boy"
+    },
+    "empty": {
+      "drawing": "Les couleurs du dessin apparaîtront ici.",
+      "beads": "Aucune perle cochée dans votre liste, dans Couleurs."
+    },
+    "colorOption": "{{name}} ({{hex}})",
+    "otherColor": "Autre couleur",
+    "current": "Couleur actuelle : {{name}}"
+  },
+  "colors": {
+    "title": "Couleurs des perles",
+    "approximate": "Le fabricant ne publie pas ses couleurs : ce sont des estimations, à corriger selon vos vraies perles.",
+    "matches": "Correspondances",
+    "matchesHelp": "Chaque couleur du dessin reçoit la perle ronde la plus proche parmi les vôtres. Changez-les au besoin, et cochez celles qui vous conviennent.",
+    "beadFor": "Perle pour {{name}} ({{hex}}) : {{bead}}",
+    "check": "Valider {{name}} ({{hex}})",
+    "checkedCount": "{{count, number}} sur {{total, number}} validées",
+    "noBead": "Aucune perle",
+    "quality": {
+      "close": "Proche",
+      "similar": "Moyen",
+      "far": "Loin"
+    },
+    "locked": "Votre choix",
+    "unlock": "Reprendre la suggestion",
+    "unticked": "Vous aviez choisi {{bead}}, qui n’est plus cochée. Gardez ce remplacement ou choisissez une autre perle.",
+    "deleted": "La perle choisie a été supprimée. Gardez ce remplacement ou choisissez une autre perle.",
+    "keep": "Garder {{bead}}",
+    "shared": "Une autre couleur utilise la même perle. Un contour ou une ombre peut disparaître.",
+    "use": "Utiliser {{bead}}",
+    "many": "Ce dessin a {{count, number}} couleurs. Pour en avoir moins, fusionnez les couleurs proches dans Réglages.",
+    "showMore": "Afficher plus ({{count, number}} restantes)",
+    "noneTicked": "Cochez au moins une perle ci-dessous.",
+    "myBeads": "Mes perles",
+    "myBeadsHelp": "Décochez les perles que vous n’avez pas : elles ne seront jamais utilisées.",
+    "add": "Ajouter une perle",
+    "edit": "Éditer",
+    "editBead": "Éditer {{bead}}",
+    "storage": {
+      "unreadable": "Vos perles enregistrées sont illisibles. Celles par défaut les remplacent.",
+      "notSaved": "Ce navigateur n’a pas enregistré vos perles. Vos changements seront perdus à la fermeture de la page."
+    },
+    "reuse": "Reprendre les couleurs d’une création",
+    "reuseHelp": "Copie ses choix de perles pour les mêmes couleurs. Vos propres choix restent.",
+    "reusePlaceholder": "Choisir une création",
+    "reuseOption_one": "{{name}} ({{count}} couleur)",
+    "reuseOption_other": "{{name}} ({{count}} couleurs)",
+    "allBeads": "Toutes les perles",
+    "tickedCount": "{{count, number}} sur {{total, number}}",
+    "noRoundTicked": "Aucune perle ronde cochée, donc aucune suggestion : seules les rondes sont suggérées. Cochez-en ci-dessous, ou choisissez une perle par couleur.",
+    "showBeads": "{{shape}} : afficher ou masquer"
+  },
+  "edit": {
+    "slots_one": "{{count}} place",
+    "slots_other": "{{count}} places",
+    "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
+    "beads_one": "{{count}} perle",
+    "beads_other": "{{count}} perles",
+    "seams_one": "Dont {{count}} perle à ajouter entre les plaques, en pointillé.",
+    "seams_other": "Dont {{count}} perles à ajouter entre les plaques, en pointillé."
+  },
+  "print": {
+    "title": "Imprimer et partager",
+    "empty": "Aucune perle à imprimer pour l’instant.",
+    "picture": "Image",
+    "pictureLabel": "Image du modèle",
+    "symbols": "Afficher les symboles",
+    "share": "Enregistrer ou partager",
+    "shareHelp": "Sur iPhone, choisissez « Enregistrer l’image » dans le menu pour l’ajouter à vos photos.",
+    "download": "Télécharger l’image",
+    "error": {
+      "drawing": "Ce navigateur n’a pas pu créer l’image.",
+      "sharing": "Le partage a échoué. Téléchargez plutôt l’image."
+    },
+    "realSize": "Impression taille réelle",
+    "realSizeHelp": "Glissez la page sous votre plaque et posez les perles. Imprimez sur A4, à 100 %.",
+    "mirror": "Imprimer en miroir",
+    "print": "Imprimer",
+    "measured": "Longueur de la règle imprimée (mm)",
+    "measuredHelp": "Mesurez la règle en bas d’une page imprimée. Si elle ne fait pas {{length}} mm, entrez sa longueur pour corriger la prochaine impression.",
+    "measuredRefused": "Avec cette longueur, le modèle ne tiendrait pas sur la page. Vérifiez la mesure et imprimez à 100 %.",
+    "correct": "Corriger l’échelle",
+    "correction": "Corrigé à {{correction, number(style: percent; maximumFractionDigits: 1)}}",
+    "resetCorrection": "Réinitialiser",
+    "ruler": "{{length}} mm.",
+    "scaleHelp": "Imprimez à 100 %, sans ajuster à la page.",
+    "board": "Plaque {{number}} sur {{count}}",
+    "plan": "Plan d’assemblage",
+    "mirroredTitle": "{{title}} (miroir)",
+    "entry": "{{count, number}} × {{bead}}"
+  },
+  "creations": {
+    "title": "Créations",
+    "empty": "Aucun modèle pour l’instant. Les images importées sont enregistrées ici automatiquement.",
+    "untitled": "Sans titre",
+    "updated": "{{date, datetime(dateStyle: medium; timeStyle: short)}}",
+    "open": "Ouvrir",
+    "openNamed": "Ouvrir {{name}}",
+    "rename": "Renommer",
+    "renameNamed": "Renommer {{name}}",
+    "renameTitle": "Renommer la création",
+    "name": "Nom",
+    "duplicate": "Dupliquer",
+    "duplicateNamed": "Dupliquer {{name}}",
+    "export": "Exporter",
+    "exportNamed": "Exporter {{name}}",
+    "delete": "Supprimer",
+    "deleteNamed": "Supprimer {{name}}",
+    "deleteTitle": "Supprimer cette création ?",
+    "deleteText": "« {{name}} » et son image seront supprimés de cet appareil. C’est définitif.",
+    "unavailable": "Ce navigateur bloque le stockage : impossible d’enregistrer ou d’ouvrir des créations. La navigation privée peut en être la cause.",
+    "actionFailed": "Ce changement n’a pas pu être enregistré. Réessayez.",
+    "unreadable_one": "{{count}} création illisible. Elle n’a pas été modifiée.",
+    "unreadable_other": "{{count}} créations illisibles. Elles n’ont pas été modifiées.",
+    "onDevice": "Les créations ne sont gardées que sur cet appareil. Effacer les données du navigateur les supprime, et certains navigateurs le font seuls après un temps. Installer l’app réduit ce risque, et un fichier de sauvegarde les protège."
+  },
+  "backup": {
+    "import": "Importer un fichier",
+    "exportAll": "Tout sauvegarder",
+    "exportTitle": "Fichier prêt",
+    "exportText_one": "Il contient {{count}} création, avec son image, ses réglages et ses choix de perles.",
+    "exportText_other": "Il contient {{count}} créations, avec leurs images, leurs réglages et leurs choix de perles.",
+    "exportHelp": "Pour l’ouvrir plus tard, sur n’importe quel appareil : « Importer un fichier » sur cette page.",
+    "share": "Partager",
+    "download": "Télécharger",
+    "fileName": "beadxel-creator",
+    "error": {
+      "exportFailed": "Le fichier n’a pas pu être créé. Réessayez.",
+      "sharing": "Le partage a échoué. Téléchargez plutôt le fichier.",
+      "damaged": "Ce fichier est abîmé ou ne vient pas de cette app. Rien n’a changé.",
+      "unknownVersion": "Ce fichier vient d’une autre version de l’app. Mettez l’app à jour, puis réessayez. Rien n’a changé.",
+      "notSaved": "Les créations n’ont pas pu être enregistrées : le stockage est peut-être plein. Rien n’a changé."
+    },
+    "reportTitle": "Import terminé",
+    "added_one": "{{count}} création ajoutée.",
+    "added_other": "{{count}} créations ajoutées.",
+    "copies_one": "{{count}} création était différente ici : la version importée est ajoutée en copie.",
+    "copies_other": "{{count}} créations étaient différentes ici : les versions importées sont ajoutées en copies.",
+    "ignored_one": "{{count}} création était déjà là.",
+    "ignored_other": "{{count}} créations étaient déjà là.",
+    "empty": "Le fichier ne contient aucune création.",
+    "beadsAdded_one": "{{count}} perle ajoutée à Mes perles.",
+    "beadsAdded_other": "{{count}} perles ajoutées à Mes perles.",
+    "beadsKept": "Ces perles sont différentes dans le fichier, les vôtres sont gardées : {{names, list}}."
+  },
+  "noPattern": {
+    "title": "Aucun modèle",
+    "text": "Importez une image ou partez d’une plaque vide.",
+    "action": "Aller à l’accueil"
+  },
+  "update": {
+    "title": "Mise à jour disponible",
+    "text": "Rechargez pour l’utiliser. Vos modèles sont d’abord enregistrés.",
+    "reload": "Recharger",
+    "later": "Plus tard",
+    "unsaved": "Vos derniers changements n’ont pas pu être enregistrés. Recharger les effacera."
+  },
+  "beads": {
+    "red": "Rouge",
+    "orange": "Orange",
+    "yellow": "Jaune",
+    "pink": "Rose",
+    "purple": "Violet",
+    "blue": "Bleu",
+    "light_blue": "Bleu clair",
+    "light_green": "Vert clair",
+    "green": "Vert",
+    "brown": "Marron",
+    "light_brown": "Marron clair",
+    "light_orange": "Orange clair",
+    "cream": "Crème",
+    "white": "Blanc",
+    "grey": "Gris",
+    "black": "Noir",
+    "light_pink": "Rose clair",
+    "lavender": "Lavande",
+    "sky_blue": "Bleu ciel",
+    "lime": "Citron vert",
+    "gold": "Or",
+    "ochre": "Ocre",
+    "peach": "Pêche",
+    "blue_pink": "Bleu-rose",
+    "pale_green": "Vert pâle",
+    "clear": "Incolore",
+    "dark_brown": "Marron foncé",
+    "silver": "Argent",
+    "copper": "Cuivre",
+    "burgundy": "Bordeaux",
+    "blue_purple": "Bleu-violet",
+    "orange_brown": "Marron orangé"
+  },
+  "importError": {
+    "title": "Impossible d’importer cette image",
+    "unsupported": "Utilisez un fichier PNG, JPEG, WebP ou GIF.",
+    "unreadable": "Le fichier semble abîmé. Essayez-en un autre.",
+    "tooLarge": "L’image dépasse {{megapixels, number}} mégapixels. Réduisez-la, puis réessayez."
+  },
+  "beadForm": {
+    "addTitle": "Ajouter une perle",
+    "editTitle": "Modifier la perle",
+    "name": "Nom",
+    "color": "Couleur",
+    "colorHelp": "Par exemple #FF7A1A",
+    "restore": "Rétablir",
+    "delete": "Supprimer",
+    "errors": {
+      "noName": "Entrez un nom.",
+      "noColor": "Entrez une couleur, comme #FF7A1A."
+    },
+    "shape": "Forme",
+    "finish": "Finition"
+  },
+  "view": {
+    "label": "Affichage",
+    "pure": "Pures",
+    "beads": "Perles",
+    "both": "Les deux",
+    "pureLabel": "Modèle en couleurs pures, {{rows}} rangées décalées",
+    "beadsLabel": "Modèle en perles, {{rows}} rangées décalées"
+  },
+  "materials": {
+    "title": "Perles à préparer",
+    "total": "{{beads}}, {{colors}}",
+    "empty": "Aucune perle pour ce modèle. Cochez ou choisissez des perles dans Couleurs."
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "loading": "Chargement"
+  },
+  "save": {
+    "saving": "Enregistrement…",
+    "saved": "Enregistré",
+    "failed": "Non enregistré",
+    "failedHelp": "Ce navigateur a refusé d’enregistrer le modèle : stockage plein ou bloqué. Gardez cette page ouverte, libérez de la place, puis faites un changement pour réessayer."
+  },
+  "colorNames": {
+    "white": {
+      "light": "Blanc",
+      "plain": "Blanc",
+      "dark": "Blanc"
+    },
+    "black": {
+      "light": "Noir",
+      "plain": "Noir",
+      "dark": "Noir"
+    },
+    "gray": {
+      "light": "Gris clair",
+      "plain": "Gris",
+      "dark": "Gris foncé"
+    },
+    "red": {
+      "light": "Rouge clair",
+      "plain": "Rouge",
+      "dark": "Rouge foncé"
+    },
+    "orange": {
+      "light": "Orange clair",
+      "plain": "Orange",
+      "dark": "Orange foncé"
+    },
+    "yellow": {
+      "light": "Jaune clair",
+      "plain": "Jaune",
+      "dark": "Jaune foncé"
+    },
+    "green": {
+      "light": "Vert clair",
+      "plain": "Vert",
+      "dark": "Vert foncé"
+    },
+    "blue": {
+      "light": "Bleu clair",
+      "plain": "Bleu",
+      "dark": "Bleu foncé"
+    },
+    "purple": {
+      "light": "Violet clair",
+      "plain": "Violet",
+      "dark": "Violet foncé"
+    },
+    "pink": {
+      "light": "Rose clair",
+      "plain": "Rose",
+      "dark": "Rose foncé"
+    },
+    "brown": {
+      "light": "Marron clair",
+      "plain": "Marron",
+      "dark": "Marron foncé"
+    },
+    "beige": {
+      "light": "Beige clair",
+      "plain": "Beige",
+      "dark": "Beige foncé"
+    },
+    "turquoise": {
+      "light": "Turquoise clair",
+      "plain": "Turquoise",
+      "dark": "Turquoise foncé"
+    }
+  },
+  "beadShapes": {
+    "round": "Rond",
+    "jewel": "Bijou",
+    "polygon": "Polygone",
+    "star": "Étoile"
+  },
+  "beadFinishes": {
+    "opaque": "Opaque",
+    "neon": "Néon",
+    "shiny": "Brillant",
+    "watercolor": "Aquarelle",
+    "transparent": "Transparent"
+  }
+}

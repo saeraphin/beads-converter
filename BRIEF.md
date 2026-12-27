@@ -16,7 +16,7 @@ Audience: parents, children with an adult, and craft hobbyists. The tool will be
 - 100% static site: no server, no account, no API key.
 - Images are processed in the browser and never sent anywhere. No trackers.
 - Usable on phone, tablet and computer.
-- Interface in English first. Internationalization is in place from the start, with all texts in locale files.
+- Interface in English, French, Spanish, German, Italian and Portuguese (Portugal), with all texts in locale files. It follows the language of the browser, until another one is chosen on the home page.
 - Code, comments and documentation in English.
 - Project name distinct from the brand, with no official logo or artwork. Visible notice: "Unofficial tool, not affiliated with the maker of Aquabeads".
 - No licensed characters or artwork in the examples provided.
@@ -155,7 +155,7 @@ This is the heart of the project: pixel art is square, the board is not.
 
 - **Bead position** (row `r` and column `c`, from 0): `x = (c + 0.5 × (r mod 2)) × pitchX`; `y = r × pitchY`.
 - **Image mode:** sample the color around the actual center of each bead, never on a square grid shifted afterwards. Proportions are then preserved.
-- **Vocabulary:** a "beadxel" is a pixel turned into a bead. Used as a wink in the interface; the app keeps its name.
+- **Vocabulary:** a "beadxel" is a pixel turned into a bead. It gives the app its name, Beadxel Creator.
 - **Pixel art mode, three options with a side-by-side preview:**
   - _Merge center_ (default): on short rows, the 2 middle pixels of the drawing become 1 bead. If they differ, the closest identical pair is merged instead, so no detail disappears.
   - _Spread center_: on short rows, the 2 middle pixels become 3 beads, or a single one becomes 2. No pixel is skipped, but one board only fits 20 pixels.
