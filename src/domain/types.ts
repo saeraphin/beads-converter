@@ -15,14 +15,23 @@ export interface Board {
   provisional: boolean;
 }
 
+/** In display order, like the finishes. */
+export const BEAD_SHAPES = ["round", "jewel", "polygon", "star"] as const;
+export type BeadShape = (typeof BEAD_SHAPES)[number];
+
+export const BEAD_FINISHES = ["opaque", "neon", "shiny", "watercolor", "transparent"] as const;
+export type BeadFinish = (typeof BEAD_FINISHES)[number];
+
 export interface BeadColor {
+  /** The maker's reference, or a random id for beads added by the user. */
   id: string;
-  /** Only for custom colors; built-in names come from the translations. */
+  /** Translated name. Only for the beads of the maker. */
+  nameKey?: string;
+  /** Typed by the user. Wins over the translated name. */
   name?: string;
   hex: string;
-  /** Single character that identifies the bead without its color. */
-  symbol: string;
-  provisional: boolean;
+  shape: BeadShape;
+  finish: BeadFinish;
 }
 
 export interface SourceColor {

@@ -1,6 +1,7 @@
 import { isPaletteChanges, type PaletteChanges } from "../domain/beadPalette";
 
-const STORAGE_KEY = "beads-converter.palette";
+/** The first version, without the suffix, used beads that are not the maker's. */
+const STORAGE_KEY = "beads-converter.palette.2";
 
 export type LoadedPalette =
   | { status: "empty" }

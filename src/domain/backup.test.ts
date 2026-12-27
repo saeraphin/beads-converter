@@ -5,8 +5,15 @@ import { checkBackup, customBeadsOf, planImport } from "./backup";
 import { buildPalette, importBeads, NO_PALETTE_CHANGES, putBead } from "./beadPalette";
 import type { Creation } from "./creation";
 import { createPattern } from "./pattern";
+import type { BeadColor } from "./types";
 
-const mint = { id: "mint-1", name: "Mint", hex: "#AAF0D1", symbol: "8", provisional: false };
+const mint: BeadColor = {
+  id: "mint-1",
+  name: "Mint",
+  hex: "#AAF0D1",
+  shape: "round",
+  finish: "opaque",
+};
 const pattern = createPattern(board, { boardsX: 1, boardsY: 1 }, [["#aaf0d1", "#000000"]]);
 const creation: Creation = {
   id: "a",
@@ -66,21 +73,21 @@ describe("beads in a file", () => {
   const file = { beads: [mint], untickedIds: null };
 
   it("exports the custom beads that the pattern shows", () => {
-    const changes = putBead(withMint, { ...mint, id: "unused", hex: "#FF0000", symbol: "9" });
+    const changes = putBead(withMint, { ...mint, id: "unused", hex: "#FF0000" });
     expect(customBeadsOf(pattern, buildPalette(defaultPalette, changes))).toEqual([mint]);
   });
 
-  it("adds missing beads, with a free symbol", () => {
+  it("adds missing beads, only once", () => {
     expect(importBeads(defaultPalette, NO_PALETTE_CHANGES, file)).toEqual({
       changes: withMint,
       added: 1,
       kept: [],
     });
-    const taken = putBead(NO_PALETTE_CHANGES, { ...mint, id: "other" });
-    const { changes } = importBeads(defaultPalette, taken, file);
-    expect(changes.beads.map(({ symbol }) => symbol)).toEqual(["8", "9"]);
-    // The new symbol is not a conflict
-    expect(importBeads(defaultPalette, changes, file)).toEqual({ changes, added: 0, kept: [] });
+    expect(importBeads(defaultPalette, withMint, file)).toEqual({
+      changes: withMint,
+      added: 0,
+      kept: [],
+    });
   });
 
   it("keeps the user's version of a bead", () => {
@@ -88,17 +95,19 @@ describe("beads in a file", () => {
     const changes = putBead(NO_PALETTE_CHANGES, own);
     const result = importBeads(defaultPalette, changes, file);
     expect(result).toMatchObject({ changes, added: 0, kept: [own] });
-    const red = { ...defaultPalette.find(({ id }) => id === "red")!, hex: "#FF0000" };
+    const star: BeadColor = { ...mint, shape: "star" };
+    expect(importBeads(defaultPalette, withMint, { ...file, beads: [star] }).kept).toHaveLength(1);
+    const red = { ...defaultPalette.find(({ id }) => id === "1-1")!, hex: "#FF0000" };
     const { kept } = importBeads(defaultPalette, NO_PALETTE_CHANGES, { ...file, beads: [red] });
-    expect(kept.map(({ id }) => id)).toEqual(["red"]);
+    expect(kept.map(({ id }) => id)).toEqual(["1-1"]);
   });
 
   it("restores unticked beads from a full backup, unless the user changed theirs", () => {
-    const full = { beads: [mint], untickedIds: ["red"] };
+    const full = { beads: [mint], untickedIds: ["1-1"] };
     const restored = importBeads(defaultPalette, NO_PALETTE_CHANGES, full).changes;
-    expect(restored).toEqual({ ...withMint, untickedIds: ["red"] });
-    const own = { ...NO_PALETTE_CHANGES, untickedIds: ["blue"] };
-    expect(importBeads(defaultPalette, own, full).changes.untickedIds).toEqual(["blue"]);
+    expect(restored).toEqual({ ...withMint, untickedIds: ["1-1"] });
+    const own = { ...NO_PALETTE_CHANGES, untickedIds: ["1-6"] };
+    expect(importBeads(defaultPalette, own, full).changes.untickedIds).toEqual(["1-6"]);
   });
 });
 
@@ -116,13 +125,13 @@ it("refuses damaged files and unknown versions", () => {
   };
   const backup = {
     format: "beads-converter-backup",
-    version: 1,
+    version: 2,
     creations: [{ record, image: null }],
     beads: [mint],
     untickedIds: null,
   };
   expect(checkBackup(backup)).toBe(backup);
-  expect(checkBackup({ ...backup, version: 2 })).toBe("unknownVersion");
+  expect(checkBackup({ ...backup, version: 1 })).toBe("unknownVersion");
   const withRecord = (changes: object) => ({ creations: [{ record: { ...record, ...changes } }] });
   for (const changes of [
     { format: "other" },

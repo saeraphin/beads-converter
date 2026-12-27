@@ -202,13 +202,13 @@ it("reports unreadable creations, keeps them and opens the others", async () => 
 });
 
 describe("backup file", () => {
-  const mint = { name: "Mint", hex: "#AAF0D1", symbol: "8" };
+  const mint = { name: "Mint", hex: "#AAF0D1", shape: "round", finish: "opaque" } as const;
 
   /** Two creations with a custom bead, then their backup. */
   async function startWithBackup() {
     const app = await startWithCactus();
     app.palette().addBead(mint);
-    app.palette().tickBeads(["red"], false);
+    app.palette().tickBeads(["1-1"], false);
     const [color] = app.pattern().pattern!.sourceColors;
     app.pattern().chooseBead(color!.id, app.palette().palette.at(-1)!.id);
     await app.pattern().importImage(cactus());
@@ -273,7 +273,7 @@ describe("backup file", () => {
       [text.slice(0, -9), "damaged"],
       [damaged, "damaged"],
       ["hello", "damaged"],
-      [text.replace('"version":1', '"version":2'), "unknownVersion"],
+      [text.replace('"version":2', '"version":3'), "unknownVersion"],
     ] as const) {
       await app.backup().importFile(new File([content], "backup.json"));
       expect(app.backup()).toMatchObject({ error, report: null, busy: null });

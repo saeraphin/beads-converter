@@ -2,18 +2,19 @@ import { Combobox, Group, Paper, Text, useCombobox } from "@mantine/core";
 import { IconSelector } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+import { groupBeads } from "../domain/beadPalette";
 import type { BeadColor } from "../domain/types";
-import { beadName } from "../i18n";
 import { sizes } from "../theme/tokens";
 import classes from "./BeadSelect.module.css";
-import { BeadSwatch } from "./BeadSwatch";
+import { BeadIcon } from "./BeadIcon";
+import { BeadLabel } from "./BeadLabel";
 import { HexCode } from "./HexCode";
 
-/** Cannot be a bead id: those are names or random ids. */
+/** Cannot be a bead id: those are references or random ids. */
 const NO_BEAD = "";
 
 interface BeadSelectProps {
-  /** Beads to choose from, in display order. */
+  /** Beads to choose from, grouped by shape and otherwise in this order. */
   beads: readonly BeadColor[];
   value: BeadColor | null;
   /** Read by screen readers instead of the content. */
@@ -37,6 +38,8 @@ export function BeadSelect({ beads, value, label, children, onChange }: BeadSele
       store={list}
       width="max-content"
       position="bottom-end"
+      // A drawing has dozens of these lists, each with a hundred beads
+      keepMounted={false}
       onOptionSubmit={(beadId) => {
         onChange(beadId || null);
         list.closeDropdown();
@@ -59,20 +62,27 @@ export function BeadSelect({ beads, value, label, children, onChange }: BeadSele
       </Combobox.Target>
       <Combobox.Dropdown>
         <Combobox.Options mah={sizes.optionList} className={classes.options}>
-          {beads.map((bead) => (
-            <Combobox.Option key={bead.id} value={bead.id} active={bead.id === selected}>
-              <Group gap="sm" wrap="nowrap">
-                <BeadSwatch color={bead} size="sm" />
-                <div>
-                  <Text size="sm">{beadName(t, bead)}</Text>
-                  <HexCode hex={bead.hex} />
-                </div>
-              </Group>
-            </Combobox.Option>
-          ))}
+          {/* First: it would be hard to find after so many beads */}
           <Combobox.Option value={NO_BEAD} active={selected === NO_BEAD}>
             <Text size="sm">{t("colors.noBead")}</Text>
           </Combobox.Option>
+          {groupBeads(beads).map((group) => (
+            <Combobox.Group key={group.shape} label={t(`beadShapes.${group.shape}`)}>
+              {group.beads.map((bead) => (
+                <Combobox.Option key={bead.id} value={bead.id} active={bead.id === selected}>
+                  <Group gap="sm" wrap="nowrap">
+                    <BeadIcon bead={bead} size="sm" />
+                    <div>
+                      <Text size="sm">
+                        <BeadLabel bead={bead} />
+                      </Text>
+                      <HexCode hex={bead.hex} />
+                    </div>
+                  </Group>
+                </Combobox.Option>
+              ))}
+            </Combobox.Group>
+          ))}
         </Combobox.Options>
       </Combobox.Dropdown>
     </Combobox>

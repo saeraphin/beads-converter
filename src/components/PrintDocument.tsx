@@ -2,7 +2,7 @@ import { Paper, SimpleGrid } from "@mantine/core";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { a4, pageLayout } from "../data/paper";
-import { beadColors, beadSymbols, countByBead } from "../domain/beadCounts";
+import { countByBead, type BeadSymbols } from "../domain/beadCounts";
 import { sizeMm } from "../domain/geometry";
 import { countBeads, countSeamBeads } from "../domain/pattern";
 import type { BoardCount } from "../domain/placement";
@@ -42,32 +42,38 @@ interface PrintDocumentProps {
   board: Board;
   boards: BoardCount;
   beads: (BeadColor | null)[][];
+  symbols: BeadSymbols;
   name: string;
   settings: Pick<PrintSettings, "mirrored" | "printSymbols" | "correction">;
 }
 
 /** Every page to print, also shown on screen. */
-export function PrintDocument({ board, boards, beads, name, settings }: PrintDocumentProps) {
+export function PrintDocument({
+  board,
+  boards,
+  beads,
+  symbols,
+  name,
+  settings,
+}: PrintDocumentProps) {
   const { t } = useTranslation();
   const { mirrored, printSymbols, correction } = settings;
   const { boardsX, boardsY } = boards;
 
-  const { area, colors, pages, entries } = useMemo(() => {
-    const rows = mirrored ? mirrorRows(beads) : beads;
+  const { area, rows, pages, entries } = useMemo(() => {
+    const printed = mirrored ? mirrorRows(beads) : beads;
     const drawing = drawingArea(a4, correction);
-    const counts = countByBead(rows);
-    const sections = splitBoards(rows, board, { boardsX, boardsY }).map(
+    const counts = countByBead(printed);
+    const sections = splitBoards(printed, board, { boardsX, boardsY }).map(
       ({ number, rows: slots }) => ({
         number,
         rows: slots,
         slots: sectionSlots(board, slots),
-        colors: beadColors(slots),
-        symbols: beadSymbols(slots),
       }),
     );
     return {
       area: drawing,
-      colors: beadColors(rows),
+      rows: printed,
       entries: counts,
       pages: layoutPages(sections, counts, { area: drawing, layout: pageLayout, board }),
     };
@@ -80,7 +86,7 @@ export function PrintDocument({ board, boards, beads, name, settings }: PrintDoc
   const seams = countSeamBeads(beads, board, boardsX);
   const boardCount = boardsX * boardsY;
   const list = (listed: typeof entries) => (
-    <PrintedBeadList area={area} total={total} entries={listed} />
+    <PrintedBeadList area={area} total={total} entries={listed} symbols={symbols} />
   );
   const titled = (title: string) => (mirrored ? t("print.mirroredTitle", { title }) : title);
   const planArea = {
@@ -108,7 +114,7 @@ export function PrintDocument({ board, boards, beads, name, settings }: PrintDoc
                     board={board}
                     boardsX={boardsX}
                     boardsY={boardsY}
-                    colors={colors}
+                    beads={rows}
                     area={planArea}
                   />
                 </g>
@@ -123,8 +129,8 @@ export function PrintDocument({ board, boards, beads, name, settings }: PrintDoc
                   board={board}
                   area={area}
                   slots={section.slots}
-                  colors={section.colors}
-                  symbols={printSymbols ? section.symbols : undefined}
+                  beads={section.rows}
+                  symbols={printSymbols ? symbols : undefined}
                 />
                 {printed.entries.length > 0 && (
                   <g transform={`translate(0 ${sizeMm(board).height + pageLayout.gapMm})`}>

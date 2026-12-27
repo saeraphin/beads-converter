@@ -12,11 +12,12 @@ import {
 import { IconAlertTriangle, IconArrowRight } from "@tabler/icons-react";
 import { useTranslation } from "react-i18next";
 import { matchQuality, type ColorMatch } from "../domain/colorMatching";
-import { beadName } from "../i18n";
+import { beadDescription } from "../i18n";
 import { sizes } from "../theme/tokens";
 import classes from "./ColorMatchCard.module.css";
 import { BeadSelect } from "./BeadSelect";
-import { BeadSwatch } from "./BeadSwatch";
+import { BeadIcon } from "./BeadIcon";
+import { BeadLabel } from "./BeadLabel";
 import { ColorSummary } from "./ColorSummary";
 import { useColorName } from "./useColorName";
 
@@ -24,6 +25,8 @@ const QUALITY_COLORS = { close: "green", similar: "orange", far: "red" };
 
 interface ColorMatchCardProps {
   match: ColorMatch;
+  /** Character of the bead on the pattern. */
+  symbol?: string;
   /** Slots with this color. */
   count: number;
   onChoose: (beadId: string | null) => void;
@@ -32,19 +35,26 @@ interface ColorMatchCardProps {
 }
 
 /** A pure color, its bead, and what to watch out for. Only one line once it is checked. */
-export function ColorMatchCard({ match, count, onChoose, onUnlock, onCheck }: ColorMatchCardProps) {
+export function ColorMatchCard({
+  match,
+  symbol,
+  count,
+  onChoose,
+  onUnlock,
+  onCheck,
+}: ColorMatchCardProps) {
   const { t } = useTranslation();
   const { color, bead, distance, status, unavailableBead, shared, alternative, ranking } = match;
-  const { checked } = match;
+  const { checked, suggestion } = match;
   const name = useColorName()(color.hex);
-  const chosenName = bead ? beadName(t, bead) : t("colors.noBead");
+  const chosenName = bead ? beadDescription(t, bead) : t("colors.noBead");
   const quality = distance === null ? null : matchQuality(distance);
-  const isSuggestion = bead?.id === ranking[0]?.bead.id;
+  const isSuggestion = bead?.id === suggestion?.id;
 
   const beadSummary = (
     <ColorSummary
-      swatch={bead && <BeadSwatch color={bead} size="sm" />}
-      name={chosenName}
+      swatch={bead && <BeadIcon bead={bead} symbol={symbol} size="sm" />}
+      name={bead ? <BeadLabel bead={bead} /> : chosenName}
       details={
         checked
           ? undefined
@@ -73,7 +83,7 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock, onCheck }: Co
           <div className={classes.sides}>
             <div className={classes.color}>
               <ColorSummary
-                swatch={<ColorSwatch color={color.hex} size={sizes.beadSwatch.sm} />}
+                swatch={<ColorSwatch color={color.hex} size={sizes.beadIcon.sm} />}
                 name={name}
                 details={
                   checked
@@ -90,7 +100,7 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock, onCheck }: Co
               />
             </div>
             <div className={classes.arrow}>
-              <Center h={sizes.beadSwatch.sm}>
+              <Center h={sizes.beadIcon.sm}>
                 <IconArrowRight size={sizes.inlineIcon} aria-hidden />
               </Center>
             </div>
@@ -138,12 +148,12 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock, onCheck }: Co
           <Alert color="orange" p="xs">
             <Text size="xs">
               {unavailableBead
-                ? t("colors.unticked", { bead: beadName(t, unavailableBead) })
+                ? t("colors.unticked", { bead: beadDescription(t, unavailableBead) })
                 : t("colors.deleted")}
             </Text>
             {bead && (
               <Button mt="xs" size="compact-xs" variant="light" onClick={() => onChoose(bead.id)}>
-                {t("colors.keep", { bead: beadName(t, bead) })}
+                {t("colors.keep", { bead: beadDescription(t, bead) })}
               </Button>
             )}
           </Alert>
@@ -158,7 +168,7 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock, onCheck }: Co
                 variant="light"
                 onClick={() => onChoose(alternative.id)}
               >
-                {t("colors.use", { bead: beadName(t, alternative) })}
+                {t("colors.use", { bead: beadDescription(t, alternative) })}
               </Button>
             )}
           </Alert>

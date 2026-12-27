@@ -5,7 +5,7 @@ import classes from "./ColorSummary.module.css";
 
 interface ColorSummaryProps {
   swatch: ReactNode;
-  name: string;
+  name: ReactNode;
   /** Lines under the name. Without them, only the name is shown. */
   details?: { hex: string | null; note: ReactNode };
 }

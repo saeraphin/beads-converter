@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   BEAD_GAP_MM,
+  FACET_OPACITY,
   PICTURE_MARGIN_MM,
   PICTURE_PIXELS_PER_MM,
   SYMBOL_SIZE_MM,
@@ -8,9 +9,9 @@ import {
 import { findBoard } from "../data/boards";
 import { MAX_IMAGE_PIXELS } from "../data/imageFormats";
 import { a4, pageLayout, RULER_LENGTH_MM } from "../data/paper";
-import { beadColors, beadSymbols } from "../domain/beadCounts";
+import type { BeadSymbols } from "../domain/beadCounts";
 import { pureColors } from "../domain/pattern";
-import { layoutPicture } from "../domain/picture";
+import { beadCells, colorCells, layoutPicture } from "../domain/picture";
 import { correctScale } from "../domain/printLayout";
 import type { PrintSettings } from "../domain/printSettings";
 import type { BeadColor, Board, Pattern } from "../domain/types";
@@ -31,6 +32,7 @@ interface PrintState {
   drawPattern: (
     pattern: Pattern,
     beads: (BeadColor | null)[][],
+    symbols: BeadSymbols,
     options: Pick<PrintSettings, "pictureView" | "pictureSymbols"> & { name: string },
   ) => Promise<void>;
   clearPicture: () => void;
@@ -72,7 +74,7 @@ export const usePrintStore = create<PrintState>()((set, get) => {
 
     resetCorrection: () => update({ correction: 1 }),
 
-    drawPattern: async (pattern, beads, { pictureView, pictureSymbols, name }) => {
+    drawPattern: async (pattern, beads, symbols, { pictureView, pictureSymbols, name }) => {
       clearPicture();
       const drawing = latestDrawing;
       const showsBeads = pictureView === "beads";
@@ -81,14 +83,16 @@ export const usePrintStore = create<PrintState>()((set, get) => {
         board &&
         layoutPicture(
           board,
-          showsBeads ? beadColors(beads) : pureColors(pattern),
-          showsBeads && pictureSymbols ? beadSymbols(beads) : null,
+          showsBeads
+            ? beadCells(beads, pictureSymbols ? symbols : null)
+            : colorCells(pureColors(pattern)),
           {
             pixelsPerMm: PICTURE_PIXELS_PER_MM,
             maxPixels: MAX_IMAGE_PIXELS,
             marginMm: PICTURE_MARGIN_MM,
             beadGapMm: BEAD_GAP_MM,
             symbolSizeMm: SYMBOL_SIZE_MM,
+            facetOpacity: FACET_OPACITY,
           },
         );
       if (!layout) return;

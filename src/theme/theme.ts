@@ -18,9 +18,9 @@ export const theme = createTheme({
   components: {
     // Comfortable touch targets
     Button: Button.extend({ defaultProps: { size: "md" } }),
-    // Labels can be taller than the box, such as bead swatches
+    // Labels can be taller than the box, such as bead icons
     Checkbox: Checkbox.extend({ styles: { body: { alignItems: "center" } } }),
-    ColorSwatch: ColorSwatch.extend({ defaultProps: { size: sizes.beadSwatch.md } }),
+    ColorSwatch: ColorSwatch.extend({ defaultProps: { size: sizes.beadIcon.md } }),
     // Containers only limit the width; the page already adds the padding
     Container: Container.extend({ defaultProps: { size: "md", p: 0, w: "100%" } }),
     // 16 px text: Safari on iPhone zooms the page when a smaller field gets the focus

@@ -1,14 +1,15 @@
 import { sizeMm, type Slot } from "../domain/geometry";
 import type { Size } from "../domain/printLayout";
-import type { Board } from "../domain/types";
+import type { BeadColor, Board } from "../domain/types";
+import type { BeadSymbols } from "../domain/beadCounts";
 import { BeadDots } from "./BeadDots";
 
 interface PrintedBoardProps {
   board: Board;
   area: Size;
   slots: Slot[];
-  colors: (string | null)[][];
-  symbols?: (string | null)[][];
+  beads: (BeadColor | null)[][];
+  symbols?: BeadSymbols;
 }
 
 /** One board at its real size, centered on the page. */

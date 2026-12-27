@@ -1,6 +1,7 @@
 import { Alert, Button, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { BeadSymbols } from "../domain/beadCounts";
 import type { ColorMatch } from "../domain/colorMatching";
 import { ColorMatchCard } from "./ColorMatchCard";
 import { PlainList } from "./PlainList";
@@ -13,6 +14,7 @@ interface ColorMatchListProps {
   /** Most used color first. */
   matches: readonly ColorMatch[];
   counts: ReadonlyMap<string | null, number>;
+  symbols: BeadSymbols;
   onChoose: (colorId: string, beadId: string | null) => void;
   onUnlock: (colorId: string) => void;
   /** Approves the bead shown for a color, or takes it back. */
@@ -22,6 +24,7 @@ interface ColorMatchListProps {
 export function ColorMatchList({
   matches,
   counts,
+  symbols,
   onChoose,
   onUnlock,
   onCheck,
@@ -46,6 +49,7 @@ export function ColorMatchList({
           <ColorMatchCard
             key={match.color.id}
             match={match}
+            symbol={match.bead ? symbols.get(match.bead.id) : undefined}
             count={counts.get(match.color.id) ?? 0}
             onChoose={(beadId) => onChoose(match.color.id, beadId)}
             onUnlock={() => onUnlock(match.color.id)}

@@ -41,7 +41,7 @@ export const usePaletteStore = create<PaletteState>()((set, get) => {
       storageError: savePalette(next) ? null : "notSaved",
     });
   const editBead = (id: string, draft: BeadDraft) =>
-    update(putBead(get().changes, { ...draft, id, provisional: false }));
+    update(putBead(get().changes, { ...draft, id }));
 
   return {
     changes,

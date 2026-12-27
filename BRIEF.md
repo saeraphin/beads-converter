@@ -59,7 +59,11 @@ Check during the first print test: 108.3 mm between the centers of the first and
 
 ### Starting palette
 
-30 **approximate** colors, taken from [2] (keep the attribution and the MIT notice). These are not official values: mark them `provisional: true` and make them editable.
+The 97 beads sold in refills, with the maker's references: 44 round, 8 jewel (faceted), 13 polygon and 32 star beads, in up to five finishes (opaque, neon, shiny, watercolor, transparent). References start with the shape: 1-14 is round, 4-14 is a star. The same number can be another color in another shape.
+
+The maker publishes no color values: they were measured on the printed legend, or on photos when there is none. They are estimates, and every bead can be edited.
+
+Only round beads are suggested. The other shapes are chosen by hand.
 
 The list lives in `src/data/palette.ts`, and the names in `src/i18n/locales/en.json`.
 
@@ -205,6 +209,4 @@ Stop after each step for validation.
 
 Ideas for later steps, to be specified:
 
-- **Official color references**: the maker (Epoch) sells beads by color in Japan, each with a name and an "AQ-" reference, such as AQ-112 black or AQ-238 caramel brown. So far they were only seen in shop listings, sometimes contradictory. Confirm them on the maker's site or on boxes, then add them to the palette.
-- **Other bead shapes**: faceted (polyhedron) and star beads.
-- **Translucent colors**.
+- **Finishes on screen**: neon, shiny, watercolor and transparent beads are only told apart by their name.

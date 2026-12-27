@@ -25,9 +25,34 @@ void i18next.use(initReactI18next).init({
   interpolation: { escapeValue: false }, // React already escapes
 });
 
-/** Custom colors carry their own name; built-in ones are translated. */
-export function beadName(t: TFunction, color: BeadColor): string {
-  return color.name ?? t(`beads.${color.id as keyof typeof en.beads}`);
+/** Beads named by the user carry their own name; the others are translated. */
+export function beadColorName(t: TFunction, { name, nameKey, hex }: BeadColor): string {
+  if (name) return name;
+  return nameKey ? t(`beads.${nameKey as keyof typeof en.beads}`) : hex;
+}
+
+/** The maker's reference, for the beads that have one. */
+export function beadReference({ nameKey, id }: BeadColor): string | null {
+  return nameKey ? id : null;
+}
+
+/** Readable name, then the maker's reference: "Red 1-1". */
+export function beadName(t: TFunction, bead: BeadColor): string {
+  return [beadColorName(t, bead), beadReference(bead)].filter(Boolean).join(" ");
+}
+
+/** Next to the drawing of a bead, which shows its shape: "Red 4-29, shiny". */
+export function beadNameAndFinish(t: TFunction, bead: BeadColor): string {
+  const { finish } = bead;
+  const name = beadName(t, bead);
+  return finish === "opaque" ? name : `${name}, ${t(`beadFinishes.${finish}`).toLowerCase()}`;
+}
+
+/** For texts without a drawing: "Red 4-29, shiny, star". */
+export function beadDescription(t: TFunction, bead: BeadColor): string {
+  const { shape } = bead;
+  const name = beadNameAndFinish(t, bead);
+  return shape === "round" ? name : `${name}, ${t(`beadShapes.${shape}`).toLowerCase()}`;
 }
 
 /** Everyday name of any color. */

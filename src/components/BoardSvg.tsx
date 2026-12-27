@@ -1,21 +1,17 @@
 import { memo, useMemo, type ReactNode, type Ref } from "react";
 import { listSlots, sizeMm } from "../domain/geometry";
 import type { Board } from "../domain/types";
-import { BeadDots } from "./BeadDots";
+import { BeadDots, type BeadDotsContent } from "./BeadDots";
 import classes from "./BoardSvg.module.css";
 
 /** Space between the beads and the frame. */
 const FRAME_PADDING_MM = 3;
 /** Space around the frame, so that its stroke is not clipped. */
 const OUTER_MARGIN_MM = 0.5;
-interface BoardSvgProps {
+interface BoardSvgProps extends BeadDotsContent {
   board: Board;
   boardsX?: number;
   boardsY?: number;
-  /** #rrggbb or null per slot, one entry per row. Without it, the board is empty. */
-  colors?: (string | null)[][];
-  /** One character or null per slot, drawn on the bead. */
-  symbols?: (string | null)[][];
   label: string;
   ref?: Ref<SVGSVGElement>;
   /** Drawn over the beads, in millimetres. */
@@ -28,6 +24,7 @@ export const BoardSvg = memo(function BoardSvg({
   boardsX = 1,
   boardsY = 1,
   colors,
+  beads,
   symbols,
   label,
   ref,
@@ -57,7 +54,7 @@ export const BoardSvg = memo(function BoardSvg({
         height={frameHeight}
         rx={FRAME_PADDING_MM}
       />
-      <BeadDots board={board} slots={slots} colors={colors} symbols={symbols} />
+      <BeadDots board={board} slots={slots} colors={colors} beads={beads} symbols={symbols} />
       {children}
     </svg>
   );

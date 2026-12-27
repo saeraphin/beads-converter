@@ -1,73 +1,68 @@
 import { memo, useMemo } from "react";
-import { BEAD_GAP_MM, SYMBOL_SIZE_MM } from "../data/beadDrawing";
-import { readableTextTone } from "../domain/color";
+import { BEAD_GAP_MM } from "../data/beadDrawing";
+import type { BeadSymbols } from "../domain/beadCounts";
 import { slotsByRow, type Slot } from "../domain/geometry";
-import type { Board } from "../domain/types";
+import type { BeadColor, Board } from "../domain/types";
 import classes from "./BeadDots.module.css";
+import { BeadMark } from "./BeadMark";
 
 /** Empty holes are drawn smaller, so that white beads stand out. */
 const EMPTY_HOLE_SCALE = 0.4;
+
+/** What fills the slots: either pure colors, or beads. Without both, the board is empty. */
+export interface BeadDotsContent {
+  /** #rrggbb or null per slot, one entry per row. Drawn as round beads. */
+  colors?: (string | null)[][];
+  /** Bead or null per slot, one entry per row. */
+  beads?: (BeadColor | null)[][];
+  /** Drawn on the beads. */
+  symbols?: BeadSymbols;
+}
 
 interface BeadRowProps {
   board: Board;
   /** Slots of the same row. */
   slots: Slot[];
   colors?: (string | null)[];
-  symbols?: (string | null)[];
+  beads?: (BeadColor | null)[];
+  symbols?: BeadSymbols;
 }
 
 /** Drawn again only when this row changes, which keeps the editor fast. */
-const BeadRow = memo(function BeadRow({ board, slots, colors, symbols }: BeadRowProps) {
+const BeadRow = memo(function BeadRow({ board, slots, colors, beads, symbols }: BeadRowProps) {
   const beadRadius = (board.beadDiameterMm - BEAD_GAP_MM) / 2;
-  return (
-    <>
-      {slots.map(({ col, x, y, isSeam }) => {
-        const color = colors?.[col];
-        const className = [classes.slot, !color && classes.empty, isSeam && classes.seam]
-          .filter(Boolean)
-          .join(" ");
-        return (
-          <circle
-            key={col}
-            className={className}
-            fill={color ?? undefined}
-            cx={x}
-            cy={y}
-            r={color ? beadRadius : beadRadius * EMPTY_HOLE_SCALE}
-          />
-        );
-      })}
-      {symbols &&
-        slots.map(({ col, x, y }) => {
-          const symbol = symbols[col];
-          const color = colors?.[col];
-          if (!symbol) return null;
-          return (
-            <text
-              key={col}
-              className={classes.symbol}
-              fontSize={SYMBOL_SIZE_MM}
-              fill={color ? readableTextTone(color) : undefined}
-              x={x}
-              y={y}
-            >
-              {symbol}
-            </text>
-          );
-        })}
-    </>
-  );
+  return slots.map(({ col, x, y, isSeam }) => {
+    const bead = beads?.[col];
+    const hex = bead?.hex ?? colors?.[col];
+    const seamClass = isSeam ? classes.seam : "";
+    if (!hex) {
+      const className = `${classes.empty} ${seamClass}`;
+      return (
+        <circle key={col} className={className} cx={x} cy={y} r={beadRadius * EMPTY_HOLE_SCALE} />
+      );
+    }
+    return (
+      <BeadMark
+        key={col}
+        className={seamClass}
+        hex={hex}
+        shape={bead?.shape ?? "round"}
+        symbol={bead ? symbols?.get(bead.id) : undefined}
+        x={x}
+        y={y}
+        radius={beadRadius}
+      />
+    );
+  });
 });
 
-interface BeadDotsProps {
+interface BeadDotsProps extends BeadDotsContent {
   board: Board;
   slots: Slot[];
-  colors?: (string | null)[][];
-  symbols?: (string | null)[][];
 }
 
 /** Beads and empty holes, inside a drawing in millimetres. */
-export function BeadDots({ board, slots, colors, symbols }: BeadDotsProps) {
+export function BeadDots({ board, slots, colors, beads, symbols }: BeadDotsProps) {
   const rows = useMemo(() => slotsByRow(slots), [slots]);
   return rows.map(([row, rowSlots]) => (
     <BeadRow
@@ -75,7 +70,8 @@ export function BeadDots({ board, slots, colors, symbols }: BeadDotsProps) {
       board={board}
       slots={rowSlots}
       colors={colors?.[row]}
-      symbols={symbols?.[row]}
+      beads={beads?.[row]}
+      symbols={symbols}
     />
   ));
 }
