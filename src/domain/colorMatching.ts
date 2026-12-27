@@ -48,8 +48,9 @@ const SIMILAR_DISTANCE = 0.15;
  * than in `toPerceptual`. Set by eye on pixel art palettes.
  */
 const HUE_WEIGHT = 1.5;
-/** Black beads are not pure black. Anything darker looks the same once made of beads. */
+/** Real beads are neither pure black nor pure white: beyond these, all look the same. */
 const DARKEST_LIGHTNESS = 0.2;
+const LIGHTEST_LIGHTNESS = 0.95;
 
 export function matchQuality(distance: number): MatchQuality {
   if (distance <= CLOSE_DISTANCE) return "close";
@@ -63,7 +64,8 @@ export function rankBeads(hex: string, beads: readonly PaletteBead[]): RankedBea
 
 function toMatchable(hex: string): ReturnType<typeof toPerceptual> {
   const [lightness, a, b] = toPerceptual(hex);
-  return [Math.max(lightness, DARKEST_LIGHTNESS), a * HUE_WEIGHT, b * HUE_WEIGHT];
+  const visibleLightness = Math.min(Math.max(lightness, DARKEST_LIGHTNESS), LIGHTEST_LIGHTNESS);
+  return [visibleLightness, a * HUE_WEIGHT, b * HUE_WEIGHT];
 }
 
 /** Converts the beads only once, for patterns with many colors. */
