@@ -20,6 +20,8 @@ export const sizes = {
   /** Full screen, even when the browser bars of a phone show or hide. */
   page: "100dvh",
   navIcon: rem(24),
+  /** As tall as the text of the navigation. */
+  lockIcon: rem(14),
   beadSwatch: { sm: rem(24), md: rem(44) },
   /** Small enough to show a whole palette, large enough for a finger. */
   paletteColor: rem(36),

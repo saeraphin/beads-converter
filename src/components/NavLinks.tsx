@@ -1,4 +1,5 @@
 import { Flex, Group, Text, UnstyledButton } from "@mantine/core";
+import { IconLock } from "@tabler/icons-react";
 import type { ComponentType } from "react";
 import { Link } from "react-router";
 import { sizes } from "../theme/tokens";
@@ -10,13 +11,15 @@ export interface NavItem {
   icon: ComponentType<{ size?: string | number }>;
   /** "section": the current page is one of those behind the link. */
   active: "page" | "section" | false;
+  /** Shows a padlock with this text for screen readers. The link still works. */
+  lockedLabel?: string;
 }
 
 /** Links sharing the full width. Texts go below the icons on phones, beside them elsewhere. */
 export function NavLinks({ label, items }: { label: string; items: readonly NavItem[] }) {
   return (
     <Group component="nav" aria-label={label} className={classes.links} gap="xs" grow wrap="nowrap">
-      {items.map(({ to, label: text, icon: Icon, active }) => (
+      {items.map(({ to, label: text, icon: Icon, active, lockedLabel }) => (
         <UnstyledButton
           key={text}
           component={Link}
@@ -32,9 +35,14 @@ export function NavLinks({ label, items }: { label: string; items: readonly NavI
             columnGap="xs"
           >
             <Icon size={sizes.navIcon} />
-            <Text fz={{ base: "xs", sm: "sm" }} fw="medium">
-              {text}
-            </Text>
+            <Group gap={0} wrap="nowrap">
+              <Text fz={{ base: "xs", sm: "sm" }} fw="medium">
+                {text}
+              </Text>
+              {lockedLabel && (
+                <IconLock size={sizes.lockIcon} role="img" aria-label={lockedLabel} />
+              )}
+            </Group>
           </Flex>
         </UnstyledButton>
       ))}

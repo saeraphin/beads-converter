@@ -5,6 +5,7 @@ import { NavBar } from "../components/NavBar";
 import { SaveStatus } from "../components/SaveStatus";
 import { UpdatePrompt } from "../components/UpdatePrompt";
 import { useCreationsStore } from "../store/creationsStore";
+import { usePatternStore } from "../store/patternStore";
 import print from "../theme/print.module.css";
 import { safeArea, sizes } from "../theme/tokens";
 import { paths } from "./paths";
@@ -18,6 +19,7 @@ export function Layout() {
 
   const flush = useCreationsStore((state) => state.flush);
   const saveStatus = useCreationsStore((state) => state.saveStatus);
+  const adjustLocked = usePatternStore((state) => state.source?.edited ?? false);
   // After a reload, the open pattern comes back from the creations
   const reopening = useCreationsStore((state) => state.status === "loading") && isEditing;
 
@@ -28,7 +30,7 @@ export function Layout() {
       mih={sizes.page}
       className={print.plain}
     >
-      <NavBar>
+      <NavBar adjustLocked={adjustLocked}>
         <UpdatePrompt beforeReload={flush} unsaved={saveStatus === "failed"} />
       </NavBar>
       <Box
