@@ -36,6 +36,10 @@ interface PatternState {
   updateSettings: (changes: Partial<PixelArtSettings>) => void;
   /** Changes the cell size and realigns the grid on the image. */
   setCellSize: (cellSize: number) => void;
+  /** Locks a bead for a color; null = no bead. */
+  chooseBead: (colorId: string, beadId: string | null) => void;
+  /** Goes back to the suggested bead. */
+  unlockColor: (colorId: string) => void;
   startBlank: (board?: Board) => void;
   clear: () => void;
 }
@@ -76,16 +80,30 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
   },
 
   updateSettings: (changes) => {
-    const { source } = get();
-    if (!source) return;
+    const { source, pattern: previous } = get();
+    if (!source || !previous) return;
     const settings = { ...source.settings, ...changes };
     const { pattern, conversions } = convert(source.image, settings, referenceBoard);
-    set({ pattern, source: { ...source, settings, conversions } });
+    const { colorMapping } = previous;
+    set({ pattern: { ...pattern, colorMapping }, source: { ...source, settings, conversions } });
   },
 
   setCellSize: (cellSize) => {
     const { source, updateSettings } = get();
     if (source) updateSettings({ grid: alignGrid(source.image, cellSize) });
+  },
+
+  chooseBead: (colorId, beadId) => {
+    const { pattern } = get();
+    if (!pattern) return;
+    set({ pattern: { ...pattern, colorMapping: { ...pattern.colorMapping, [colorId]: beadId } } });
+  },
+
+  unlockColor: (colorId) => {
+    const { pattern } = get();
+    if (!pattern) return;
+    const { [colorId]: _unlocked, ...colorMapping } = pattern.colorMapping;
+    set({ pattern: { ...pattern, colorMapping } });
   },
 
   startBlank: (board = referenceBoard) => {

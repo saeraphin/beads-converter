@@ -20,7 +20,7 @@ export const sizes = {
   headerHeight: rem(56),
   /** Bottom navigation, on phones only. */
   bottomNavHeight: rem(62),
-  beadSwatch: rem(44),
+  beadSwatch: { sm: rem(24), md: rem(44) },
   logo: rem(112),
   /** Leaves room for the controls on small screens. */
   imagePreview: "60vh",

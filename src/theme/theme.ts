@@ -2,6 +2,7 @@ import {
   Affix,
   AppShell,
   Button,
+  Checkbox,
   ColorSwatch,
   Container,
   createTheme,
@@ -28,7 +29,9 @@ export const theme = createTheme({
     }),
     // Comfortable touch targets
     Button: Button.extend({ defaultProps: { size: "md" } }),
-    ColorSwatch: ColorSwatch.extend({ defaultProps: { size: sizes.beadSwatch } }),
+    // Labels can be taller than the box, such as bead swatches
+    Checkbox: Checkbox.extend({ styles: { body: { alignItems: "center" } } }),
+    ColorSwatch: ColorSwatch.extend({ defaultProps: { size: sizes.beadSwatch.md } }),
     // Containers only limit the width; AppShell already adds the padding
     Container: Container.extend({ defaultProps: { size: "md", p: 0, w: "100%" } }),
     Paper: Paper.extend({ defaultProps: { p: "md", shadow: "md", withBorder: true } }),

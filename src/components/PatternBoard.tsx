@@ -2,13 +2,25 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { findBoard } from "../data/boards";
 import { pureColors } from "../domain/pattern";
-import type { Pattern } from "../domain/types";
+import type { BeadColor, Pattern } from "../domain/types";
 import { BoardSvg } from "./BoardSvg";
 
-/** A pattern in its pure colors. */
-export function PatternBoard({ pattern }: { pattern: Pattern }) {
+interface PatternBoardProps {
+  pattern: Pattern;
+  /** Bead of each slot. Without it, the pattern shows its pure colors. */
+  beads?: (BeadColor | null)[][];
+}
+
+export function PatternBoard({ pattern, beads }: PatternBoardProps) {
   const { t } = useTranslation();
-  const colors = useMemo(() => pureColors(pattern), [pattern]);
+  const colors = useMemo(
+    () => beads?.map((row) => row.map((bead) => bead?.hex ?? null)) ?? pureColors(pattern),
+    [pattern, beads],
+  );
+  const symbols = useMemo(
+    () => beads?.map((row) => row.map((bead) => bead?.symbol ?? null)),
+    [beads],
+  );
   const board = findBoard(pattern.boardId);
   if (!board) return null;
 
@@ -19,7 +31,8 @@ export function PatternBoard({ pattern }: { pattern: Pattern }) {
       boardsX={boardsX}
       boardsY={boardsY}
       colors={colors}
-      label={t("edit.boardLabel", { rows: board.rows * boardsY })}
+      symbols={symbols}
+      label={t(beads ? "view.beadsLabel" : "view.pureLabel", { rows: board.rows * boardsY })}
     />
   );
 }
