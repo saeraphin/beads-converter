@@ -1,0 +1,32 @@
+/* A checked card stays small, even next to an open one */
+.card {
+  align-self: start;
+}
+
+.card[data-checked] {
+  background: var(--mantine-color-default-hover);
+}
+
+.sides {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: calc(var(--mantine-spacing-xs) / 2);
+  align-items: start;
+}
+
+.card[data-checked] .sides {
+  align-items: center;
+}
+
+/* Keeps the color level with the bead, which is in a tile */
+.card:not([data-checked]) .color,
+.card:not([data-checked]) .arrow {
+  padding-block: calc(var(--mantine-spacing-xs) / 2);
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  color: var(--mantine-color-dimmed);
+}

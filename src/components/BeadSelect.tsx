@@ -1,7 +1,11 @@
-import { Group, Select, Text } from "@mantine/core";
+import { Combobox, Group, Paper, Text, useCombobox } from "@mantine/core";
+import { IconSelector } from "@tabler/icons-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { BeadColor } from "../domain/types";
 import { beadName } from "../i18n";
+import { sizes } from "../theme/tokens";
+import classes from "./BeadSelect.module.css";
 import { BeadSwatch } from "./BeadSwatch";
 import { HexCode } from "./HexCode";
 
@@ -12,42 +16,65 @@ interface BeadSelectProps {
   /** Beads to choose from, in display order. */
   beads: readonly BeadColor[];
   value: BeadColor | null;
-  /** Read by screen readers: says which color the bead is for. */
+  /** Read by screen readers instead of the content. */
   label: string;
+  /** What the button shows. */
+  children: ReactNode;
   onChange: (beadId: string | null) => void;
 }
 
-export function BeadSelect({ beads, value, label, onChange }: BeadSelectProps) {
+/** A tile that opens the list of beads. */
+export function BeadSelect({ beads, value, label, children, onChange }: BeadSelectProps) {
   const { t } = useTranslation();
-  const beadById = new Map(beads.map((bead) => [bead.id, bead]));
+  const list = useCombobox({
+    onDropdownOpen: () => list.updateSelectedOptionIndex("active", { scrollIntoView: true }),
+    onDropdownClose: () => list.resetSelectedOption(),
+  });
+  const selected = value?.id ?? NO_BEAD;
 
   return (
-    <Select
-      label={t("colors.bead")}
-      aria-label={label}
-      // Under the name, as in the list
-      inputWrapperOrder={["label", "input", "description"]}
-      description={value && <HexCode hex={value.hex} />}
-      value={value?.id ?? NO_BEAD}
-      allowDeselect={false}
-      leftSection={value && <BeadSwatch color={value} size="sm" />}
-      data={[
-        ...beads.map((bead) => ({ value: bead.id, label: beadName(t, bead) })),
-        { value: NO_BEAD, label: t("colors.noBead") },
-      ]}
-      renderOption={({ option }) => {
-        const bead = beadById.get(option.value);
-        return (
-          <Group gap="sm" wrap="nowrap">
-            {bead && <BeadSwatch color={bead} size="sm" />}
-            <div>
-              <Text size="sm">{option.label}</Text>
-              {bead && <HexCode hex={bead.hex} />}
-            </div>
-          </Group>
-        );
+    <Combobox
+      store={list}
+      width="max-content"
+      position="bottom-end"
+      onOptionSubmit={(beadId) => {
+        onChange(beadId || null);
+        list.closeDropdown();
       }}
-      onChange={(beadId) => onChange(beadId || null)}
-    />
+    >
+      <Combobox.Target targetType="button">
+        <Paper
+          component="button"
+          type="button"
+          // Names and codes need the room on the narrowest phones
+          p="calc(var(--mantine-spacing-xs) / 2)"
+          shadow="none"
+          className={classes.tile}
+          aria-label={label}
+          onClick={() => list.toggleDropdown()}
+        >
+          {children}
+          <IconSelector size={sizes.inlineIcon} className={classes.arrows} aria-hidden />
+        </Paper>
+      </Combobox.Target>
+      <Combobox.Dropdown>
+        <Combobox.Options mah={sizes.optionList} className={classes.options}>
+          {beads.map((bead) => (
+            <Combobox.Option key={bead.id} value={bead.id} active={bead.id === selected}>
+              <Group gap="sm" wrap="nowrap">
+                <BeadSwatch color={bead} size="sm" />
+                <div>
+                  <Text size="sm">{beadName(t, bead)}</Text>
+                  <HexCode hex={bead.hex} />
+                </div>
+              </Group>
+            </Combobox.Option>
+          ))}
+          <Combobox.Option value={NO_BEAD} active={selected === NO_BEAD}>
+            <Text size="sm">{t("colors.noBead")}</Text>
+          </Combobox.Option>
+        </Combobox.Options>
+      </Combobox.Dropdown>
+    </Combobox>
   );
 }

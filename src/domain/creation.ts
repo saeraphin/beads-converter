@@ -29,7 +29,9 @@ export const CREATION_VERSION = 1;
 export interface CreationRecord
   extends
     Omit<Creation, "pattern">,
-    Pick<Pattern, "boardId" | "boardsX" | "boardsY" | "colorMapping" | "overrides"> {
+    Pick<Pattern, "boardId" | "boardsX" | "boardsY" | "colorMapping" | "overrides">,
+    /** Missing in older creations. */
+    Partial<Pick<Pattern, "checkedColors">> {
   version: typeof CREATION_VERSION;
   beads: Uint8Array<ArrayBuffer>;
 }
@@ -54,6 +56,9 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 
 const isBeadChoices = (value: unknown): boolean =>
   isRecord(value) && Object.values(value).every((id) => id === null || typeof id === "string");
+
+const areTexts = (value: unknown): boolean =>
+  Array.isArray(value) && value.every((text) => typeof text === "string");
 
 const areNumbers = (values: unknown[]): boolean => values.every(Number.isFinite);
 
@@ -90,6 +95,7 @@ export function isCreationRecord(value: unknown): value is CreationRecord {
     isBoardCount(value) &&
     isBeadChoices(value.colorMapping) &&
     isBeadChoices(value.overrides) &&
+    (value.checkedColors === undefined || areTexts(value.checkedColors)) &&
     (value.source === null || isSource(value.source)) &&
     value.beads instanceof Uint8Array
   );

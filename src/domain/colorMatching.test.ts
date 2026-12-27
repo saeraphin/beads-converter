@@ -4,7 +4,7 @@ import { defaultPalette } from "../data/palette";
 import { countByBead } from "./beadCounts";
 import { buildPalette, NO_PALETTE_CHANGES, setTicked } from "./beadPalette";
 import { beadsOnBoard, matchColors, matchQuality, rankBeads } from "./colorMatching";
-import { countBeads, countSeamBeads, createPattern } from "./pattern";
+import { checkColor, chooseBead, countBeads, countSeamBeads, createPattern } from "./pattern";
 import type { Pattern } from "./types";
 
 const [RED, PALE_RED, WHITE] = ["#d91e2a", "#d02530", "#fafaf7"];
@@ -56,7 +56,7 @@ describe("suggestions", () => {
   it("does not call the black bead far from pure black", () => {
     const [closest] = rankBeads("#000000", paletteWithout());
     expect(closest!.bead.id).toBe("black");
-    expect(matchQuality(closest!.distance)).toBe("approximate");
+    expect(matchQuality(closest!.distance)).toBe("similar");
   });
 
   it("keeps the hue of a reddish brown", () => {
@@ -64,7 +64,7 @@ describe("suggestions", () => {
   });
 
   it("grades differences", () => {
-    expect([0, 0.08, 0.3].map(matchQuality)).toEqual(["close", "approximate", "far"]);
+    expect([0, 0.08, 0.3].map(matchQuality)).toEqual(["close", "similar", "far"]);
   });
 });
 
@@ -132,4 +132,13 @@ describe("beads on the board", () => {
     expect(rows[2]![1]).not.toBeNull();
     expect(ids.has("blue")).toBe(false);
   });
+});
+
+it("forgets that a color is checked when its bead changes or is missing", () => {
+  const checked = checkColor(base, RED, "blue");
+  expect(convert(checked).lineOf(RED)).toMatchObject({ checked: true, status: "chosen" });
+  expect(convert(checked).lineOf(WHITE).checked).toBe(false);
+  expect(convert(checked, paletteWithout("blue")).lineOf(RED).checked).toBe(false);
+  expect(convert(chooseBead(checked, RED, "green")).lineOf(RED).checked).toBe(false);
+  expect(checkColor(checked, RED, null).checkedColors).toEqual([RED]);
 });

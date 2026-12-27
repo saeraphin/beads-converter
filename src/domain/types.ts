@@ -40,6 +40,8 @@ export interface Pattern {
    * that are currently absent are kept, in case the colors come back.
    */
   colorMapping: Record<string, string | null>;
+  /** Ids of the colors whose bead the user has approved. Only a chosen bead can be. */
+  checkedColors: string[];
   boardId: string;
   boardsX: number;
   boardsY: number;

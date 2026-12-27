@@ -15,7 +15,8 @@ import { useBeads } from "./useBeads";
 
 export function ColorsScreen() {
   const { t } = useTranslation();
-  const { id, pattern, chooseBead, unlockColor, reuseChoices } = usePatternStore();
+  const { id, pattern, reuseChoices } = usePatternStore();
+  const { chooseBead, unlockColor, checkColor, uncheckColor } = usePatternStore();
   const creations = useCreationsStore((state) => state.creations);
   const { palette, storageError, tickBeads, addBead, editBead, resetBead } = usePaletteStore();
   const { matches, beads } = useBeads(pattern);
@@ -46,6 +47,9 @@ export function ColorsScreen() {
                 counts={counts}
                 onChoose={chooseBead}
                 onUnlock={unlockColor}
+                onCheck={({ color, bead }, checked) =>
+                  checked ? checkColor(color.id, bead?.id ?? null) : uncheckColor(color.id)
+                }
               />
             ) : (
               <Alert color="orange">{t("colors.noneTicked")}</Alert>

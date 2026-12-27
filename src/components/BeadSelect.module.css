@@ -1,0 +1,26 @@
+.tile {
+  position: relative;
+  width: 100%;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tile:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.arrows {
+  position: absolute;
+  top: calc(var(--mantine-spacing-xs) / 2);
+  right: calc(var(--mantine-spacing-xs) / 2);
+  color: var(--mantine-color-dimmed);
+}
+
+.options {
+  overflow-y: auto;
+}
+
+.options [data-combobox-active] {
+  background: var(--mantine-primary-color-light);
+}

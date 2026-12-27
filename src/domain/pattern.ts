@@ -20,6 +20,7 @@ export function createPattern(
     version: 1,
     sourceColors: listSourceColors(rows),
     colorMapping: {},
+    checkedColors: [],
     boardId: board.id,
     boardsX,
     boardsY,
@@ -31,6 +32,43 @@ export function createPattern(
 /** Same pattern with another drawing. Bead choices are kept, even for colors that are gone. */
 export function withDrawing(pattern: Pattern, rows: Pattern["rows"]): Pattern {
   return { ...pattern, rows, sourceColors: listSourceColors(rows) };
+}
+
+/** Same drawing with the bead choices of another version of the pattern. */
+export function withChoices(
+  pattern: Pattern,
+  { colorMapping, checkedColors }: Pick<Pattern, "colorMapping" | "checkedColors">,
+): Pattern {
+  return { ...pattern, colorMapping, checkedColors };
+}
+
+const withoutColor = (pattern: Pattern, colorId: string): string[] =>
+  pattern.checkedColors.filter((id) => id !== colorId);
+
+/** Locks a bead for a color; null = no bead. The color has to be checked again. */
+export function chooseBead(pattern: Pattern, colorId: string, beadId: string | null): Pattern {
+  return {
+    ...pattern,
+    colorMapping: { ...pattern.colorMapping, [colorId]: beadId },
+    checkedColors: withoutColor(pattern, colorId),
+  };
+}
+
+/** Goes back to the suggested bead. */
+export function unlockColor(pattern: Pattern, colorId: string): Pattern {
+  const { [colorId]: _unlocked, ...colorMapping } = pattern.colorMapping;
+  return { ...pattern, colorMapping, checkedColors: withoutColor(pattern, colorId) };
+}
+
+/** Approves the bead of a color, which locks it. */
+export function checkColor(pattern: Pattern, colorId: string, beadId: string | null): Pattern {
+  const chosen = chooseBead(pattern, colorId, beadId);
+  return { ...chosen, checkedColors: [...chosen.checkedColors, colorId] };
+}
+
+/** The bead stays locked. */
+export function uncheckColor(pattern: Pattern, colorId: string): Pattern {
+  return { ...pattern, checkedColors: withoutColor(pattern, colorId) };
 }
 
 export function createBlankPattern(board: Board, boardsX = 1, boardsY = 1): Pattern {
