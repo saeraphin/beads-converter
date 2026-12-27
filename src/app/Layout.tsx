@@ -1,6 +1,7 @@
 import { Box, Container, Flex, Loader, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Outlet, ScrollRestoration, useLocation } from "react-router";
+import { FinishDefs } from "../components/FinishDefs";
 import { NavBar } from "../components/NavBar";
 import { SaveStatus } from "../components/SaveStatus";
 import { UpdatePrompt } from "../components/UpdatePrompt";
@@ -52,6 +53,7 @@ export function Layout() {
           </Text>
         </Container>
       </Box>
+      <FinishDefs />
       <ScrollRestoration />
     </Flex>
   );

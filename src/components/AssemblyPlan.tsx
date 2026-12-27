@@ -34,7 +34,7 @@ export function AssemblyPlan({ board, boardsX, boardsY, beads, area }: AssemblyP
 
   return (
     <svg {...area} viewBox={viewBox} preserveAspectRatio="xMidYMin">
-      <BeadDots board={board} slots={slots} beads={beads} />
+      <BeadDots plain board={board} slots={slots} beads={beads} />
       {Array.from({ length: boardsX * boardsY }, (_board, index) => {
         const x = start + (index % boardsX) * cell.width;
         const y = start + Math.floor(index / boardsX) * cell.height;

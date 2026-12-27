@@ -93,6 +93,10 @@ export function readableTextTone(background: string): "black" | "white" {
     : "white";
 }
 
+export function oppositeTone(tone: "black" | "white"): "black" | "white" {
+  return tone === "black" ? "white" : "black";
+}
+
 function multiply(matrix: Matrix, [a, b, c]: Triplet): Triplet {
   const row = ([x, y, z]: Triplet) => x * a + y * b + z * c;
   return [row(matrix[0]), row(matrix[1]), row(matrix[2])];

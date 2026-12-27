@@ -1,10 +1,11 @@
 import { beadCenter } from "./geometry";
 import type { BeadSymbols } from "./beadCounts";
-import type { BeadColor, BeadShape, Board } from "./types";
+import type { BeadColor, BeadFinish, BeadShape, Board } from "./types";
 
 interface Cell {
   hex: string;
   shape: BeadShape;
+  finish: BeadFinish;
   symbol: string | null;
 }
 
@@ -21,7 +22,13 @@ export function beadCells(
 ): (Cell | null)[][] {
   return beads.map((row) =>
     row.map(
-      (bead) => bead && { hex: bead.hex, shape: bead.shape, symbol: symbols?.get(bead.id) ?? null },
+      (bead) =>
+        bead && {
+          hex: bead.hex,
+          shape: bead.shape,
+          finish: bead.finish,
+          symbol: symbols?.get(bead.id) ?? null,
+        },
     ),
   );
 }
@@ -29,7 +36,7 @@ export function beadCells(
 /** What to draw for a pattern in pure colors. */
 export function colorCells(colors: (string | null)[][]): (Cell | null)[][] {
   return colors.map((row) =>
-    row.map((hex) => (hex ? { hex, shape: "round", symbol: null } : null)),
+    row.map((hex) => (hex ? { hex, shape: "round", finish: "opaque", symbol: null } : null)),
   );
 }
 
@@ -39,7 +46,6 @@ export interface Picture {
   height: number;
   beadRadius: number;
   symbolSize: number;
-  facetOpacity: number;
   beads: PictureBead[];
 }
 
@@ -50,14 +56,13 @@ export interface PictureOptions {
   marginMm: number;
   beadGapMm: number;
   symbolSizeMm: number;
-  facetOpacity: number;
 }
 
 /** null when the pattern has no bead. */
 export function layoutPicture(
   board: Board,
   cells: (Cell | null)[][],
-  { pixelsPerMm, maxPixels, marginMm, beadGapMm, symbolSizeMm, facetOpacity }: PictureOptions,
+  { pixelsPerMm, maxPixels, marginMm, beadGapMm, symbolSizeMm }: PictureOptions,
 ): Picture | null {
   const beads = cells.flatMap((slots, row) =>
     slots.flatMap((cell, col) => (cell ? [{ ...beadCenter(board, row, col), ...cell }] : [])),
@@ -82,7 +87,6 @@ export function layoutPicture(
     height: Math.floor(heightMm * scale),
     beadRadius: ((board.beadDiameterMm - beadGapMm) / 2) * scale,
     symbolSize: symbolSizeMm * scale,
-    facetOpacity,
     beads: beads.map((bead) => ({
       ...bead,
       x: (bead.x - left + border) * scale,

@@ -17,6 +17,8 @@ export interface BeadDotsContent {
   beads?: (BeadColor | null)[][];
   /** Drawn on the beads. */
   symbols?: BeadSymbols;
+  /** Without the finishes, which would waste ink on paper. */
+  plain?: boolean;
 }
 
 interface BeadRowProps {
@@ -26,10 +28,18 @@ interface BeadRowProps {
   colors?: (string | null)[];
   beads?: (BeadColor | null)[];
   symbols?: BeadSymbols;
+  plain?: boolean;
 }
 
 /** Drawn again only when this row changes, which keeps the editor fast. */
-const BeadRow = memo(function BeadRow({ board, slots, colors, beads, symbols }: BeadRowProps) {
+const BeadRow = memo(function BeadRow({
+  board,
+  slots,
+  colors,
+  beads,
+  symbols,
+  plain,
+}: BeadRowProps) {
   const beadRadius = (board.beadDiameterMm - BEAD_GAP_MM) / 2;
   return slots.map(({ col, x, y, isSeam }) => {
     const bead = beads?.[col];
@@ -47,6 +57,7 @@ const BeadRow = memo(function BeadRow({ board, slots, colors, beads, symbols }: 
         className={seamClass}
         hex={hex}
         shape={bead?.shape ?? "round"}
+        finish={plain ? undefined : bead?.finish}
         symbol={bead ? symbols?.get(bead.id) : undefined}
         x={x}
         y={y}
@@ -62,7 +73,7 @@ interface BeadDotsProps extends BeadDotsContent {
 }
 
 /** Beads and empty holes, inside a drawing in millimetres. */
-export function BeadDots({ board, slots, colors, beads, symbols }: BeadDotsProps) {
+export function BeadDots({ board, slots, colors, beads, symbols, plain }: BeadDotsProps) {
   const rows = useMemo(() => slotsByRow(slots), [slots]);
   return rows.map(([row, rowSlots]) => (
     <BeadRow
@@ -72,6 +83,7 @@ export function BeadDots({ board, slots, colors, beads, symbols }: BeadDotsProps
       colors={colors?.[row]}
       beads={beads?.[row]}
       symbols={symbols}
+      plain={plain}
     />
   ));
 }

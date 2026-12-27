@@ -10,7 +10,6 @@ const options = {
   marginMm: 5,
   beadGapMm: 0,
   symbolSizeMm: 3,
-  facetOpacity: 1,
 };
 
 it("crops the image to the beads", () => {
@@ -22,7 +21,7 @@ it("crops the image to the beads", () => {
     height: 150,
     beadRadius: 25,
     beads: [
-      { x: 75, y: 75, hex: "#ff0000", shape: "round", symbol: null },
+      { x: 75, y: 75, hex: "#ff0000", shape: "round", finish: "opaque", symbol: null },
       { x: 125, y: 75, hex: "#00ff00" },
     ],
   });
@@ -41,7 +40,7 @@ it("has no image without beads", () => {
 
 it("keeps the shape of beads, and their symbol on request", () => {
   const star: BeadColor = { id: "4-1", hex: "#E70012", shape: "star", finish: "opaque" };
-  const cell = { hex: "#E70012", shape: "star" };
+  const cell = { hex: "#E70012", shape: "star", finish: "opaque" };
   const symbols = new Map([["4-1", "A"]]);
   expect(beadCells([[null, star]], symbols)).toEqual([[null, { ...cell, symbol: "A" }]]);
   expect(beadCells([[star]], null)).toEqual([[{ ...cell, symbol: null }]]);

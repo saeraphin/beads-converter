@@ -6,6 +6,16 @@
   stroke-linejoin: round;
 }
 
+/* Lit from inside: a bright edge instead of a grey one */
+.glowing {
+  stroke: var(--mantine-color-white);
+}
+
+.glow {
+  fill: none;
+  stroke-linejoin: round;
+}
+
 .facets {
   fill: none;
   stroke-width: 0.15;
@@ -17,4 +27,7 @@
   text-anchor: middle;
   dominant-baseline: central;
   user-select: none;
+  /* The outline of the character stays behind it */
+  paint-order: stroke;
+  stroke-linejoin: round;
 }
