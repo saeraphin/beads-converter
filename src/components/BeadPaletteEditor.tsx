@@ -5,6 +5,7 @@ import { nextSymbol, type BeadDraft, type PaletteBead } from "../domain/beadPale
 import { beadName } from "../i18n";
 import { BeadForm } from "./BeadForm";
 import { BeadSwatch } from "./BeadSwatch";
+import { HexCode } from "./HexCode";
 import { PlainList } from "./PlainList";
 
 const COLUMNS = { base: 1, xs: 2, md: 3 };
@@ -58,6 +59,8 @@ export function BeadPaletteEditor({
                   <BeadSwatch color={bead} />
                   <Text span size="sm" fw="medium">
                     {beadName(t, bead)}
+                    {/* Hidden: the name is enough to tick a bead, and the form reads the code */}
+                    <HexCode hex={bead.hex} hidden />
                   </Text>
                 </Group>
               }

@@ -1,5 +1,6 @@
 import i18next, { type TFunction } from "i18next";
 import { initReactI18next } from "react-i18next";
+import type { ColorName } from "../domain/colorNaming";
 import type { BeadColor } from "../domain/types";
 import en from "./locales/en.json";
 
@@ -27,6 +28,11 @@ void i18next.use(initReactI18next).init({
 /** Custom colors carry their own name; built-in ones are translated. */
 export function beadName(t: TFunction, color: BeadColor): string {
   return color.name ?? t(`beads.${color.id as keyof typeof en.beads}`);
+}
+
+/** Everyday name of any color. */
+export function colorName(t: TFunction, { family, shade }: ColorName): string {
+  return t(`colorNames.${family}.${shade}`);
 }
 
 export default i18next;

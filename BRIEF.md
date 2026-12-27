@@ -114,6 +114,7 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 
 **Step 2, matching with beads.** A table links each pure color to a bead color.
 
+- Each pure color shows an everyday name (from the xkcd color survey, 13 families, light or dark) above its hex code; beads show their hex code under their name.
 - Automatic suggestion: the closest bead in OKLab (with its dark tone correction, otherwise near-blacks look far apart), among the colors the user has ticked.
 - Each line shows the pure color, the suggested bead, the difference and the number of beads. A large difference is flagged.
 - Each line can be changed by hand, and can also be set to "no bead". A manual choice is locked: a new automatic calculation does not overwrite it.
@@ -195,6 +196,6 @@ Stop after each step for validation.
 
 Ideas for later steps, to be specified:
 
-- **Official color references**: find out whether the maker publishes a color list with reference codes, and add them to the palette.
+- **Official color references**: the maker (Epoch) sells beads by color in Japan, each with a name and an "AQ-" reference, such as AQ-112 black or AQ-238 caramel brown. So far they were only seen in shop listings, sometimes contradictory. Confirm them on the maker's site or on boxes, then add them to the palette.
 - **Other bead shapes**: faceted (polyhedron) and star beads.
 - **Translucent colors**.

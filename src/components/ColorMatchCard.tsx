@@ -1,8 +1,13 @@
 import { Alert, Badge, Button, ColorSwatch, Group, Paper, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
+import { colorSurvey } from "../data/colorSurvey";
 import { matchQuality, type ColorMatch } from "../domain/colorMatching";
-import { beadName } from "../i18n";
+import { createColorNamer } from "../domain/colorNaming";
+import { beadName, colorName } from "../i18n";
 import { BeadSelect } from "./BeadSelect";
+import { HexCode } from "./HexCode";
+
+const nameColor = createColorNamer(colorSurvey);
 
 const QUALITY_COLORS = { close: "green", approximate: "yellow", far: "red" };
 
@@ -18,6 +23,7 @@ interface ColorMatchCardProps {
 export function ColorMatchCard({ match, count, onChoose, onUnlock }: ColorMatchCardProps) {
   const { t } = useTranslation();
   const { color, bead, distance, status, unavailableBead, shared, alternative, ranking } = match;
+  const name = colorName(t, nameColor(color.hex));
   const quality = distance === null ? null : matchQuality(distance);
 
   return (
@@ -27,9 +33,10 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock }: ColorMatchC
           <Group gap="sm" wrap="nowrap">
             <ColorSwatch color={color.hex} />
             <div>
-              <Text size="sm" fw="medium" ff="monospace">
-                {color.hex}
+              <Text size="sm" fw="medium">
+                {name}
               </Text>
+              <HexCode hex={color.hex} />
               <Text size="sm" c="dimmed">
                 {t("edit.slots", { count })}
               </Text>
@@ -43,7 +50,7 @@ export function ColorMatchCard({ match, count, onChoose, onUnlock }: ColorMatchC
         </Group>
 
         <BeadSelect
-          label={t("colors.beadFor", { color: color.hex })}
+          label={t("colors.beadFor", { name, hex: color.hex })}
           beads={ranking.map((ranked) => ranked.bead)}
           value={bead}
           onChange={onChoose}

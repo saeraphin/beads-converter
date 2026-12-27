@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import type { BeadColor } from "../domain/types";
 import { beadName } from "../i18n";
 import { BeadSwatch } from "./BeadSwatch";
+import { HexCode } from "./HexCode";
 
 /** Cannot be a bead id: those are names or random ids. */
 const NO_BEAD = "";
@@ -11,6 +12,7 @@ interface BeadSelectProps {
   /** Beads to choose from, in display order. */
   beads: readonly BeadColor[];
   value: BeadColor | null;
+  /** Read by screen readers: says which color the bead is for. */
   label: string;
   onChange: (beadId: string | null) => void;
 }
@@ -21,7 +23,11 @@ export function BeadSelect({ beads, value, label, onChange }: BeadSelectProps) {
 
   return (
     <Select
-      label={label}
+      label={t("colors.bead")}
+      aria-label={label}
+      // Under the name, as in the list
+      inputWrapperOrder={["label", "input", "description"]}
+      description={value && <HexCode hex={value.hex} />}
       value={value?.id ?? NO_BEAD}
       allowDeselect={false}
       leftSection={value && <BeadSwatch color={value} size="sm" />}
@@ -34,7 +40,10 @@ export function BeadSelect({ beads, value, label, onChange }: BeadSelectProps) {
         return (
           <Group gap="sm" wrap="nowrap">
             {bead && <BeadSwatch color={bead} size="sm" />}
-            <Text size="sm">{option.label}</Text>
+            <div>
+              <Text size="sm">{option.label}</Text>
+              {bead && <HexCode hex={bead.hex} />}
+            </div>
           </Group>
         );
       }}
