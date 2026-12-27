@@ -182,6 +182,16 @@ describe("cleaning", () => {
     expect(lostCells).toEqual([]);
   });
 
+  it("merges compressed blacks into the most frequent one by default", () => {
+    const { mergeThreshold } = suggestSettings(
+      renderCells(sprite, { cellSize: 20 }),
+      board,
+      true,
+    ).settings;
+    const cells = { columns: 4, rows: 1, colors: ["#000001", "#000000", "#000000", "#020001"] };
+    expect(new Set(mergeSimilarColors(cells, mergeThreshold).colors)).toEqual(new Set(["#000000"]));
+  });
+
   it("merges near-identical colors only above the threshold", () => {
     const cells = cellsFromText(["aaab", "accc"], { a: RED, b: "#da1f2b", c: "#1c1c1e" });
     expect(mergeSimilarColors(cells, 0)).toBe(cells);

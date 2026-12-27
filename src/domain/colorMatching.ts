@@ -1,10 +1,10 @@
 import type { PaletteBead } from "./beadPalette";
-import { oklabDistance, toOklab } from "./color";
+import { perceptualDistance, toPerceptual } from "./color";
 import type { Pattern, SourceColor } from "./types";
 
 export interface RankedBead {
   bead: PaletteBead;
-  /** OKLab distance to the source color: 0 = identical. */
+  /** Perceived distance to the source color: 0 = identical. */
   distance: number;
 }
 
@@ -33,11 +33,12 @@ export interface ColorMatch {
 export type MatchQuality = "close" | "approximate" | "far";
 
 /*
- * OKLab distances, set by eye. About 0.02 is the smallest visible difference;
+ * Perceived distances, see `toPerceptual`, set by eye. About 0.02 is the smallest visible difference;
  * neighbors in the default palette, such as red and dark red, are about 0.2 apart.
  */
 const CLOSE_DISTANCE = 0.05;
-const APPROXIMATE_DISTANCE = 0.12;
+/** Pure black is 0.124 away from the black bead of the default palette. */
+const APPROXIMATE_DISTANCE = 0.15;
 
 export function matchQuality(distance: number): MatchQuality {
   if (distance <= CLOSE_DISTANCE) return "close";
@@ -51,11 +52,11 @@ export function rankBeads(hex: string, beads: readonly PaletteBead[]): RankedBea
 
 /** Converts the beads only once, for patterns with many colors. */
 function createRanker(beads: readonly PaletteBead[]): (hex: string) => RankedBead[] {
-  const candidates = beads.map((bead) => ({ bead, oklab: toOklab(bead.hex) }));
+  const candidates = beads.map((bead) => ({ bead, position: toPerceptual(bead.hex) }));
   return (hex) => {
-    const target = toOklab(hex);
+    const target = toPerceptual(hex);
     return candidates
-      .map(({ bead, oklab }) => ({ bead, distance: oklabDistance(target, oklab) }))
+      .map(({ bead, position }) => ({ bead, distance: perceptualDistance(target, position) }))
       .toSorted((a, b) => a.distance - b.distance);
   };
 }

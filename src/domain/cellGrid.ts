@@ -13,7 +13,7 @@ export interface CellPosition {
   column: number;
 }
 
-/** Color difference (OKLab) under which a cell still belongs to the background. */
+/** Perceived color difference under which a cell still belongs to the background. */
 const BACKGROUND_TOLERANCE = 0.04;
 
 export function cellAt(cells: CellGrid, row: number, column: number): string | null {

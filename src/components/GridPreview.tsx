@@ -7,7 +7,7 @@ import type { PixelImage } from "../domain/pixelImage";
 import { sizes } from "../theme/tokens";
 import classes from "./GridPreview.module.css";
 
-/** Resolution of the canvas, on its long side. CSS sets the displayed size. */
+/** Resolution of the canvas, on its long side. CSS fits it into a square. */
 const CANVAS_LONG_SIDE = 1200;
 /** Lines closer than this, in canvas pixels, would hide the image. */
 const MIN_LINE_SPACING = 6;
@@ -81,7 +81,7 @@ export function GridPreview({ image, grid, lostCells, label }: GridPreviewProps)
   return (
     <Box
       component="canvas"
-      mah={sizes.imagePreview}
+      maw={sizes.imagePreview}
       ref={canvasRef}
       role="img"
       aria-label={label}

@@ -1,4 +1,10 @@
-import { LINEAR_RGB_TO_LMS, LMS_TO_OKLAB, type Matrix, type Triplet } from "./oklabMatrices";
+import {
+  LINEAR_RGB_TO_LMS,
+  LMS_TO_OKLAB,
+  OKLAB_TOE,
+  type Matrix,
+  type Triplet,
+} from "./oklabMatrices";
 
 /*
  * WCAG 2 contrast. Constants come from the specification:
@@ -80,22 +86,35 @@ function multiply(matrix: Matrix, [a, b, c]: Triplet): Triplet {
   return [row(matrix[0]), row(matrix[1]), row(matrix[2])];
 }
 
-/** OKLab coordinates, where distances match perceived differences. */
-export function toOklab(hex: string): Triplet {
+/** Coordinates whose distances match perceived differences: OKLab with corrected lightness. */
+export function toPerceptual(hex: string): Triplet {
   const { red, green, blue } = parseHex(hex);
   const [long, medium, short] = multiply(LINEAR_RGB_TO_LMS, [
     srgbToLinear(red),
     srgbToLinear(green),
     srgbToLinear(blue),
   ]);
-  return multiply(LMS_TO_OKLAB, [Math.cbrt(long), Math.cbrt(medium), Math.cbrt(short)]);
+  const [lightness, a, b] = multiply(LMS_TO_OKLAB, [
+    Math.cbrt(long),
+    Math.cbrt(medium),
+    Math.cbrt(short),
+  ]);
+  return [correctLightness(lightness), a, b];
 }
 
-export function oklabDistance(a: Triplet, b: Triplet): number {
+/** OKLab alone puts dark colors that look the same far apart. */
+function correctLightness(lightness: number): number {
+  const { k1, k2 } = OKLAB_TOE;
+  const k3 = (1 + k1) / (1 + k2);
+  const shifted = k3 * lightness - k1;
+  return (shifted + Math.sqrt(shifted ** 2 + 2 * 2 * k2 * k3 * lightness)) / 2;
+}
+
+export function perceptualDistance(a: Triplet, b: Triplet): number {
   return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 }
 
 /** Perceived difference between two colors: 0 = identical, 1 = black to white. */
 export function colorDistance(hexA: string, hexB: string): number {
-  return oklabDistance(toOklab(hexA), toOklab(hexB));
+  return perceptualDistance(toPerceptual(hexA), toPerceptual(hexB));
 }
