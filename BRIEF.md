@@ -97,7 +97,7 @@ Home (import) → Adjust image (crop, grid, size) → Colors (mapping) → Edit 
 - Automatic detection of cell size and grid offset.
 - Detected grid shown over the image, adjustable by hand (cell size and X/Y offset).
 - One color per cell: the dominant color of the central area, to ignore blurry edges and JPEG artifacts.
-- **No resampling by default: 1 original pixel = 1 bead**, with the staggering adaptations of section 5.6.
+- **No resampling by default: 1 original pixel = 1 bead**, except for repeated pixels skipped on short rows, with the staggering adaptations of section 5.6.
 - If the pattern exceeds the board, offer several boards or a crop. Never shrink it without saying so.
 
 ### 5.4 Colors: two separate steps
@@ -137,8 +137,8 @@ This is the heart of the project: pixel art is square, the board is not.
 - **Image mode:** sample the color around the actual center of each bead, never on a square grid shifted afterwards. Proportions are then preserved.
 - **Vocabulary:** a "beadxel" is a pixel turned into a bead. Used as a wink in the interface; the app keeps its name.
 - **Pixel art mode, three options with a side-by-side preview:**
-  - _True to pixels_ (default): 1 pixel = 1 bead, every other row shifted. All details remain, but the pattern is about 13% shorter and vertical lines wobble.
-  - _Balanced_: like the first, but on short rows each shape skips one pixel of its longest plain run (3 pixels or more). Outlines stay centered and no color is invented. Skipped pixels are counted.
+  - _Balanced_ (default): like _True to pixels_, but on short rows each shape skips one pixel of its longest plain run (3 pixels or more). Outlines stay centered and no color is invented. Skipped pixels are counted.
+  - _True to pixels_: 1 pixel = 1 bead, every other row shifted. All details remain, but the pattern is about 13% shorter and vertical lines wobble.
   - _True to proportions_: the drawing is resampled at the bead centers. The shape is right, but one-pixel details may change.
 - **Width:** up to 21 pixels, everything fits. At 22 pixels, the last pixel of short rows has no hole: flag it and show the lost pixels. Allow shifting the pattern by one row or one column.
 - **Several boards side by side:** each short row leaves a missing hole at the junction. Show these beads as "to add during assembly" and count them in the legend. Vertically, since 26 is even, the alternation continues unbroken.

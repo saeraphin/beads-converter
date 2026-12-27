@@ -45,7 +45,7 @@ export function suggestSettings(
       grid,
       removeBackground: false,
       mergeThreshold: lossy ? LOSSY_MERGE_THRESHOLD : 0,
-      mode: "pixels",
+      mode: "balanced",
       boards: null,
       shiftColumns: 0,
       shiftRows: 0,

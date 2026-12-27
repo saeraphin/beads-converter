@@ -5,11 +5,12 @@ import type { Board } from "./types";
 
 /**
  * How square cells land on staggered rows:
- * - "pixels": 1 cell = 1 bead, the drawing gets about 13% shorter;
- * - "balanced": same, but short rows skip a repeated cell to stay centered;
+ * - "balanced": short rows skip a repeated cell to stay centered, and the
+ *   drawing gets about 13% shorter;
+ * - "pixels": 1 cell = 1 bead, also about 13% shorter;
  * - "proportions": rows are resampled at the bead centers to keep the shape.
  */
-export const PLACEMENT_MODES = ["pixels", "balanced", "proportions"] as const;
+export const PLACEMENT_MODES = ["balanced", "pixels", "proportions"] as const;
 export type PlacementMode = (typeof PLACEMENT_MODES)[number];
 
 export interface BoardCount {

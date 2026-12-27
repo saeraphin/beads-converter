@@ -47,11 +47,11 @@
     "modes": {
       "pixels": {
         "title": "True to pixels",
-        "text": "1 pixel = 1 bead. Every detail stays, but the drawing is about 13% shorter."
+        "text": "1 pixel = 1 bead. Every detail stays, but every other row shifts to the right. Also about 13% shorter."
       },
       "balanced": {
         "title": "Balanced",
-        "text": "Even outlines: every other row skips one repeated pixel per shape. Also about 13% shorter."
+        "text": "Even outlines: every other row skips one repeated pixel per shape. The drawing is about 13% shorter."
       },
       "proportions": {
         "title": "True to proportions",

@@ -18,11 +18,13 @@ const solid = (columns: number, rows: number): CellGrid => ({
 
 const span = (values: number[]) => Math.max(...values) - Math.min(...values);
 
+/** Converts "true to pixels" unless told otherwise. */
 function convert(cells: CellGrid, changes: Partial<PixelArtSettings> = {}) {
   const image = renderCells(cells, { cellSize: 20 });
   const settings = {
     ...suggestSettings(image, board, false).settings,
     grid: { cellSize: 20, offsetX: 0, offsetY: 0 },
+    mode: "pixels" as const,
     ...changes,
   };
   return placeDrawing(extractDrawing(image, settings), settings, board);
@@ -31,7 +33,7 @@ function convert(cells: CellGrid, changes: Partial<PixelArtSettings> = {}) {
 describe("true to pixels", () => {
   it("places a 16 × 16 sprite bead for bead, with its exact colors", () => {
     const image = renderCells(sprite, { cellSize: 20 });
-    const { settings } = suggestSettings(image, board, false);
+    const settings = { ...suggestSettings(image, board, false).settings, mode: "pixels" as const };
     const { pattern, lostCells, ...size } = placeDrawing(
       extractDrawing(image, settings),
       settings,
@@ -117,7 +119,12 @@ describe("balanced", () => {
     expect(convert(solid(22, 26), { mode, shiftRows: 1 }).lostCells).toHaveLength(22);
   });
 
-  it("matches the default style when nothing repeats", () => {
+  it("is the default style", () => {
+    const image = renderCells(sprite, { cellSize: 20 });
+    expect(suggestSettings(image, board, false).settings.mode).toBe(mode);
+  });
+
+  it("matches true to pixels when nothing repeats", () => {
     const checkerboard = cellsFromText(
       Array.from({ length: 20 }, (_row, row) => (row % 2 ? "rk" : "kr").repeat(10)),
       { r: RED, k: "#1c1c1e" },
