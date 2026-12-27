@@ -1,4 +1,4 @@
-import { memo, useMemo, type Ref } from "react";
+import { memo, useMemo, type ReactNode, type Ref } from "react";
 import { listSlots, sizeMm } from "../domain/geometry";
 import type { Board } from "../domain/types";
 import { BeadDots } from "./BeadDots";
@@ -18,6 +18,8 @@ interface BoardSvgProps {
   symbols?: (string | null)[][];
   label: string;
   ref?: Ref<SVGSVGElement>;
+  /** Drawn over the beads, in millimetres. */
+  children?: ReactNode;
 }
 
 /** Board with its beads. The viewBox is in millimetres. */
@@ -29,6 +31,7 @@ export const BoardSvg = memo(function BoardSvg({
   symbols,
   label,
   ref,
+  children,
 }: BoardSvgProps) {
   const { width, height } = sizeMm(board, boardsX, boardsY);
   const slots = useMemo(() => listSlots(board, boardsX, boardsY), [board, boardsX, boardsY]);
@@ -55,6 +58,7 @@ export const BoardSvg = memo(function BoardSvg({
         rx={FRAME_PADDING_MM}
       />
       <BeadDots board={board} slots={slots} colors={colors} symbols={symbols} />
+      {children}
     </svg>
   );
 });

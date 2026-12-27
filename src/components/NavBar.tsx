@@ -26,6 +26,8 @@ const STEPS = [
 ] as const;
 
 interface NavBarProps {
+  /** True when the drawing has edits that new image settings would lose. */
+  adjustLocked: boolean;
   /** Message on the page side of the bar. */
   children?: ReactNode;
 }
@@ -35,7 +37,7 @@ interface NavBarProps {
  * Sticks to the bottom on phones and to the top elsewhere: only the direction of
  * the columns changes, so its content is written once, from the screen edge inwards.
  */
-export function NavBar({ children }: NavBarProps) {
+export function NavBar({ adjustLocked, children }: NavBarProps) {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const step = STEPS.find(({ path }) => path === pathname);
@@ -88,6 +90,7 @@ export function NavBar({ children }: NavBarProps) {
                 label: t(label),
                 icon,
                 active: isPage(path),
+                lockedLabel: adjustLocked && path === paths.adjust ? t("nav.locked") : undefined,
               }))}
             />
           </Container>

@@ -134,7 +134,8 @@ The legend and the 1:1 print use the beads. Custom bead colors can be added and 
 - The editor changes the drawing, in pure colors. Matching with beads comes after, so a bead choice also applies to retouched slots. To give two beads to the same color, repaint one of the areas.
 - Tools: move (default, except on a blank board), pencil, eraser, color picker, fill. Undo and redo, one step per stroke, up to 100.
 - Palettes: colors of the drawing (default), the user's beads (default for a blank board), PICO-8 and Game Boy, plus any other color. On phones, they open from a floating button and close once a color is chosen.
-- Zoom and pan, including by touch.
+- Zoom and pan: buttons, two fingers with any tool, Ctrl or ⌘ + scroll, Space + drag. A stroke is only kept when the finger is lifted, so a pinch never leaves a bead behind.
+- Keyboard: arrows go from bead to bead, Enter uses the tool, and screen readers hear the position and the color.
 - Once a drawing converted from an image is retouched, the Adjust settings are locked until the edits are removed.
 
 ### 5.6 From a square grid to a staggered one

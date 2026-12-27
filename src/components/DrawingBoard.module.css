@@ -9,8 +9,15 @@
   -webkit-touch-callout: none;
 }
 
+/* The slot reached with the keyboard has its own mark */
+.surface:focus-visible {
+  outline: none;
+}
+
 .surface[data-tool="move"] {
   cursor: grab;
+  /* One finger scrolls. Two fingers zoom the drawing, not the page */
+  touch-action: pan-x pan-y;
 }
 
 /* A finger draws instead of scrolling the page */

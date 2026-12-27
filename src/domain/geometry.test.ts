@@ -7,9 +7,11 @@ import {
   isSeamBead,
   listSlots,
   neighbors,
+  nextSlot,
   sizeMm,
   slotAt,
   slotsBetween,
+  type Direction,
 } from "./geometry";
 
 const distance = (a: [number, number], b: [number, number]) => {
@@ -125,4 +127,18 @@ describe("finding slots", () => {
     expect(Math.max(...gaps)).toBeLessThan(board.pitchXMm * 1.1);
     expect(slotsBetween(board, { x: 0, y: 0 }, { x: 0, y: 0 }, boards)).not.toHaveLength(0);
   });
+});
+
+it("moves from slot to slot and stops at the edges", () => {
+  const boards = { boardsX: 1, boardsY: 1 };
+  const go = (row: number, col: number, direction: Direction) =>
+    Object.values(nextSlot(board, { row, col }, direction, boards));
+  expect(go(0, 5, "right")).toEqual([0, 6]);
+  expect(go(0, 5, "down")).toEqual([1, 5]);
+  expect(go(1, 5, "up")).toEqual([0, 5]);
+  expect(go(0, 21, "down")).toEqual([1, 20]);
+  expect(go(0, 0, "left")).toEqual([0, 0]);
+  expect(go(1, 20, "right")).toEqual([1, 20]);
+  expect(go(0, 3, "up")).toEqual([0, 3]);
+  expect(go(25, 3, "down")).toEqual([25, 3]);
 });

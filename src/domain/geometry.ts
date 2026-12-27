@@ -144,3 +144,19 @@ export function slotsBetween(
     );
   }).filter((slot) => slot !== null);
 }
+
+export type Direction = "left" | "right" | "up" | "down";
+
+/** Next slot in a direction, or the same one at the edge of the board. */
+export function nextSlot(
+  board: Board,
+  { row, col }: SlotPosition,
+  direction: Direction,
+  { boardsX, boardsY }: BoardCount,
+): SlotPosition {
+  const rowStep = { up: -1, down: 1, left: 0, right: 0 }[direction];
+  const colStep = { up: 0, down: 0, left: -1, right: 1 }[direction];
+  const nextRow = Math.min(Math.max(row + rowStep, 0), board.rows * boardsY - 1);
+  const lastCol = beadsInRow(board, nextRow, boardsX) - 1;
+  return { row: nextRow, col: Math.min(Math.max(col + colStep, 0), lastCol) };
+}

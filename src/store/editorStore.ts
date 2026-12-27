@@ -1,8 +1,9 @@
 import { create } from "zustand";
 import type { PaletteId } from "../data/drawingPalettes";
-import { MAX_ZOOM, MIN_ZOOM, type DrawingTool } from "../domain/editor";
+import { MIN_ZOOM, type DrawingTool } from "../domain/editor";
 import { countBeads } from "../domain/pattern";
 import type { Pattern } from "../domain/types";
+import { clampZoom } from "../domain/zoom";
 import { usePatternStore } from "./patternStore";
 
 interface EditorState {
@@ -42,6 +43,6 @@ export const useEditorStore = create<EditorState>()((set) => {
         tool: tool === "fill" ? "fill" : "pencil",
       })),
     setPalette: (paletteId) => set({ paletteId }),
-    setZoom: (zoom) => set({ zoom: Math.min(Math.max(zoom, MIN_ZOOM), MAX_ZOOM) }),
+    setZoom: (zoom) => set({ zoom: clampZoom(zoom) }),
   };
 });
