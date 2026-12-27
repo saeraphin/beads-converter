@@ -7,7 +7,7 @@ export type ImageError = "unsupported" | "unreadable" | "tooLarge";
 
 export type DecodedImage =
   | { image: PixelImage; lossy: boolean; error?: undefined }
-  | { error: ImageError };
+  | { image?: undefined; error: ImageError };
 
 /** Reads the pixels of an image file (first frame of a GIF). Never resizes. */
 export async function decodeImage(file: Blob): Promise<DecodedImage> {

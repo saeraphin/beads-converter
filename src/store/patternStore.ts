@@ -8,27 +8,33 @@ import {
   type PixelArtSettings,
 } from "../domain/conversion";
 import { alignGrid } from "../domain/gridDetection";
-import { createBlankPattern } from "../domain/pattern";
+import type { Creation, ImageSource } from "../domain/creation";
+import { createBlankPattern, reusableChoices } from "../domain/pattern";
 import type { PixelImage } from "../domain/pixelImage";
 import { PLACEMENT_MODES, type PlacementMode } from "../domain/placement";
 import type { Board, Pattern } from "../domain/types";
+import { loadOriginal } from "../platform/creationStorage";
 import { decodeImage, type ImageError } from "../platform/imageDecoding";
 
-/** Imported image with its settings. The pattern always derives from both. */
-export interface ImageSource {
+/** Decoded image, with the result of each placement mode for comparison. */
+export interface OpenImage {
   image: PixelImage;
-  /** False when the detected grid is only a guess. */
-  gridReliable: boolean;
-  settings: PixelArtSettings;
-  /** Result of each placement mode, for comparison. */
   conversions: Record<PlacementMode, Conversion>;
 }
 
 interface PatternState {
+  /** Identifies the pattern in the creations. null before one is started. */
+  id: string | null;
   /** The pattern being worked on, or null before one is started. */
   pattern: Pattern | null;
-  /** null for a pattern started from a blank board. */
+  /** Settings of the original image, or null for a pattern started from a blank board. */
   source: ImageSource | null;
+  /** null until `openImage`, for a pattern reopened from the creations. */
+  openedImage: OpenImage | null;
+  /** True when the original image of a reopened pattern cannot be read. */
+  imageMissing: boolean;
+  /** File of a new import, to be saved with the pattern. */
+  importedFile: Blob | null;
   importing: boolean;
   importError: ImageError | null;
   /** Resolves to true when the image has become the current pattern. */
@@ -40,6 +46,11 @@ interface PatternState {
   chooseBead: (colorId: string, beadId: string | null) => void;
   /** Goes back to the suggested bead. */
   unlockColor: (colorId: string) => void;
+  /** Takes the choices of another pattern for the colors that have none. */
+  reuseChoices: (other: Pattern) => void;
+  openCreation: (creation: Creation) => void;
+  /** Reads the original image of a reopened pattern, needed to change its settings. */
+  openImage: () => Promise<void>;
   startBlank: (board?: Board) => void;
   clear: () => void;
 }
@@ -52,15 +63,22 @@ function convert(image: PixelImage, settings: PixelArtSettings, board: Board) {
   return { conversions, pattern: conversions[settings.mode].pattern };
 }
 
-const NO_IMPORT = { importing: false, importError: null };
+const EMPTY = {
+  id: null,
+  pattern: null,
+  source: null,
+  openedImage: null,
+  imageMissing: false,
+  importedFile: null,
+  importing: false,
+  importError: null,
+};
 
 /** Identifies the latest import, so that a slower, older one is ignored. */
 let latestImport = 0;
 
 export const usePatternStore = create<PatternState>()((set, get) => ({
-  pattern: null,
-  source: null,
-  ...NO_IMPORT,
+  ...EMPTY,
 
   importImage: async (file) => {
     const currentImport = ++latestImport;
@@ -75,22 +93,34 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     const { image, lossy } = decoded;
     const { settings, gridReliable } = suggestSettings(image, referenceBoard, lossy);
     const { pattern, conversions } = convert(image, settings, referenceBoard);
-    set({ pattern, source: { image, gridReliable, settings, conversions }, ...NO_IMPORT });
+    set({
+      ...EMPTY,
+      id: crypto.randomUUID(),
+      pattern,
+      source: { settings, gridReliable },
+      openedImage: { image, conversions },
+      importedFile: file,
+    });
     return true;
   },
 
   updateSettings: (changes) => {
-    const { source, pattern: previous } = get();
-    if (!source || !previous) return;
+    const { source, openedImage, pattern: previous } = get();
+    if (!source || !openedImage || !previous) return;
+    const { image } = openedImage;
     const settings = { ...source.settings, ...changes };
-    const { pattern, conversions } = convert(source.image, settings, referenceBoard);
+    const { pattern, conversions } = convert(image, settings, referenceBoard);
     const { colorMapping } = previous;
-    set({ pattern: { ...pattern, colorMapping }, source: { ...source, settings, conversions } });
+    set({
+      pattern: { ...pattern, colorMapping },
+      source: { ...source, settings },
+      openedImage: { image, conversions },
+    });
   },
 
   setCellSize: (cellSize) => {
-    const { source, updateSettings } = get();
-    if (source) updateSettings({ grid: alignGrid(source.image, cellSize) });
+    const { openedImage, updateSettings } = get();
+    if (openedImage) updateSettings({ grid: alignGrid(openedImage.image, cellSize) });
   },
 
   chooseBead: (colorId, beadId) => {
@@ -106,13 +136,41 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     set({ pattern: { ...pattern, colorMapping } });
   },
 
+  reuseChoices: (other) => {
+    const { pattern } = get();
+    if (!pattern) return;
+    const colorMapping = { ...pattern.colorMapping, ...reusableChoices(pattern, other) };
+    set({ pattern: { ...pattern, colorMapping } });
+  },
+
+  openCreation: ({ id, pattern, source }) => {
+    latestImport++;
+    set({ ...EMPTY, id, pattern, source });
+  },
+
+  openImage: async () => {
+    const { id, source, openedImage } = get();
+    if (!id || !source || openedImage) return;
+    const image = await loadOriginal(id);
+    // Another pattern may have been opened, or this one opened twice
+    const current = get();
+    if (current.id !== id || !current.source || current.openedImage) return;
+    if (!image) {
+      set({ imageMissing: true });
+      return;
+    }
+    // The saved pattern stays as it is until a setting changes
+    const { conversions } = convert(image, current.source.settings, referenceBoard);
+    set({ openedImage: { image, conversions } });
+  },
+
   startBlank: (board = referenceBoard) => {
     latestImport++;
-    set({ pattern: createBlankPattern(board), source: null, ...NO_IMPORT });
+    set({ ...EMPTY, id: crypto.randomUUID(), pattern: createBlankPattern(board) });
   },
 
   clear: () => {
     latestImport++;
-    set({ pattern: null, source: null, ...NO_IMPORT });
+    set(EMPTY);
   },
 }));

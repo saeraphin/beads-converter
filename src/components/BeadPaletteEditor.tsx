@@ -78,7 +78,7 @@ export function BeadPaletteEditor({
         opened={edited !== null}
         onClose={close}
         title={edited === "new" ? t("beadForm.addTitle") : t("beadForm.editTitle")}
-        closeButtonProps={{ "aria-label": t("beadForm.close") }}
+        closeButtonProps={{ "aria-label": t("common.close") }}
       >
         {edited === "new" && (
           <BeadForm

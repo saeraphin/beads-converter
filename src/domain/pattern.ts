@@ -50,3 +50,13 @@ export function countSeamBeads(rows: unknown[][], board: Board, boardsX: number)
     rows.map((slots, row) => slots.filter((_slot, col) => isSeamBead(board, row, col, boardsX))),
   );
 }
+
+/** Choices made by hand in `other` for colors of this pattern that have none yet. */
+export function reusableChoices(pattern: Pattern, other: Pattern): Pattern["colorMapping"] {
+  return Object.fromEntries(
+    pattern.sourceColors.flatMap(({ id }) => {
+      const choice = other.colorMapping[id];
+      return choice === undefined || id in pattern.colorMapping ? [] : [[id, choice]];
+    }),
+  );
+}

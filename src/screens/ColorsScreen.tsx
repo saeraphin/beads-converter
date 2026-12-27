@@ -5,15 +5,18 @@ import { BeadPaletteEditor } from "../components/BeadPaletteEditor";
 import { BillOfMaterials } from "../components/BillOfMaterials";
 import { ColorMatchList } from "../components/ColorMatchList";
 import { PatternView } from "../components/PatternView";
+import { ReuseColors } from "../components/ReuseColors";
 import { Section } from "../components/Section";
 import { countColors } from "../domain/cellGrid";
+import { useCreationsStore } from "../store/creationsStore";
 import { usePaletteStore } from "../store/paletteStore";
 import { usePatternStore } from "../store/patternStore";
 import { useBeads } from "./useBeads";
 
 export function ColorsScreen() {
   const { t } = useTranslation();
-  const { pattern, chooseBead, unlockColor } = usePatternStore();
+  const { id, pattern, chooseBead, unlockColor, reuseChoices } = usePatternStore();
+  const creations = useCreationsStore((state) => state.creations);
   const { palette, storageError, tickBeads, addBead, editBead, resetBead } = usePaletteStore();
   const { matches, beads } = useBeads(pattern);
   const counts = useMemo(
@@ -32,6 +35,11 @@ export function ColorsScreen() {
           <PatternView pattern={pattern} beads={beads} defaultView="both" />
           <Section title={t("colors.matches")}>
             <Text>{t("colors.matchesHelp")}</Text>
+            <ReuseColors
+              pattern={pattern}
+              creations={creations.filter((creation) => creation.id !== id)}
+              onReuse={(creation) => reuseChoices(creation.pattern)}
+            />
             {hasTickedBeads ? (
               <ColorMatchList
                 matches={matches}

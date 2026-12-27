@@ -1,7 +1,9 @@
-import { AppShell, Box, Container, Group, Text } from "@mantine/core";
+import { AppShell, Box, Container, Group, Loader, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Link, Outlet, ScrollRestoration, useLocation } from "react-router";
 import { NavLinks, type NavKey } from "../components/NavLinks";
+import { SaveStatus } from "../components/SaveStatus";
+import { useCreationsStore } from "../store/creationsStore";
 import { paths } from "./paths";
 
 const MAIN_NAV: readonly NavKey[] = ["home", "creations"];
@@ -11,6 +13,10 @@ export function Layout() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
   const inPatternSteps = PATTERN_STEPS.some((step) => paths[step] === pathname);
+
+  const saveStatus = useCreationsStore((state) => state.saveStatus);
+  // After a reload, the open pattern comes back from the creations
+  const reopening = useCreationsStore((state) => state.status === "loading") && inPatternSteps;
 
   return (
     <AppShell>
@@ -32,7 +38,8 @@ export function Layout() {
               <NavLinks items={PATTERN_STEPS} grow />
             </Box>
           )}
-          <Outlet />
+          {inPatternSteps && saveStatus && <SaveStatus status={saveStatus} />}
+          {reopening ? <Loader aria-label={t("common.loading")} /> : <Outlet />}
           <Text size="xs" c="dimmed" ta="center" mt="xl">
             {t("app.disclaimer")}
           </Text>
