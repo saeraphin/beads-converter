@@ -1,4 +1,5 @@
-import { Alert, Button, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { Alert, Button, Loader, SimpleGrid, Stack, Text, Title } from "@mantine/core";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { paths } from "../app/paths";
@@ -19,15 +20,22 @@ export function AdjustScreen() {
   const { t } = useTranslation();
   const source = usePatternStore((state) => state.source);
   const hasPattern = usePatternStore((state) => state.pattern !== null);
+  const openedImage = usePatternStore((state) => state.openedImage);
+  const imageMissing = usePatternStore((state) => state.imageMissing);
+  const openImage = usePatternStore((state) => state.openImage);
   const updateSettings = usePatternStore((state) => state.updateSettings);
   const setCellSize = usePatternStore((state) => state.setCellSize);
 
+  useEffect(() => {
+    if (source && !openedImage) void openImage();
+  }, [source, openedImage, openImage]);
+
   if (!hasPattern) return <NoPattern />;
-  if (!source) {
+  if (!source || imageMissing) {
     return (
       <Stack align="flex-start">
         <Title>{t("adjust.title")}</Title>
-        <Text>{t("adjust.noImage")}</Text>
+        <Text>{t(imageMissing ? "adjust.imageMissing" : "adjust.noImage")}</Text>
         <Button component={Link} to={paths.home}>
           {t("noPattern.action")}
         </Button>
@@ -35,7 +43,10 @@ export function AdjustScreen() {
     );
   }
 
-  const { image, settings, conversions, gridReliable } = source;
+  if (!openedImage) return <Loader aria-label={t("common.loading")} />;
+
+  const { settings, gridReliable } = source;
+  const { image, conversions } = openedImage;
   const { pattern, columns, rows, lostCells, skippedCells } = conversions[settings.mode];
 
   return (

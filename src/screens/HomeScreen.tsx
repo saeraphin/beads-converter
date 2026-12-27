@@ -13,6 +13,7 @@ import { Link, useNavigate } from "react-router";
 import { paths } from "../app/paths";
 import { ImageDropzone } from "../components/ImageDropzone";
 import { MAX_IMAGE_MEGAPIXELS } from "../data/imageFormats";
+import { useCreationsStore } from "../store/creationsStore";
 import { usePatternStore } from "../store/patternStore";
 import { sizes } from "../theme/tokens";
 
@@ -22,10 +23,17 @@ export function HomeScreen() {
   const importing = usePatternStore((state) => state.importing);
   const importError = usePatternStore((state) => state.importError);
   const importImage = usePatternStore((state) => state.importImage);
+  const lastCreation = useCreationsStore((state) => state.creations[0]);
+  const openCreation = useCreationsStore((state) => state.open);
   const startBlank = usePatternStore((state) => state.startBlank);
 
   const importAndAdjust = async (file: File) => {
     if (await importImage(file)) await navigate(paths.adjust);
+  };
+
+  const continueLast = async (id: string) => {
+    await openCreation(id);
+    await navigate(paths.edit);
   };
 
   return (
@@ -50,6 +58,11 @@ export function HomeScreen() {
           </Alert>
         )}
 
+        {lastCreation && (
+          <Button variant="light" onClick={() => void continueLast(lastCreation.id)}>
+            {t("home.continue", { name: lastCreation.name || t("creations.untitled") })}
+          </Button>
+        )}
         <Button
           variant="default"
           onClick={() => {

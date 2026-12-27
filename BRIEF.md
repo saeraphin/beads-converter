@@ -69,6 +69,7 @@ See `Board`, `BeadColor` and `Pattern` in `src/domain/types.ts`. Key points:
 
 - `Pattern.rows` has one entry per row, of varying length (22 or 21 for one board). It holds source color ids; `null` means no bead.
 - `Pattern.colorMapping` holds only the beads chosen by hand, or `null` for no bead. Suggestions are computed from the ticked beads, never stored, so they always follow the palette.
+- A saved creation is the pattern as a small PNG (one pixel per slot, transparent for no bead, last pixel of short rows unused), plus its settings and bead choices, plus the original image. See `CreationRecord`; stored in IndexedDB.
 - Ticked, edited and added beads are shared by all patterns and kept in `localStorage`, see `PaletteChanges`.
 - `Pattern.overrides` holds bead-by-bead edits, which win over the mapping. Its keys are `"row,column"`; `null` means the bead was removed.
 

@@ -22,6 +22,8 @@ export const sizes = {
   bottomNavHeight: rem(62),
   beadSwatch: { sm: rem(24), md: rem(44) },
   logo: rem(112),
+  /** Longest side of the previews in the creations. */
+  thumbnail: rem(120),
   /** Leaves room for the controls on small screens. */
   imagePreview: "60vh",
 };

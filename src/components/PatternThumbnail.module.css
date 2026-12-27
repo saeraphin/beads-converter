@@ -1,0 +1,6 @@
+.canvas {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+  image-rendering: pixelated;
+}

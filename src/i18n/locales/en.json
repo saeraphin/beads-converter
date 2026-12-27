@@ -23,7 +23,8 @@
     "dropHint": "Choose a file, drop it here or paste it. PNG, JPEG, WebP or GIF.",
     "blank": "Start with a blank board",
     "viewColors": "See the bead colors",
-    "privacy": "Your images stay on your device. Nothing is ever uploaded."
+    "privacy": "Your images stay on your device. Nothing is ever uploaded.",
+    "continue": "Continue: {{name}}"
   },
   "adjust": {
     "title": "Adjust image",
@@ -75,7 +76,8 @@
     "lost_one": "{{count}} pixel has no bead",
     "lost_other": "{{count}} pixels have no bead",
     "lostHelp": "They are crossed out on the image. Move the drawing, or change the number of boards.",
-    "lostSpread": "“Merge center” also makes the drawing narrower."
+    "lostSpread": "“Merge center” also makes the drawing narrower.",
+    "imageMissing": "The original image could not be read, so the grid and placement can no longer change. The pattern itself is intact."
   },
   "colors": {
     "title": "Bead colors",
@@ -110,7 +112,12 @@
     "storage": {
       "unreadable": "Your saved beads could not be read. The default beads are used instead.",
       "notSaved": "This browser did not save your beads. Your changes will be lost when you close the page."
-    }
+    },
+    "reuse": "Reuse colors from another creation",
+    "reuseHelp": "Copies its bead choices for the same colors. Your own choices stay.",
+    "reusePlaceholder": "Choose a creation",
+    "reuseOption_one": "{{name}} ({{count}} color)",
+    "reuseOption_other": "{{name}} ({{count}} colors)"
   },
   "edit": {
     "title": "Edit pattern",
@@ -124,8 +131,26 @@
   },
   "creations": {
     "title": "Creations",
-    "empty": "No saved patterns yet.",
-    "placeholder": "Your patterns will be saved here, on this device."
+    "empty": "No saved patterns yet. Imported images are saved here automatically.",
+    "untitled": "Untitled",
+    "updated": "{{date, datetime(dateStyle: medium; timeStyle: short)}}",
+    "open": "Open",
+    "openNamed": "Open {{name}}",
+    "rename": "Rename",
+    "renameNamed": "Rename {{name}}",
+    "renameTitle": "Rename creation",
+    "name": "Name",
+    "duplicate": "Duplicate",
+    "duplicateNamed": "Duplicate {{name}}",
+    "delete": "Delete",
+    "deleteNamed": "Delete {{name}}",
+    "deleteTitle": "Delete this creation?",
+    "deleteText": "“{{name}}” and its image will be deleted from this device. This cannot be undone.",
+    "unavailable": "This browser blocks storage, so creations cannot be saved or opened. Private browsing can cause this.",
+    "actionFailed": "This change could not be saved. Try again.",
+    "unreadable_one": "{{count}} creation could not be read. It was left untouched.",
+    "unreadable_other": "{{count}} creations could not be read. They were left untouched.",
+    "onDevice": "Creations are kept on this device only. Clearing the browser's data deletes them, and some browsers do it on their own after a while. Installing the app makes this less likely."
   },
   "noPattern": {
     "title": "No pattern yet",
@@ -134,9 +159,10 @@
   },
   "update": {
     "title": "Update available",
-    "text": "Reload to use the new version. Unsaved work will be lost.",
+    "text": "Reload to use the new version. Your patterns are saved first.",
     "reload": "Reload",
-    "later": "Later"
+    "later": "Later",
+    "unsaved": "Your latest changes could not be saved. Reloading will lose them."
   },
   "beads": {
     "white": "White",
@@ -179,13 +205,11 @@
   "beadForm": {
     "addTitle": "Add a bead",
     "editTitle": "Edit bead",
-    "close": "Close",
     "name": "Name",
     "color": "Color",
     "colorHelp": "For example #FF7A1A",
     "symbol": "Symbol",
     "symbolHelp": "One character, shown on the pattern",
-    "save": "Save",
     "restore": "Restore default",
     "delete": "Delete",
     "errors": {
@@ -207,5 +231,17 @@
     "title": "Beads to prepare",
     "total": "{{beads}} in {{colors}}",
     "empty": "No bead matches this pattern. Tick or choose beads in Colors."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "loading": "Loading"
+  },
+  "save": {
+    "saving": "Saving…",
+    "saved": "Saved",
+    "failed": "Not saved",
+    "failedHelp": "This browser refused to save the pattern: storage is full or blocked. Keep this page open, free some space, then make a change to try again."
   }
 }

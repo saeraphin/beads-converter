@@ -63,7 +63,7 @@ export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
               {reset.label}
             </Button>
           )}
-          <Button type="submit">{t("beadForm.save")}</Button>
+          <Button type="submit">{t("common.save")}</Button>
         </Group>
       </Stack>
     </form>
