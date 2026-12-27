@@ -45,7 +45,7 @@ export function suggestSettings(
       grid,
       removeBackground: false,
       mergeThreshold: lossy ? LOSSY_MERGE_THRESHOLD : 0,
-      mode: "balanced",
+      mode: "merge",
       boards: null,
       shiftColumns: 0,
       shiftRows: 0,
@@ -72,9 +72,8 @@ export function placeDrawing(
   settings: PixelArtSettings,
   board: Board,
 ): Conversion {
-  const { mode, shiftColumns, shiftRows } = settings;
-  const boards = settings.boards ?? boardsNeeded(cells, board, mode);
-  const placement = placeCells(cells, board, { mode, shiftColumns, shiftRows, ...boards });
+  const boards = settings.boards ?? boardsNeeded(cells, board);
+  const placement = placeCells(cells, board, { ...settings, ...boards });
   return {
     pattern: createPattern(board, boards, placement.rows),
     columns: cells.columns,

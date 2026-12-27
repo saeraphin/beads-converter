@@ -13,15 +13,40 @@ describe("balanceRow", () => {
   });
 
   it("keeps symmetric rows symmetric", () => {
-    for (const row of ["KGGGK", "KRRKGGGGKRRK", "KKKKKK", "KRGGGRK"]) {
+    for (const row of [
+      "KGGGK",
+      "KRRKGGGGKRRK",
+      "KKKKKK",
+      "KRGGGRK",
+      "KKGGKK",
+      "KKKGGKKK",
+      "K.KK.K",
+      "KKK....KKK",
+      "KK",
+    ]) {
       const beads = balance(row).slice(0, -1);
       expect(beads).toBe(Array.from(beads).toReversed().join(""));
       expect(beads).toHaveLength(row.length - 1);
     }
   });
 
+  it("merges the two central cells of a symmetric row, even in a gap", () => {
+    expect(balance("KKKGGKKK")).toBe("KKKGKKK.");
+    expect(balance("KKK..KKK")).toBe("KKK.KKK.");
+    expect(balance("..KKKGGKKK.....")).toBe("..KKKGKKK......");
+  });
+
+  it("merges the center of each symmetric shape in other rows", () => {
+    expect(balance("KKKGGKKK..R")).toBe("KKKGKKK...R");
+  });
+
+  it("keeps a single central cell", () => {
+    expect(balance("KGWGK")).toBe("KGWGK");
+    expect(balance("K.K")).toBe("K.K");
+  });
+
   it("leaves details of one or two cells alone", () => {
-    for (const row of ["K", "KK", "KGKGKG", "KKGGKK", "K.KK.K"]) expect(balance(row)).toBe(row);
+    for (const row of ["K", "KGKGKG", ".KK...", "KK..R"]) expect(balance(row)).toBe(row);
   });
 
   it("shortens the longest run, then the most central one", () => {

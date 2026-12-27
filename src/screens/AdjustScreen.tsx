@@ -81,6 +81,7 @@ export function AdjustScreen() {
         {lostCells.length > 0 && (
           <Alert color="orange" title={t("adjust.lost", { count: lostCells.length })}>
             {t("adjust.lostHelp")}
+            {settings.mode === "spread" && <Text size="sm">{t("adjust.lostSpread")}</Text>}
           </Alert>
         )}
         <SimpleGrid cols={COLUMNS}>
@@ -91,6 +92,9 @@ export function AdjustScreen() {
           />
           <MoveControls shift={settings} onChange={updateSettings} />
         </SimpleGrid>
+        <Text size="sm" c="dimmed">
+          {t("adjust.shorter")}
+        </Text>
         <PlacementModePicker
           value={settings.mode}
           conversions={conversions}
