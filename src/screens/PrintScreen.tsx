@@ -21,7 +21,7 @@ export function PrintScreen() {
   const savedName = useCreationsStore(
     (state) => state.creations.find((creation) => creation.id === id)?.name,
   );
-  const { beads } = useBeads(pattern);
+  const { beads, symbols } = useBeads(pattern);
   const { settings, picture, pictureError, drawPattern, clearPicture, ...actions } =
     usePrintStore();
   const { pictureView, pictureSymbols, printSymbols, mirrored, correction } = settings;
@@ -29,9 +29,9 @@ export function PrintScreen() {
 
   // Drawn ahead: phones only open the share menu right after a tap
   useEffect(() => {
-    if (pattern) void drawPattern(pattern, beads, { pictureView, pictureSymbols, name });
+    if (pattern) void drawPattern(pattern, beads, symbols, { pictureView, pictureSymbols, name });
     return clearPicture;
-  }, [pattern, beads, name, pictureView, pictureSymbols, drawPattern, clearPicture]);
+  }, [pattern, beads, symbols, name, pictureView, pictureSymbols, drawPattern, clearPicture]);
 
   const board = pattern && findBoard(pattern.boardId);
   if (!pattern || !board) return <NoPattern />;
@@ -80,7 +80,14 @@ export function PrintScreen() {
           />
         </Section>
       </Box>
-      <PrintDocument board={board} boards={pattern} beads={beads} name={name} settings={settings} />
+      <PrintDocument
+        board={board}
+        boards={pattern}
+        beads={beads}
+        symbols={symbols}
+        name={name}
+        settings={settings}
+      />
     </Stack>
   );
 }

@@ -1,25 +1,26 @@
-import { Button, ColorInput, Group, Stack, TextInput } from "@mantine/core";
+import { Button, ColorInput, Group, NativeSelect, Stack, TextInput } from "@mantine/core";
 import { useState, type SubmitEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { checkBeadDraft, type BeadDraft, type BeadDraftErrors } from "../domain/beadPalette";
-import type { BeadColor } from "../domain/types";
+import { BEAD_FINISHES, BEAD_SHAPES } from "../domain/types";
 
 interface BeadFormProps {
   initial: BeadDraft;
-  /** Beads that must not share its symbol. */
-  others: readonly BeadColor[];
+  /** Beads of the maker have a known shape and finish. */
+  hasFixedType?: boolean;
   /** Restores or deletes the bead. */
   reset?: { label: string; onReset: () => void };
   onSave: (draft: BeadDraft) => void;
 }
 
-export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
+export function BeadForm({ initial, hasFixedType, reset, onSave }: BeadFormProps) {
   const { t } = useTranslation();
   const [draft, setDraft] = useState(initial);
   const [errors, setErrors] = useState<BeadDraftErrors>({});
-  const change = (field: keyof BeadDraft, value: string) => {
-    setDraft((current) => ({ ...current, [field]: value }));
-    setErrors((current) => ({ ...current, [field]: undefined }));
+  const change = (changes: Partial<BeadDraft>) => {
+    setDraft((current) => ({ ...current, ...changes }));
+    const corrected = Object.keys(changes).map((field) => [field, undefined]);
+    setErrors((current) => ({ ...current, ...Object.fromEntries(corrected) }));
   };
   const errorText = (field: keyof BeadDraftErrors) => {
     const error = errors[field];
@@ -28,7 +29,7 @@ export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
 
   const submit = (event: SubmitEvent) => {
     event.preventDefault();
-    const found = checkBeadDraft(draft, others);
+    const found = checkBeadDraft(draft);
     setErrors(found);
     if (Object.keys(found).length === 0) onSave({ ...draft, name: draft.name?.trim() });
   };
@@ -40,7 +41,7 @@ export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
           label={t("beadForm.name")}
           value={draft.name ?? ""}
           error={errorText("name")}
-          onChange={(event) => change("name", event.currentTarget.value)}
+          onChange={(event) => change({ name: event.currentTarget.value })}
         />
         <ColorInput
           label={t("beadForm.color")}
@@ -50,15 +51,28 @@ export function BeadForm({ initial, others, reset, onSave }: BeadFormProps) {
           popoverProps={{ position: "top-start" }}
           value={draft.hex}
           error={errorText("hex")}
-          onChange={(hex) => change("hex", hex)}
+          onChange={(hex) => change({ hex })}
         />
-        <TextInput
-          label={t("beadForm.symbol")}
-          description={t("beadForm.symbolHelp")}
-          value={draft.symbol}
-          error={errorText("symbol")}
-          onChange={(event) => change("symbol", event.currentTarget.value.trim())}
-        />
+        {!hasFixedType && (
+          <>
+            <NativeSelect
+              label={t("beadForm.shape")}
+              value={draft.shape}
+              data={BEAD_SHAPES.map((value) => ({ value, label: t(`beadShapes.${value}`) }))}
+              onChange={({ currentTarget }) =>
+                change({ shape: BEAD_SHAPES[currentTarget.selectedIndex] })
+              }
+            />
+            <NativeSelect
+              label={t("beadForm.finish")}
+              value={draft.finish}
+              data={BEAD_FINISHES.map((value) => ({ value, label: t(`beadFinishes.${value}`) }))}
+              onChange={({ currentTarget }) =>
+                change({ finish: BEAD_FINISHES[currentTarget.selectedIndex] })
+              }
+            />
+          </>
+        )}
         <Group justify="flex-end">
           {reset && (
             <Button variant="subtle" color="red" onClick={reset.onReset}>

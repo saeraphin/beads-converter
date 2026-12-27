@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { listSlots, sizeMm } from "../domain/geometry";
 import type { Size } from "../domain/printLayout";
-import type { Board } from "../domain/types";
+import type { BeadColor, Board } from "../domain/types";
 import classes from "./AssemblyPlan.module.css";
 import { BeadDots } from "./BeadDots";
 
@@ -14,12 +14,12 @@ interface AssemblyPlanProps {
   board: Board;
   boardsX: number;
   boardsY: number;
-  colors: (string | null)[][];
+  beads: (BeadColor | null)[][];
   area: Size;
 }
 
 /** The whole pattern, reduced to fit the page, with the number of each board. */
-export function AssemblyPlan({ board, boardsX, boardsY, colors, area }: AssemblyPlanProps) {
+export function AssemblyPlan({ board, boardsX, boardsY, beads, area }: AssemblyPlanProps) {
   const slots = useMemo(() => listSlots(board, boardsX, boardsY), [board, boardsX, boardsY]);
   const { width, height } = sizeMm(board, boardsX, boardsY);
   const cell = { width: board.longRowBeads * board.pitchXMm, height: board.rows * board.pitchYMm };
@@ -34,7 +34,7 @@ export function AssemblyPlan({ board, boardsX, boardsY, colors, area }: Assembly
 
   return (
     <svg {...area} viewBox={viewBox} preserveAspectRatio="xMidYMin">
-      <BeadDots board={board} slots={slots} colors={colors} />
+      <BeadDots board={board} slots={slots} beads={beads} />
       {Array.from({ length: boardsX * boardsY }, (_board, index) => {
         const x = start + (index % boardsX) * cell.width;
         const y = start + Math.floor(index / boardsX) * cell.height;

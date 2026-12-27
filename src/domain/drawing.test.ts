@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { referenceBoard } from "../data/boards";
 import { defaultPalette } from "../data/palette";
+import { buildPalette, NO_PALETTE_CHANGES } from "./beadPalette";
 import { matchColors } from "./colorMatching";
 import { connectedSlots, paintSlots, type Drawing } from "./drawing";
 import { createBlankPattern, withDrawing } from "./pattern";
@@ -57,19 +58,16 @@ it("stops at an outline, even a diagonal one", () => {
 it("keeps the bead choices when the drawing changes", () => {
   const start = blank();
   const red = withDrawing(start, paintSlots(start.rows, [{ row: 0, col: 0 }], RED));
-  const chosen = { ...red, colorMapping: { [RED]: "blue" } };
+  const chosen = { ...red, colorMapping: { [RED]: "1-6" } };
   const blue = withDrawing(chosen, paintSlots(chosen.rows, [{ row: 0, col: 0 }], BLUE));
   expect(blue.sourceColors).toEqual([{ id: BLUE, hex: BLUE }]);
-  expect(blue.colorMapping).toEqual({ [RED]: "blue" });
+  expect(blue.colorMapping).toEqual({ [RED]: "1-6" });
 });
 
-it("matches the color of every bead with this bead", () => {
-  const palette = defaultPalette.map((bead) => ({
-    ...bead,
-    ticked: true,
-    origin: "default" as const,
-  }));
+it("matches the color of every opaque round bead with this bead", () => {
+  const palette = buildPalette(defaultPalette, NO_PALETTE_CHANGES);
   for (const bead of palette) {
+    if (bead.shape !== "round" || bead.finish !== "opaque") continue;
     const start = blank();
     const rows = paintSlots(start.rows, [{ row: 0, col: 0 }], bead.hex.toLowerCase());
     expect(matchColors(withDrawing(start, rows), palette)[0]?.bead?.id).toBe(bead.id);

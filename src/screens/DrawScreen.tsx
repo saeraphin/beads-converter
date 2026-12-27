@@ -26,7 +26,8 @@ export function DrawScreen() {
   const palettes = useMemo(
     () => ({
       drawing: pattern?.sourceColors.map(({ hex }) => hex) ?? [],
-      beads: beads.filter(({ ticked }) => ticked).map(({ hex }) => hex.toLowerCase()),
+      // Several beads can share a color, in other shapes
+      beads: [...new Set(beads.filter(({ ticked }) => ticked).map(({ hex }) => hex.toLowerCase()))],
       ...DRAWING_PALETTES,
     }),
     [pattern, beads],

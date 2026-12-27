@@ -12,7 +12,8 @@
 
 .arrows {
   position: absolute;
-  top: calc(var(--mantine-spacing-xs) / 2);
+  /* Next to the shortest line, so that names keep the whole width */
+  bottom: calc(var(--mantine-spacing-xs) / 2);
   right: calc(var(--mantine-spacing-xs) / 2);
   color: var(--mantine-color-dimmed);
 }

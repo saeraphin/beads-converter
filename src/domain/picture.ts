@@ -1,12 +1,36 @@
 import { beadCenter } from "./geometry";
-import type { Board } from "./types";
+import type { BeadSymbols } from "./beadCounts";
+import type { BeadColor, BeadShape, Board } from "./types";
 
-export interface PictureBead {
+interface Cell {
+  hex: string;
+  shape: BeadShape;
+  symbol: string | null;
+}
+
+export interface PictureBead extends Cell {
   /** Center, in pixels. */
   x: number;
   y: number;
-  color: string;
-  symbol: string | null;
+}
+
+/** What to draw for a pattern in beads. */
+export function beadCells(
+  beads: (BeadColor | null)[][],
+  symbols: BeadSymbols | null,
+): (Cell | null)[][] {
+  return beads.map((row) =>
+    row.map(
+      (bead) => bead && { hex: bead.hex, shape: bead.shape, symbol: symbols?.get(bead.id) ?? null },
+    ),
+  );
+}
+
+/** What to draw for a pattern in pure colors. */
+export function colorCells(colors: (string | null)[][]): (Cell | null)[][] {
+  return colors.map((row) =>
+    row.map((hex) => (hex ? { hex, shape: "round", symbol: null } : null)),
+  );
 }
 
 /** Image of a pattern, cropped to its beads. Lengths are in pixels. */
@@ -15,6 +39,7 @@ export interface Picture {
   height: number;
   beadRadius: number;
   symbolSize: number;
+  facetOpacity: number;
   beads: PictureBead[];
 }
 
@@ -25,21 +50,17 @@ export interface PictureOptions {
   marginMm: number;
   beadGapMm: number;
   symbolSizeMm: number;
+  facetOpacity: number;
 }
 
 /** null when the pattern has no bead. */
 export function layoutPicture(
   board: Board,
-  colors: (string | null)[][],
-  symbols: (string | null)[][] | null,
-  { pixelsPerMm, maxPixels, marginMm, beadGapMm, symbolSizeMm }: PictureOptions,
+  cells: (Cell | null)[][],
+  { pixelsPerMm, maxPixels, marginMm, beadGapMm, symbolSizeMm, facetOpacity }: PictureOptions,
 ): Picture | null {
-  const beads = colors.flatMap((slots, row) =>
-    slots.flatMap((color, col) =>
-      color
-        ? [{ ...beadCenter(board, row, col), color, symbol: symbols?.[row]?.[col] ?? null }]
-        : [],
-    ),
+  const beads = cells.flatMap((slots, row) =>
+    slots.flatMap((cell, col) => (cell ? [{ ...beadCenter(board, row, col), ...cell }] : [])),
   );
   if (beads.length === 0) return null;
 
@@ -61,6 +82,7 @@ export function layoutPicture(
     height: Math.floor(heightMm * scale),
     beadRadius: ((board.beadDiameterMm - beadGapMm) / 2) * scale,
     symbolSize: symbolSizeMm * scale,
+    facetOpacity,
     beads: beads.map((bead) => ({
       ...bead,
       x: (bead.x - left + border) * scale,

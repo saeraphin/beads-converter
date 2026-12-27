@@ -1,0 +1,4 @@
+/* "1-14" would break after its hyphen */
+.reference {
+  white-space: nowrap;
+}

@@ -170,9 +170,9 @@
   },
   "colors": {
     "title": "Bead colors",
-    "approximate": "Colors are approximate: edit them to match your real beads.",
+    "approximate": "Colors are estimates, since the maker does not publish them: edit them to match your real beads.",
     "matches": "Matches",
-    "matchesHelp": "Each color of the drawing gets the closest bead you own. Change any of them, and check the ones that suit you.",
+    "matchesHelp": "Each color of the drawing gets the closest round bead you own. Change any of them, and check the ones that suit you.",
     "beadFor": "Bead for {{name}} ({{hex}}): {{bead}}",
     "check": "Mark {{name}} ({{hex}}) as checked",
     "checkedCount": "{{count, number}} of {{total, number}} checked",
@@ -194,9 +194,6 @@
     "noneTicked": "Tick at least one bead below to match colors.",
     "myBeads": "My beads",
     "myBeadsHelp": "Untick the beads you do not have: they will never be used.",
-    "tickedCount": "{{count}} of {{total}} ticked",
-    "tickAll": "Tick all",
-    "untickAll": "Untick all",
     "add": "Add a bead",
     "edit": "Edit",
     "editBead": "Edit {{bead}}",
@@ -208,7 +205,11 @@
     "reuseHelp": "Copies its bead choices for the same colors. Your own choices stay.",
     "reusePlaceholder": "Choose a creation",
     "reuseOption_one": "{{name}} ({{count}} color)",
-    "reuseOption_other": "{{name}} ({{count}} colors)"
+    "reuseOption_other": "{{name}} ({{count}} colors)",
+    "allBeads": "All beads",
+    "tickedCount": "{{count, number}} of {{total, number}}",
+    "noRoundTicked": "No round bead is ticked, so nothing is suggested: only round beads are. Tick some below, or choose a bead for each color.",
+    "showBeads": "{{shape}} beads: show or hide"
   },
   "edit": {
     "slots_one": "{{count}} slot",
@@ -316,36 +317,38 @@
     "unsaved": "Your latest changes could not be saved. Reloading will lose them."
   },
   "beads": {
-    "white": "White",
-    "cream": "Cream",
-    "light_yellow": "Light yellow",
-    "yellow": "Yellow",
-    "light_orange": "Light orange",
-    "orange": "Orange",
-    "dark_orange": "Dark orange",
     "red": "Red",
-    "dark_red": "Dark red",
+    "orange": "Orange",
+    "yellow": "Yellow",
     "pink": "Pink",
-    "light_pink": "Light pink",
-    "magenta": "Magenta",
     "purple": "Purple",
-    "lavender": "Lavender",
-    "dark_blue": "Dark blue",
     "blue": "Blue",
     "light_blue": "Light blue",
-    "turquoise": "Turquoise",
-    "dark_green": "Dark green",
-    "green": "Green",
     "light_green": "Light green",
-    "olive": "Olive",
-    "light_brown": "Light brown",
+    "green": "Green",
     "brown": "Brown",
-    "dark_brown": "Dark brown",
-    "light_grey": "Light grey",
+    "light_brown": "Light brown",
+    "light_orange": "Light orange",
+    "cream": "Cream",
+    "white": "White",
     "grey": "Grey",
     "black": "Black",
+    "light_pink": "Light pink",
+    "lavender": "Lavender",
+    "sky_blue": "Sky blue",
+    "lime": "Lime",
     "gold": "Gold",
-    "silver": "Silver"
+    "ochre": "Ochre",
+    "peach": "Peach",
+    "blue_pink": "Blue-pink",
+    "pale_green": "Pale green",
+    "clear": "Clear",
+    "dark_brown": "Dark brown",
+    "silver": "Silver",
+    "copper": "Copper",
+    "burgundy": "Burgundy",
+    "blue_purple": "Blue-purple",
+    "orange_brown": "Orange brown"
   },
   "importError": {
     "title": "This image could not be imported",
@@ -359,16 +362,14 @@
     "name": "Name",
     "color": "Color",
     "colorHelp": "For example #FF7A1A",
-    "symbol": "Symbol",
-    "symbolHelp": "One character, shown on the pattern",
     "restore": "Restore default",
     "delete": "Delete",
     "errors": {
       "noName": "Enter a name.",
-      "noColor": "Enter a color such as #FF7A1A.",
-      "noSymbol": "Enter one character.",
-      "symbolTaken": "Another bead uses this symbol."
-    }
+      "noColor": "Enter a color such as #FF7A1A."
+    },
+    "shape": "Shape",
+    "finish": "Finish"
   },
   "view": {
     "label": "Display",
@@ -461,5 +462,18 @@
       "plain": "Turquoise",
       "dark": "Dark turquoise"
     }
+  },
+  "beadShapes": {
+    "round": "Round",
+    "jewel": "Jewel",
+    "polygon": "Polygon",
+    "star": "Star"
+  },
+  "beadFinishes": {
+    "opaque": "Opaque",
+    "neon": "Neon",
+    "shiny": "Shiny",
+    "watercolor": "Watercolor",
+    "transparent": "Transparent"
   }
 }

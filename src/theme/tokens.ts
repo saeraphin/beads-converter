@@ -22,7 +22,7 @@ export const sizes = {
   navIcon: rem(24),
   /** As tall as small text. */
   inlineIcon: rem(14),
-  beadSwatch: { sm: rem(24), md: rem(44) },
+  beadIcon: { sm: rem(24), md: rem(44) },
   /** Small enough to show a whole palette, large enough for a finger. */
   paletteColor: rem(36),
   floatingButton: rem(56),

@@ -1,14 +1,16 @@
-import { Button, Checkbox, Group, Modal, Stack, Text } from "@mantine/core";
+import { Accordion, Button, Group, Modal, Stack } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { nextSymbol, type BeadDraft, type PaletteBead } from "../domain/beadPalette";
-import { beadName } from "../i18n";
+import { groupBeads, type BeadDraft, type PaletteBead } from "../domain/beadPalette";
+import { beadColorName } from "../i18n";
 import { BeadForm } from "./BeadForm";
-import { BeadSwatch } from "./BeadSwatch";
-import { HexCode } from "./HexCode";
-import { PlainList } from "./PlainList";
+import { BeadIcon } from "./BeadIcon";
+import { BeadTickList } from "./BeadTickList";
+import { TickGroup } from "./TickGroup";
 
-const COLUMNS = { base: 1, xs: 2, md: 3 };
+const NEW_BEAD: BeadDraft = { name: "", hex: "", shape: "round", finish: "opaque" };
+
+const draftOf = ({ hex, shape, finish }: PaletteBead): BeadDraft => ({ hex, shape, finish });
 
 interface BeadPaletteEditorProps {
   palette: readonly PaletteBead[];
@@ -19,7 +21,7 @@ interface BeadPaletteEditorProps {
   onReset: (id: string) => void;
 }
 
-/** The beads the user owns: tick, edit and add. */
+/** The beads the user owns, by shape then finish: tick, edit and add. */
 export function BeadPaletteEditor({
   palette,
   onTick,
@@ -30,52 +32,52 @@ export function BeadPaletteEditor({
   const { t } = useTranslation();
   const [edited, setEdited] = useState<PaletteBead | "new" | null>(null);
   const close = () => setEdited(null);
-  const allIds = palette.map(({ id }) => id);
-  const tickedCount = palette.filter(({ ticked }) => ticked).length;
 
   return (
     <Stack>
-      <Group>
-        <Text>{t("colors.tickedCount", { count: tickedCount, total: palette.length })}</Text>
-        <Button size="compact-md" variant="subtle" onClick={() => onTick(allIds, true)}>
-          {t("colors.tickAll")}
-        </Button>
-        <Button size="compact-md" variant="subtle" onClick={() => onTick(allIds, false)}>
-          {t("colors.untickAll")}
-        </Button>
+      <Group justify="space-between">
+        <TickGroup name={t("colors.allBeads")} beads={palette} onTick={onTick} />
         <Button size="compact-md" variant="light" onClick={() => setEdited("new")}>
           {t("colors.add")}
         </Button>
       </Group>
 
-      <PlainList cols={COLUMNS}>
-        {palette.map((bead) => (
-          <Group key={bead.id} component="li" justify="space-between" wrap="nowrap" gap="xs">
-            <Checkbox
-              checked={bead.ticked}
-              onChange={(event) => onTick([bead.id], event.currentTarget.checked)}
-              label={
-                <Group component="span" gap="sm" wrap="nowrap">
-                  <BeadSwatch color={bead} />
-                  <Text span size="sm" fw="medium">
-                    {beadName(t, bead)}
-                    {/* Hidden: the name is enough to tick a bead, and the form reads the code */}
-                    <HexCode hex={bead.hex} hidden />
-                  </Text>
-                </Group>
-              }
-            />
-            <Button
-              size="compact-sm"
-              variant="subtle"
-              aria-label={t("colors.editBead", { bead: beadName(t, bead) })}
-              onClick={() => setEdited(bead)}
-            >
-              {t("colors.edit")}
-            </Button>
-          </Group>
-        ))}
-      </PlainList>
+      <Accordion multiple>
+        {groupBeads(palette).map(({ shape, beads, finishes }) => {
+          const shapeName = t(`beadShapes.${shape}`);
+          return (
+            <Accordion.Item key={shape} value={shape}>
+              <Group wrap="nowrap" py="xs">
+                <TickGroup
+                  name={shapeName}
+                  icon={<BeadIcon bead={beads[0]!} size="sm" />}
+                  beads={beads}
+                  onTick={onTick}
+                />
+                <Accordion.Control aria-label={t("colors.showBeads", { shape: shapeName })} />
+              </Group>
+              <Accordion.Panel>
+                <Stack>
+                  {finishes.map((group) => {
+                    const finishName = t(`beadFinishes.${group.finish}`);
+                    return (
+                      <Stack key={group.finish} gap="xs">
+                        <TickGroup
+                          name={finishName}
+                          label={`${finishName}, ${shapeName}`}
+                          beads={group.beads}
+                          onTick={onTick}
+                        />
+                        <BeadTickList beads={group.beads} onTick={onTick} onEdit={setEdited} />
+                      </Stack>
+                    );
+                  })}
+                </Stack>
+              </Accordion.Panel>
+            </Accordion.Item>
+          );
+        })}
+      </Accordion>
 
       <Modal
         opened={edited !== null}
@@ -85,8 +87,7 @@ export function BeadPaletteEditor({
       >
         {edited === "new" && (
           <BeadForm
-            initial={{ name: "", hex: "", symbol: nextSymbol(palette) }}
-            others={palette}
+            initial={NEW_BEAD}
             onSave={(draft) => {
               onAdd(draft);
               close();
@@ -95,8 +96,8 @@ export function BeadPaletteEditor({
         )}
         {edited && edited !== "new" && (
           <BeadForm
-            initial={{ name: beadName(t, edited), hex: edited.hex, symbol: edited.symbol }}
-            others={palette.filter(({ id }) => id !== edited.id)}
+            initial={{ ...draftOf(edited), name: beadColorName(t, edited) }}
+            hasFixedType={edited.origin !== "added"}
             reset={
               edited.origin === "default"
                 ? undefined
@@ -111,7 +112,7 @@ export function BeadPaletteEditor({
             onSave={(draft) => {
               // An unchanged default name keeps following the interface language
               const { name, ...rest } = draft;
-              const translated = !edited.name && name === beadName(t, edited);
+              const translated = !edited.name && name === beadColorName(t, edited);
               onEdit(edited.id, translated ? rest : draft);
               close();
             }}

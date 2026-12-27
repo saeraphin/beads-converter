@@ -19,13 +19,15 @@ export function ColorsScreen() {
   const { chooseBead, unlockColor, checkColor, uncheckColor } = usePatternStore();
   const creations = useCreationsStore((state) => state.creations);
   const { palette, storageError, tickBeads, addBead, editBead, resetBead } = usePaletteStore();
-  const { matches, beads } = useBeads(pattern);
+  const { matches, beads, symbols } = useBeads(pattern);
   const counts = useMemo(
     () =>
       new Map(countColors(pattern?.rows.flat() ?? []).map(({ color, count }) => [color, count])),
     [pattern],
   );
-  const hasTickedBeads = palette.some(({ ticked }) => ticked);
+  const tickedBeads = palette.filter(({ ticked }) => ticked);
+  const hasTickedBeads = tickedBeads.length > 0;
+  const hasSuggestions = tickedBeads.some(({ shape }) => shape === "round");
 
   return (
     <Stack gap="xl">
@@ -33,7 +35,7 @@ export function ColorsScreen() {
 
       {pattern && matches.length > 0 && (
         <>
-          <PatternView pattern={pattern} beads={beads} />
+          <PatternView pattern={pattern} beads={beads} symbols={symbols} />
           <Section title={t("colors.matches")}>
             <Text>{t("colors.matchesHelp")}</Text>
             <ReuseColors
@@ -41,10 +43,14 @@ export function ColorsScreen() {
               creations={creations.filter((creation) => creation.id !== id)}
               onReuse={(creation) => reuseChoices(creation.pattern)}
             />
+            {hasTickedBeads && !hasSuggestions && (
+              <Alert color="orange">{t("colors.noRoundTicked")}</Alert>
+            )}
             {hasTickedBeads ? (
               <ColorMatchList
                 matches={matches}
                 counts={counts}
+                symbols={symbols}
                 onChoose={chooseBead}
                 onUnlock={unlockColor}
                 onCheck={({ color, bead }, checked) =>
@@ -55,7 +61,7 @@ export function ColorsScreen() {
               <Alert color="orange">{t("colors.noneTicked")}</Alert>
             )}
           </Section>
-          {hasTickedBeads && <BillOfMaterials pattern={pattern} beads={beads} />}
+          {hasTickedBeads && <BillOfMaterials pattern={pattern} beads={beads} symbols={symbols} />}
         </>
       )}
 

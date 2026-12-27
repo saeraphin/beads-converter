@@ -6,7 +6,7 @@ import type { BeadColor, Pattern } from "./types";
 
 /** Recognizes the files of the app among other JSON files. */
 export const BACKUP_FORMAT = "beads-converter-backup";
-export const BACKUP_VERSION = 1;
+export const BACKUP_VERSION = 2;
 
 /** A creation in a file: binary contents are written in base64. */
 export interface BackupCreation {
@@ -71,7 +71,7 @@ export function customBeadsOf(pattern: Pattern, palette: readonly PaletteBead[])
   ]);
   return palette
     .filter(({ id, origin }) => origin !== "default" && usedIds.has(id))
-    .map(({ ticked: _ticked, origin: _origin, ...bead }) => bead);
+    .map(({ ticked: _ticked, origin: _origin, nameKey: _nameKey, ...bead }) => bead);
 }
 
 function isEqual(a: unknown, b: unknown): boolean {

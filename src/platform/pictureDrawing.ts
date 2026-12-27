@@ -1,11 +1,10 @@
+import { beadPath } from "../domain/beadShapes";
 import { readableTextTone } from "../domain/color";
 import type { Picture } from "../domain/picture";
 
-const FULL_TURN = 2 * Math.PI;
-
 /** PNG file of a pattern, on a white background. */
 export async function drawPicture(picture: Picture): Promise<Blob> {
-  const { width, height, beadRadius, symbolSize, beads } = picture;
+  const { width, height, beadRadius, symbolSize, facetOpacity, beads } = picture;
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
@@ -17,17 +16,29 @@ export async function drawPicture(picture: Picture): Promise<Blob> {
   context.font = `bold ${symbolSize}px monospace`;
   context.textAlign = "center";
   context.textBaseline = "middle";
-  // Keeps white beads visible on the white background
-  context.strokeStyle = "gray";
-  for (const { x, y, color, symbol } of beads) {
-    context.beginPath();
-    context.arc(x, y, beadRadius, 0, FULL_TURN);
-    context.fillStyle = color;
-    context.fill();
-    context.stroke();
-    if (!symbol) continue;
-    context.fillStyle = readableTextTone(color);
-    context.fillText(symbol, x, y);
+  for (const { x, y, hex, shape, symbol } of beads) {
+    const { outline, facets } = beadPath(shape, beadRadius);
+    const path = new Path2D(outline);
+    const tone = readableTextTone(hex);
+    context.save();
+    context.translate(x, y);
+    context.fillStyle = hex;
+    // oxlint-disable-next-line unicorn/no-array-fill-with-reference-type -- a canvas, not an array
+    context.fill(path);
+    // Keeps white beads visible on the white background
+    context.strokeStyle = "gray";
+    context.stroke(path);
+    if (facets) {
+      context.globalAlpha = facetOpacity;
+      context.strokeStyle = tone;
+      context.stroke(new Path2D(facets));
+      context.globalAlpha = 1;
+    }
+    if (symbol) {
+      context.fillStyle = tone;
+      context.fillText(symbol, 0, 0);
+    }
+    context.restore();
   }
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));

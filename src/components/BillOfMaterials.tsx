@@ -2,11 +2,11 @@ import { Alert, Group, Text } from "@mantine/core";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { findBoard } from "../data/boards";
-import { countByBead } from "../domain/beadCounts";
+import { countByBead, type BeadSymbols } from "../domain/beadCounts";
 import { countBeads, countSeamBeads } from "../domain/pattern";
 import type { BeadColor, Pattern } from "../domain/types";
-import { beadName } from "../i18n";
-import { BeadSwatch } from "./BeadSwatch";
+import { BeadIcon } from "./BeadIcon";
+import { BeadLabel } from "./BeadLabel";
 import { PlainList } from "./PlainList";
 import { Section } from "./Section";
 
@@ -16,10 +16,11 @@ interface BillOfMaterialsProps {
   pattern: Pattern;
   /** Bead of each slot. */
   beads: (BeadColor | null)[][];
+  symbols: BeadSymbols;
 }
 
 /** Beads to prepare: total, then the number for each one. */
-export function BillOfMaterials({ pattern, beads }: BillOfMaterialsProps) {
+export function BillOfMaterials({ pattern, beads, symbols }: BillOfMaterialsProps) {
   const { t } = useTranslation();
   const counts = useMemo(() => countByBead(beads), [beads]);
   const board = findBoard(pattern.boardId);
@@ -41,10 +42,10 @@ export function BillOfMaterials({ pattern, beads }: BillOfMaterialsProps) {
       <PlainList cols={COLUMNS}>
         {counts.map(({ bead, count }) => (
           <Group key={bead.id} component="li" gap="sm" wrap="nowrap">
-            <BeadSwatch color={bead} />
+            <BeadIcon bead={bead} symbol={symbols.get(bead.id)} />
             <div>
               <Text size="sm" fw="medium">
-                {beadName(t, bead)}
+                <BeadLabel bead={bead} />
               </Text>
               <Text size="sm" c="dimmed">
                 {t("edit.beads", { count })}

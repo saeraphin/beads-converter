@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { NO_PALETTE_CHANGES } from "../domain/beadPalette";
+import { NO_PALETTE_CHANGES, type BeadDraft } from "../domain/beadPalette";
 
-const mint = { name: "Mint", hex: "#AAF0D1", symbol: "8" };
+const mint: BeadDraft = { name: "Mint", hex: "#AAF0D1", shape: "star", finish: "neon" };
 let saved: Map<string, string>;
 
 const refuse = () => {
@@ -26,9 +26,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 it("finds the beads again after a reload", async () => {
   const state = await reload();
-  state().tickBeads(["red"], false);
+  state().tickBeads(["1-1"], false);
   state().addBead(mint);
-  state().editBead("blue", { hex: "#0000FF", symbol: "R" });
+  state().editBead("1-6", { hex: "#0000FF", shape: "round", finish: "opaque" });
   const { palette } = state();
   expect(palette.at(-1)).toMatchObject(mint);
 
@@ -37,13 +37,13 @@ it("finds the beads again after a reload", async () => {
   expect(reloaded().storageError).toBeNull();
 
   reloaded().resetBead(palette.at(-1)!.id);
-  reloaded().resetBead("blue");
-  reloaded().tickBeads(["red"], true);
+  reloaded().resetBead("1-6");
+  reloaded().tickBeads(["1-1"], true);
   expect((await reload())().changes).toEqual(NO_PALETTE_CHANGES);
 });
 
 it("falls back to the default beads when saved data is unreadable", async () => {
-  (await reload())().tickBeads(["red"], false);
+  (await reload())().tickBeads(["1-1"], false);
   const [key] = [...saved.keys()];
   for (const content of ["{", '{"version":99}']) {
     saved.set(key!, content);
@@ -58,7 +58,7 @@ it("reports a change that could not be saved, but applies it", async () => {
   vi.stubGlobal("localStorage", { getItem: refuse, setItem: refuse });
   const state = await reload();
   expect(state().storageError).toBeNull();
-  state().tickBeads(["red"], false);
+  state().tickBeads(["1-1"], false);
   expect(state().storageError).toBe("notSaved");
-  expect(state().palette.find(({ id }) => id === "red")!.ticked).toBe(false);
+  expect(state().palette.find(({ id }) => id === "1-1")!.ticked).toBe(false);
 });

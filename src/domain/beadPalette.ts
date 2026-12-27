@@ -1,5 +1,11 @@
 import { isHexColor } from "./color";
-import type { BeadColor } from "./types";
+import {
+  BEAD_FINISHES,
+  BEAD_SHAPES,
+  type BeadColor,
+  type BeadFinish,
+  type BeadShape,
+} from "./types";
 
 /** What the user changed in the default palette. Everything else stays up to date with it. */
 export interface PaletteChanges {
@@ -19,13 +25,10 @@ export interface PaletteBead extends BeadColor {
 }
 
 /** What the user fills in for a bead. */
-export type BeadDraft = Pick<BeadColor, "name" | "hex" | "symbol">;
+export type BeadDraft = Pick<BeadColor, "name" | "hex" | "shape" | "finish">;
 
-export type BeadDraftError = "noName" | "noColor" | "noSymbol" | "symbolTaken";
+export type BeadDraftError = "noName" | "noColor";
 export type BeadDraftErrors = Partial<Record<keyof BeadDraft, BeadDraftError>>;
-
-/** Easy to tell apart on a printed pattern. Skips I, O, 0 and 1. */
-const SYMBOLS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789ΓΔΘΛΞΠΣΦΨΩ";
 
 export function buildPalette(
   defaults: readonly BeadColor[],
@@ -42,7 +45,9 @@ export function buildPalette(
   return [
     ...defaults.map((bead) => {
       const edited = changed.get(bead.id);
-      return edited ? withState(edited, "edited") : withState(bead, "default");
+      return edited
+        ? withState({ ...edited, nameKey: bead.nameKey }, "edited")
+        : withState(bead, "default");
     }),
     ...beads.filter(({ id }) => !defaultIds.has(id)).map((bead) => withState(bead, "added")),
   ];
@@ -73,10 +78,26 @@ export function dropBead(changes: PaletteChanges, id: string): PaletteChanges {
   return { ...changes, beads: changes.beads.filter((bead) => bead.id !== id) };
 }
 
-/** First symbol that no bead uses, or an empty text when they are all taken. */
-export function nextSymbol(beads: readonly BeadColor[]): string {
-  const taken = new Set(beads.map(({ symbol }) => symbol));
-  return Array.from(SYMBOLS).find((symbol) => !taken.has(symbol)) ?? "";
+export interface BeadGroup<Bead extends BeadColor = BeadColor> {
+  shape: BeadShape;
+  beads: Bead[];
+  finishes: { finish: BeadFinish; beads: Bead[] }[];
+}
+
+/** Beads by shape, then by finish. Keeps the order of the beads and leaves out empty groups. */
+export function groupBeads<Bead extends BeadColor>(beads: readonly Bead[]): BeadGroup<Bead>[] {
+  return BEAD_SHAPES.map((shape) => {
+    const sameShape = beads.filter((bead) => bead.shape === shape);
+    const finishes = BEAD_FINISHES.map((finish) => ({
+      finish,
+      beads: sameShape.filter((bead) => bead.finish === finish),
+    }));
+    return {
+      shape,
+      beads: sameShape,
+      finishes: finishes.filter((group) => group.beads.length > 0),
+    };
+  }).filter((group) => group.beads.length > 0);
 }
 
 /**
@@ -106,31 +127,25 @@ export function importBeads(
     const palette = buildPalette(defaults, next);
     const own = palette.find(({ id }) => id === bead.id);
     if (own) {
-      // Symbols do not count: they can change on import
-      const isSame = own.name === bead.name && own.hex.toLowerCase() === bead.hex.toLowerCase();
+      const isSame =
+        own.name === bead.name &&
+        own.hex.toLowerCase() === bead.hex.toLowerCase() &&
+        own.shape === bead.shape &&
+        own.finish === bead.finish;
       if (!isSame) kept.push(own);
       continue;
     }
-    const isTaken = palette.some(({ symbol }) => symbol === bead.symbol);
-    const symbol = (isTaken && nextSymbol(palette)) || bead.symbol;
-    next = putBead(next, { ...bead, symbol });
+    next = putBead(next, bead);
     added++;
   }
   return { changes: next, added, kept };
 }
 
-/** `others` are the beads that must not share its symbol. */
-export function checkBeadDraft(draft: BeadDraft, others: readonly BeadColor[]): BeadDraftErrors {
+export function checkBeadDraft(draft: BeadDraft): BeadDraftErrors {
   const errors: BeadDraftErrors = {};
   if (!draft.name?.trim()) errors.name = "noName";
   if (!isHexColor(draft.hex)) errors.hex = "noColor";
-  if (!isSymbol(draft.symbol)) errors.symbol = "noSymbol";
-  else if (others.some(({ symbol }) => symbol === draft.symbol)) errors.symbol = "symbolTaken";
   return errors;
-}
-
-function isSymbol(value: string): boolean {
-  return value.trim() !== "" && Array.from(value).length === 1;
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -143,9 +158,8 @@ export function isBeadColor(value: unknown): value is BeadColor {
     (value.name === undefined || typeof value.name === "string") &&
     typeof value.hex === "string" &&
     isHexColor(value.hex) &&
-    typeof value.symbol === "string" &&
-    isSymbol(value.symbol) &&
-    typeof value.provisional === "boolean"
+    BEAD_SHAPES.some((shape) => shape === value.shape) &&
+    BEAD_FINISHES.some((finish) => finish === value.finish)
   );
 }
 
