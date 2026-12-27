@@ -30,24 +30,21 @@ export interface SourceColor {
   hex: string;
 }
 
-export interface ColorMappingEntry {
-  /** null = no bead for this source color. */
-  beadId: string | null;
-  /** Locked entries are never overwritten by automatic matching. */
-  locked: boolean;
-}
-
 export interface Pattern {
   version: 1;
   /** Pure colors (step 1). */
   sourceColors: SourceColor[];
-  /** Matching beads (step 2), keyed by source color id. */
-  colorMapping: Record<string, ColorMappingEntry>;
+  /**
+   * Beads chosen by hand (step 2), keyed by source color id; null = no bead.
+   * Suggestions are never stored here, see `matchColors`. Choices for colors
+   * that are currently absent are kept, in case the colors come back.
+   */
+  colorMapping: Record<string, string | null>;
   boardId: string;
   boardsX: number;
   boardsY: number;
   /** One entry per row, of varying length. Source color id, null = empty slot. */
   rows: (string | null)[][];
-  /** Per-bead edits, which win over the mapping. Key: "row,col"; null = bead removed. */
+  /** Bead ids set by hand, which win over the mapping. Key: "row,col"; null = bead removed. */
   overrides: Record<string, string | null>;
 }

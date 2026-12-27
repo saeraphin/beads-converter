@@ -30,6 +30,10 @@ export interface Rgb {
   blue: number;
 }
 
+export function isHexColor(value: string): boolean {
+  return HEX_COLOR.test(value);
+}
+
 /** Splits a #RRGGBB color into channels from 0 to 255. */
 export function parseHex(hex: string): Rgb {
   const match = HEX_COLOR.exec(hex);

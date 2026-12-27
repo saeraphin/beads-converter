@@ -79,16 +79,44 @@
   },
   "colors": {
     "title": "Bead colors",
-    "approximate": "Approximate colors. Check them against your own beads.",
-    "count_one": "{{count}} color",
-    "count_other": "{{count}} colors"
+    "approximate": "Colors are approximate: edit them to match your real beads.",
+    "matches": "Matches",
+    "matchesHelp": "Each color of the drawing gets the closest bead you own. Change any of them.",
+    "beadFor": "Bead for {{color}}",
+    "noBead": "No bead",
+    "quality": {
+      "close": "Close",
+      "approximate": "Approximate",
+      "far": "Far"
+    },
+    "locked": "Chosen by you",
+    "unlock": "Back to suggestion",
+    "unticked": "You chose {{bead}}, which is no longer ticked. Keep this replacement or pick another bead.",
+    "deleted": "The bead you chose was deleted. Keep this replacement or pick another bead.",
+    "keep": "Keep {{bead}}",
+    "shared": "Another color uses the same bead. An outline or a shadow may disappear.",
+    "use": "Use {{bead}} instead",
+    "many": "This drawing has {{count, number}} colors. In Adjust, merge similar colors to get fewer matches.",
+    "showMore": "Show more ({{count, number}} left)",
+    "noneTicked": "Tick at least one bead below to match colors.",
+    "myBeads": "My beads",
+    "myBeadsHelp": "Untick the beads you do not have: they will never be used.",
+    "tickedCount": "{{count}} of {{total}} ticked",
+    "tickAll": "Tick all",
+    "untickAll": "Untick all",
+    "add": "Add a bead",
+    "edit": "Edit",
+    "editBead": "Edit {{bead}}",
+    "storage": {
+      "unreadable": "Your saved beads could not be read. The default beads are used instead.",
+      "notSaved": "This browser did not save your beads. Your changes will be lost when you close the page."
+    }
   },
   "edit": {
     "title": "Edit pattern",
     "slots_one": "{{count}} slot",
     "slots_other": "{{count}} slots",
     "size": "{{width, number(maximumFractionDigits: 1)}} × {{height, number(maximumFractionDigits: 1)}} mm",
-    "boardLabel": "Bead board with {{rows}} staggered rows",
     "beads_one": "{{count}} bead",
     "beads_other": "{{count}} beads",
     "seams_one": "Includes {{count}} bead to add between boards, shown with a dashed outline.",
@@ -147,5 +175,37 @@
     "unsupported": "Use a PNG, JPEG, WebP or GIF file.",
     "unreadable": "The file seems damaged. Try another one.",
     "tooLarge": "The image is larger than {{megapixels, number}} megapixels. Reduce it, then try again."
+  },
+  "beadForm": {
+    "addTitle": "Add a bead",
+    "editTitle": "Edit bead",
+    "close": "Close",
+    "name": "Name",
+    "color": "Color",
+    "colorHelp": "For example #FF7A1A",
+    "symbol": "Symbol",
+    "symbolHelp": "One character, shown on the pattern",
+    "save": "Save",
+    "restore": "Restore default",
+    "delete": "Delete",
+    "errors": {
+      "noName": "Enter a name.",
+      "noColor": "Enter a color such as #FF7A1A.",
+      "noSymbol": "Enter one character.",
+      "symbolTaken": "Another bead uses this symbol."
+    }
+  },
+  "view": {
+    "label": "Display",
+    "pure": "Pure colors",
+    "beads": "Beads",
+    "both": "Side by side",
+    "pureLabel": "Pattern in pure colors, {{rows}} staggered rows",
+    "beadsLabel": "Pattern in beads, {{rows}} staggered rows"
+  },
+  "materials": {
+    "title": "Beads to prepare",
+    "total": "{{beads}} in {{colors}}",
+    "empty": "No bead matches this pattern. Tick or choose beads in Colors."
   }
 }

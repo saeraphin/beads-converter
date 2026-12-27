@@ -39,16 +39,14 @@ export function pureColors(pattern: Pattern): (string | null)[][] {
   );
 }
 
-/** Slots that hold a color, seams included. */
-export function countBeads(pattern: Pattern): number {
-  return pattern.rows.flat().filter((id) => id !== null).length;
+/** Slots that hold a color or a bead, seams included. */
+export function countBeads(rows: unknown[][]): number {
+  return rows.flat().filter((slot) => slot !== null).length;
 }
 
-/** Colored slots between boards, to fill by hand during assembly. */
-export function countSeamBeads(pattern: Pattern, board: Board): number {
-  return pattern.rows
-    .flatMap((ids, row) =>
-      ids.map((id, col) => id !== null && isSeamBead(board, row, col, pattern.boardsX)),
-    )
-    .filter(Boolean).length;
+/** Filled slots between boards, to add by hand during assembly. */
+export function countSeamBeads(rows: unknown[][], board: Board, boardsX: number): number {
+  return countBeads(
+    rows.map((slots, row) => slots.filter((_slot, col) => isSeamBead(board, row, col, boardsX))),
+  );
 }
