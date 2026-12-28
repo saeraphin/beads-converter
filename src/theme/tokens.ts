@@ -17,6 +17,10 @@ export const colors = {
 };
 
 export const sizes = {
+  /** Recommended by Apple for a finger. */
+  touchTarget: rem(44),
+  /** Shortest button, for secondary actions. */
+  button: rem(36),
   /** Full screen, even when the browser bars of a phone show or hide. */
   page: "100dvh",
   navIcon: rem(24),

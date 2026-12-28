@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { PaletteBead } from "../domain/beadPalette";
 import type { Creation } from "../domain/creation";
+import { sizes } from "../theme/tokens";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { PatternThumbnail } from "./PatternThumbnail";
 import { RenameForm } from "./RenameForm";
@@ -53,6 +54,7 @@ export function CreationCard({
         <SimpleGrid cols={ACTION_COLUMNS} spacing="xs" verticalSpacing="xs">
           <Button
             size="compact-sm"
+            mih={sizes.touchTarget}
             variant="subtle"
             aria-label={t("creations.renameNamed", { name })}
             onClick={() => setDialog("rename")}
@@ -61,6 +63,7 @@ export function CreationCard({
           </Button>
           <Button
             size="compact-sm"
+            mih={sizes.touchTarget}
             variant="subtle"
             aria-label={t("creations.duplicateNamed", { name })}
             onClick={onDuplicate}
@@ -69,6 +72,7 @@ export function CreationCard({
           </Button>
           <Button
             size="compact-sm"
+            mih={sizes.touchTarget}
             variant="subtle"
             aria-label={t("creations.exportNamed", { name })}
             onClick={onExport}
@@ -77,8 +81,10 @@ export function CreationCard({
           </Button>
           <Button
             size="compact-sm"
+            mih={sizes.touchTarget}
             variant="subtle"
             color="red"
+            c="red"
             aria-label={t("creations.deleteNamed", { name })}
             onClick={() => setDialog("delete")}
           >

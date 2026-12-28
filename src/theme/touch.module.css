@@ -1,0 +1,22 @@
+/* Enlarges the area that reacts to a finger, without changing the look. */
+
+.box {
+  position: relative;
+}
+
+.box::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  transform: translate(-50%, -50%);
+}
+
+/* Mantine lays the real switch, transparent, over its row. More specific than its height */
+.switch.switch {
+  top: 50%;
+  height: max(100%, var(--touch-target));
+  transform: translateY(-50%);
+}

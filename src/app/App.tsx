@@ -3,6 +3,7 @@ import { RouterProvider } from "react-router/dom";
 import i18next from "../i18n";
 import { useCreationsStore } from "../store/creationsStore";
 import { useLanguageStore } from "../store/languageStore";
+import { cssVariablesResolver } from "../theme/cssVariables";
 import { theme } from "../theme/theme";
 import { router } from "./routes";
 
@@ -13,7 +14,11 @@ useLanguageStore.subscribe(({ language }) => void i18next.changeLanguage(languag
 
 export function App() {
   return (
-    <MantineProvider theme={theme} defaultColorScheme="auto">
+    <MantineProvider
+      theme={theme}
+      cssVariablesResolver={cssVariablesResolver}
+      defaultColorScheme="auto"
+    >
       <RouterProvider router={router} />
     </MantineProvider>
   );
