@@ -35,7 +35,8 @@
     "viewColors": "Ver as cores das contas",
     "privacy": "As suas imagens ficam no seu dispositivo. Nada é enviado.",
     "continue": "Continuar: {{name}}",
-    "language": "Idioma"
+    "language": "Idioma",
+    "version": "Versão {{version}}"
   },
   "adjust": {
     "title": "Ajustar a imagem",

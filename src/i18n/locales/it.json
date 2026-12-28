@@ -35,7 +35,8 @@
     "viewColors": "Vedi i colori delle perline",
     "privacy": "Le tue immagini restano sul tuo dispositivo. Nulla viene inviato.",
     "continue": "Continua: {{name}}",
-    "language": "Lingua"
+    "language": "Lingua",
+    "version": "Versione {{version}}"
   },
   "adjust": {
     "title": "Regola l’immagine",

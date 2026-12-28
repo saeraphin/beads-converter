@@ -15,6 +15,7 @@ import { Link, useNavigate } from "react-router";
 import { paths } from "../app/paths";
 import { ImageDropzone } from "../components/ImageDropzone";
 import { LanguageSelect } from "../components/LanguageSelect";
+import { APP_VERSION } from "../data/appVersion";
 import { MAX_IMAGE_MEGAPIXELS } from "../data/imageFormats";
 import type { ImageKind } from "../domain/creation";
 import { useCreationsStore } from "../store/creationsStore";
@@ -99,6 +100,9 @@ export function HomeScreen() {
         <Center>
           <LanguageSelect value={language} onChange={setLanguage} />
         </Center>
+        <Text size="xs" c="dimmed">
+          {t("home.version", { version: APP_VERSION })}
+        </Text>
       </Stack>
     </Container>
   );
