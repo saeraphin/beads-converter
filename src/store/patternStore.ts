@@ -2,9 +2,11 @@ import { create } from "zustand";
 import { referenceBoard } from "../data/boards";
 import {
   extractDrawing,
+  isSameDrawing,
   placeDrawing,
   suggestSettings,
   type Conversion,
+  type Drawing as ImageDrawing,
   type PixelArtSettings,
 } from "../domain/conversion";
 import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/history";
@@ -45,6 +47,8 @@ import { encodePhoto } from "../platform/imageEncoding";
 interface OpenPixelArt {
   kind: "pixelArt";
   image: PixelImage;
+  /** Read in the image, before it is placed. */
+  drawing: ImageDrawing;
   /** Result of the current settings, without any edit. */
   pattern: Pattern;
   /** Result of each placement mode, for comparison. */
@@ -118,12 +122,18 @@ function convertPixelArt(
   image: PixelImage,
   settings: PixelArtSettings,
   board: Board,
+  drawing = extractDrawing(image, settings),
 ): OpenPixelArt {
-  const drawing = extractDrawing(image, settings);
   const conversions = Object.fromEntries(
     PLACEMENT_MODES.map((mode) => [mode, placeDrawing(drawing, { ...settings, mode }, board)]),
   ) as Record<PlacementMode, Conversion>;
-  return { kind: "pixelArt", image, conversions, pattern: conversions[settings.mode].pattern };
+  return {
+    kind: "pixelArt",
+    image,
+    drawing,
+    conversions,
+    pattern: conversions[settings.mode].pattern,
+  };
 }
 
 /** Reads an image for the first time, with suggested settings. */
@@ -225,9 +235,15 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
 
   updateSettings: (changes) => {
     const { source, openedImage, pattern } = get();
-    if (!source || source.kind === "photo" || source.edited || !openedImage || !pattern) return;
+    if (!source || source.kind === "photo" || source.edited || !pattern) return;
+    if (openedImage?.kind !== "pixelArt") return;
     const settings = { ...source.settings, ...changes };
-    const converted = convertPixelArt(openedImage.image, settings, referenceBoard);
+    const converted = convertPixelArt(
+      openedImage.image,
+      settings,
+      referenceBoard,
+      isSameDrawing(settings, source.settings) ? openedImage.drawing : undefined,
+    );
     set({
       pattern: withChoices(converted.pattern, pattern),
       source: { ...source, settings },

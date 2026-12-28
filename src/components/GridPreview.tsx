@@ -1,12 +1,12 @@
 import { Box } from "@mantine/core";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { CellPosition } from "../domain/cellGrid";
 import { cellStarts } from "../domain/cellSampling";
 import type { Grid } from "../domain/gridDetection";
 import type { PixelImage } from "../domain/pixelImage";
 import { sizes } from "../theme/tokens";
 import classes from "./GridPreview.module.css";
-import { toCanvas } from "./pixelCanvas";
+import { toScaledCanvas } from "./pixelCanvas";
 
 /** Resolution of the canvas, on its long side. CSS fits it into a square. */
 const CANVAS_LONG_SIDE = 1200;
@@ -32,6 +32,8 @@ export function GridPreview({ image, grid, lostCells, label }: GridPreviewProps)
   const width = Math.round(image.width * scale);
   const height = Math.round(image.height * scale);
 
+  const picture = useMemo(() => toScaledCanvas(image, width, height), [image, width, height]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
@@ -40,8 +42,7 @@ export function GridPreview({ image, grid, lostCells, label }: GridPreviewProps)
     const cssColor = (name: string) => styles.getPropertyValue(name);
 
     context.clearRect(0, 0, width, height);
-    context.imageSmoothingEnabled = scale < 1;
-    context.drawImage(toCanvas(image), 0, 0, width, height);
+    context.drawImage(picture, 0, 0);
 
     const columns = cellStarts(image.width, grid.cellSize, grid.offsetX);
     const rows = cellStarts(image.height, grid.cellSize, grid.offsetY);
@@ -77,7 +78,7 @@ export function GridPreview({ image, grid, lostCells, label }: GridPreviewProps)
     }
     context.globalAlpha = 1;
     if (showLines) strokeVisibly(crosses);
-  }, [image, grid, lostCells, scale, width, height]);
+  }, [image, picture, grid, lostCells, scale, width, height]);
 
   return (
     <Box

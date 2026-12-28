@@ -134,7 +134,14 @@ it("converts the same file the other way, unless the drawing was edited", async 
   expect(state().pattern!.rows).toEqual(rows);
 
   // Each kind finds its settings again
+  const drawingOf = () => (state().openedImage as { drawing?: unknown }).drawing;
+  const read = drawingOf();
   state().updateSettings({ shiftRows: 1, mode: "spread" });
+  // Placing the drawing does not read the image again
+  expect(drawingOf()).toBe(read);
+  state().updateSettings({ removeBackground: false });
+  expect(drawingOf()).not.toBe(read);
+  state().updateSettings({ removeBackground: true });
   const shifted = state().pattern!.rows;
   await state().changeKind("photo");
   state().updatePhoto({ maxColors: 3 });

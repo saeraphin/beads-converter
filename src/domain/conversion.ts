@@ -68,6 +68,12 @@ export function extractDrawing(image: PixelImage, settings: PixelArtSettings): D
   return trimEmptyBorders(mergeSimilarColors(cleaned, settings.mergeThreshold));
 }
 
+/** Whether two settings read the same drawing in an image. Reading a large one is slow. */
+export const isSameDrawing = (first: PixelArtSettings, second: PixelArtSettings): boolean =>
+  first.grid === second.grid &&
+  first.removeBackground === second.removeBackground &&
+  first.mergeThreshold === second.mergeThreshold;
+
 /** Places a drawing on the board, in pure colors. */
 export function placeDrawing(
   { cells, origin }: Drawing,
