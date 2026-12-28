@@ -248,7 +248,10 @@
     "board": "Platte {{number}} von {{count}}",
     "plan": "Aufbauplan",
     "mirroredTitle": "{{title}} (gespiegelt)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} farbiger Platz hat keine Perle und bleibt leer.",
+    "emptySlots_other": "{{count}} farbige Plätze haben keine Perle und bleiben leer.",
+    "chooseBeads": "Perlen wählen"
   },
   "creations": {
     "title": "Werke",

@@ -248,7 +248,10 @@
     "board": "Board {{number}} of {{count}}",
     "plan": "Assembly plan",
     "mirroredTitle": "{{title}} (mirrored)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} colored slot has no bead: it stays empty.",
+    "emptySlots_other": "{{count}} colored slots have no bead: they stay empty.",
+    "chooseBeads": "Choose beads"
   },
   "creations": {
     "title": "Creations",

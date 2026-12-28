@@ -1,7 +1,7 @@
 import { countColors } from "./cellGrid";
 import { beadsInRow, isSeamBead } from "./geometry";
 import type { BoardCount } from "./placement";
-import type { Board, Pattern, SourceColor } from "./types";
+import type { BeadColor, Board, Pattern, SourceColor } from "./types";
 
 /** Most frequent first. The hex value is the id, so a mapping survives new grid settings. */
 function listSourceColors(rows: Pattern["rows"]): SourceColor[] {
@@ -89,6 +89,13 @@ export function pureColors(pattern: Pattern): (string | null)[][] {
 /** Slots that hold a color or a bead, seams included. */
 export function countBeads(rows: unknown[][]): number {
   return rows.flat().filter((slot) => slot !== null).length;
+}
+
+/** Colored slots left empty, by choice or because no bead is available. */
+export function countEmptySlots(pattern: Pattern, beads: (BeadColor | null)[][]): number {
+  return countBeads(
+    pattern.rows.map((slots, row) => slots.filter((_slot, col) => !beads[row]?.[col])),
+  );
 }
 
 /** Filled slots between boards, to add by hand during assembly. */

@@ -248,7 +248,10 @@
     "board": "Placa {{number}} de {{count}}",
     "plan": "Plano de montagem",
     "mirroredTitle": "{{title}} (espelho)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} lugar com cor não tem conta: fica vazio.",
+    "emptySlots_other": "{{count}} lugares com cor não têm conta: ficam vazios.",
+    "chooseBeads": "Escolher as contas"
   },
   "creations": {
     "title": "Criações",
