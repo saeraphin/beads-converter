@@ -7,6 +7,8 @@ import { CreationCard } from "../components/CreationCard";
 import { ExportDialog } from "../components/ExportDialog";
 import { ImportReport } from "../components/ImportReport";
 import { PagedList } from "../components/PagedList";
+import type { Creation } from "../domain/creation";
+import { countBeads } from "../domain/pattern";
 import { useBackupStore } from "../store/backupStore";
 import { useCreationsStore } from "../store/creationsStore";
 import { usePaletteStore } from "../store/paletteStore";
@@ -29,9 +31,10 @@ export function CreationsScreen() {
   const resetFile = useRef<() => void>(null);
   useEffect(() => closeExport, [closeExport]);
 
-  const openAndEdit = async (id: string) => {
+  /** Shows the finished image, or the drawing tools when there is nothing to print yet. */
+  const openAndShow = async ({ id, pattern }: Creation) => {
     await open(id);
-    await navigate(paths.draw);
+    await navigate(countBeads(pattern.rows) > 0 ? paths.print : paths.draw);
   };
 
   return (
@@ -98,7 +101,7 @@ export function CreationsScreen() {
             key={creation.id}
             creation={creation}
             palette={palette}
-            onOpen={() => void openAndEdit(creation.id)}
+            onOpen={() => void openAndShow(creation)}
             onRename={(name) => void rename(creation.id, name)}
             onDuplicate={() => void duplicate(creation.id)}
             onExport={() =>
