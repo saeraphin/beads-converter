@@ -25,7 +25,7 @@ Audience: parents, children with an adult, and craft hobbyists. The tool will be
 
 - TypeScript + Vite, React, Mantine components.
 - React Router in hash mode, Zustand for state, i18next for texts.
-- Installable, offline-capable web app (PWA). A native app may follow, using Capacitor.
+- Installable, offline-capable web app (PWA). It looks for a new version when it starts, then at most once an hour when it comes back to the front, and lets the user choose when to reload. A native app may follow, using Capacitor.
 - Canvas to read images, SVG to display and print the pattern.
 - Vitest for tests.
 - GitHub Actions for tests and deployment to GitHub Pages.
