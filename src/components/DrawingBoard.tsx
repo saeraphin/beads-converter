@@ -162,7 +162,7 @@ export function DrawingBoard({
   return (
     <div>
       <AspectRatio ratio={width / height}>
-        <Box ref={viewRef} className={classes.view}>
+        <Box ref={viewRef} className={classes.view} data-zoomed={zoom > 1 || undefined}>
           <Box
             className={classes.surface}
             data-tool={tool}
