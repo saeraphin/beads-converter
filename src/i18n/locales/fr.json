@@ -191,7 +191,6 @@
     "shared": "Une autre couleur utilise la même perle. Un contour ou une ombre peut disparaître.",
     "use": "Utiliser {{bead}}",
     "many": "Ce dessin a {{count, number}} couleurs. Pour en avoir moins, fusionnez les couleurs proches dans Réglages.",
-    "showMore": "Afficher plus ({{count, number}} restantes)",
     "noneTicked": "Cochez au moins une perle ci-dessous.",
     "myBeads": "Mes perles",
     "myBeadsHelp": "Décochez les perles que vous n’avez pas : elles ne seront jamais utilisées.",
@@ -391,7 +390,8 @@
     "save": "Enregistrer",
     "cancel": "Annuler",
     "close": "Fermer",
-    "loading": "Chargement"
+    "loading": "Chargement",
+    "showMore": "Afficher plus ({{count, number}} restantes)"
   },
   "save": {
     "saving": "Enregistrement…",

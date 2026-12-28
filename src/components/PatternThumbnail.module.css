@@ -1,6 +1,7 @@
 .canvas {
-  display: block;
-  margin-inline: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  image-rendering: pixelated;
+  /* Outline of the beads, visible on light and dark cards */
+  color: var(--mantine-color-gray-6);
 }

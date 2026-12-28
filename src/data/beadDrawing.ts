@@ -15,3 +15,16 @@ export const SYMBOL_OUTLINE_OPACITY = 0.55;
 export const PICTURE_PIXELS_PER_MM = 20;
 /** White space around the drawing. */
 export const PICTURE_MARGIN_MM = 5;
+
+/** Small previews are drawn for the sharpest phone screens. */
+export const PREVIEW_PIXEL_RATIO = 3;
+/** On screen. Beads of small drawings are not shown larger than this. */
+export const PREVIEW_PIXELS_PER_MM = 5;
+/** Limits the memory used by a long list. Fills the preview at `PREVIEW_PIXEL_RATIO`. */
+export const PREVIEW_MAX_PIXELS = 360 ** 2;
+export const PREVIEW_MARGIN_MM = 0.5;
+/** Beads touch each other: with a gap, large patterns look faded. */
+export const PREVIEW_GAP_MM = 0;
+/** Line around a bead of radius 1. */
+export const PREVIEW_OUTLINE_RATIO = 0.1;
+export const PREVIEW_OUTLINE_OPACITY = 0.6;

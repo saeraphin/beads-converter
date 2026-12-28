@@ -83,7 +83,7 @@ See `Board`, `BeadColor` and `Pattern` in `src/domain/types.ts`. Key points:
 
 ### 5.0 Screens
 
-Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has four steps: Adjust (crop, grid, size) → Draw (retouch, or draw from a blank board) → Colors (mapping to beads) → Print (image, real size print).
+Three tabs: Home (import), Edit and Creations (patterns saved locally in the browser). Edit has four steps: Adjust (crop, grid, size) → Draw (retouch, or draw from a blank board) → Colors (mapping to beads) → Print (image, real size print). A creation opens on Print, or on Draw while it is empty; "Continue" on Home opens Draw.
 
 The tabs and steps stay visible: at the bottom on phones, at the top on wider screens.
 

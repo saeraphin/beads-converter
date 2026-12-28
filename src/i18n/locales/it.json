@@ -191,7 +191,6 @@
     "shared": "Un altro colore usa la stessa perlina. Un contorno o un’ombra può sparire.",
     "use": "Usa {{bead}}",
     "many": "Questo disegno ha {{count, number}} colori. Per averne meno, unisci i colori simili in Regola.",
-    "showMore": "Mostra altri (ancora {{count, number}})",
     "noneTicked": "Spunta almeno una perlina qui sotto.",
     "myBeads": "Le mie perline",
     "myBeadsHelp": "Togli la spunta alle perline che non hai: non verranno mai usate.",
@@ -391,7 +390,8 @@
     "save": "Salva",
     "cancel": "Annulla",
     "close": "Chiudi",
-    "loading": "Caricamento"
+    "loading": "Caricamento",
+    "showMore": "Mostra di più (ancora {{count, number}})"
   },
   "save": {
     "saving": "Salvataggio…",

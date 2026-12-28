@@ -191,7 +191,6 @@
     "shared": "Another color uses the same bead. An outline or a shadow may disappear.",
     "use": "Use {{bead}} instead",
     "many": "This drawing has {{count, number}} colors. In Adjust, merge similar colors to get fewer matches.",
-    "showMore": "Show more ({{count, number}} left)",
     "noneTicked": "Tick at least one bead below to match colors.",
     "myBeads": "My beads",
     "myBeadsHelp": "Untick the beads you do not have: they will never be used.",
@@ -391,7 +390,8 @@
     "save": "Save",
     "cancel": "Cancel",
     "close": "Close",
-    "loading": "Loading"
+    "loading": "Loading",
+    "showMore": "Show more ({{count, number}} left)"
   },
   "save": {
     "saving": "Saving…",

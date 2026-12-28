@@ -191,7 +191,6 @@
     "shared": "Otro color usa la misma cuenta. Puede perderse un contorno o una sombra.",
     "use": "Usar {{bead}}",
     "many": "Este dibujo tiene {{count, number}} colores. Para tener menos, une los colores parecidos en Ajustes.",
-    "showMore": "Mostrar más (quedan {{count, number}})",
     "noneTicked": "Marca al menos una cuenta abajo.",
     "myBeads": "Mis cuentas",
     "myBeadsHelp": "Desmarca las cuentas que no tienes: nunca se usarán.",
@@ -391,7 +390,8 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "close": "Cerrar",
-    "loading": "Cargando"
+    "loading": "Cargando",
+    "showMore": "Mostrar más (quedan {{count, number}})"
   },
   "save": {
     "saving": "Guardando…",

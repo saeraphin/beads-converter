@@ -1,10 +1,9 @@
-import { Alert, Button, Stack, Text } from "@mantine/core";
-import { useState } from "react";
+import { Alert, Stack, Text } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import type { BeadSymbols } from "../domain/beadCounts";
 import type { ColorMatch } from "../domain/colorMatching";
 import { ColorMatchCard } from "./ColorMatchCard";
-import { PlainList } from "./PlainList";
+import { PagedList } from "./PagedList";
 
 const COLUMNS = { base: 1, sm: 2 };
 /** A photo can have thousands of colors: too many to match by hand, or to display at once. */
@@ -30,8 +29,6 @@ export function ColorMatchList({
   onCheck,
 }: ColorMatchListProps) {
   const { t } = useTranslation();
-  const [visible, setVisible] = useState(PAGE_SIZE);
-  const hidden = Math.max(0, matches.length - visible);
 
   return (
     <Stack>
@@ -44,8 +41,11 @@ export function ColorMatchList({
           total: matches.length,
         })}
       </Text>
-      <PlainList cols={COLUMNS}>
-        {matches.slice(0, visible).map((match) => (
+      <PagedList
+        items={matches}
+        pageSize={PAGE_SIZE}
+        cols={COLUMNS}
+        renderItem={(match) => (
           <ColorMatchCard
             key={match.color.id}
             match={match}
@@ -55,13 +55,8 @@ export function ColorMatchList({
             onUnlock={() => onUnlock(match.color.id)}
             onCheck={(checked) => onCheck(match, checked)}
           />
-        ))}
-      </PlainList>
-      {hidden > 0 && (
-        <Button variant="default" onClick={() => setVisible(visible + PAGE_SIZE)}>
-          {t("colors.showMore", { count: hidden })}
-        </Button>
-      )}
+        )}
+      />
     </Stack>
   );
 }
