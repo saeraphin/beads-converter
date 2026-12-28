@@ -370,7 +370,9 @@
       "noColor": "Enter a color such as #FF7A1A."
     },
     "shape": "Shape",
-    "finish": "Finish"
+    "finish": "Finish",
+    "suggest": "Suggest a correction",
+    "suggestHelp": "On GitHub, with a free account. For everyone’s list."
   },
   "view": {
     "label": "Display",
