@@ -20,9 +20,13 @@ export const sizes = {
   /** Full screen, even when the browser bars of a phone show or hide. */
   page: "100dvh",
   navIcon: rem(24),
+  /** Four names must fit side by side on a phone, even when text is enlarged. */
+  navText: "min(var(--mantine-font-size-xs), 4vw)",
   /** As tall as small text. */
   inlineIcon: rem(14),
   beadIcon: { sm: rem(24), md: rem(44) },
+  /** Smallest width of each side of a color match: side by side on phones, unless text is enlarged. */
+  matchSide: rem(92),
   /** Small enough to show a whole palette, large enough for a finger. */
   paletteColor: rem(36),
   floatingButton: rem(56),

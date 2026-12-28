@@ -78,7 +78,7 @@ export function PatternThumbnail({ pattern, palette }: PatternThumbnailProps) {
   }, [picture]);
 
   return (
-    <Center ref={ref} w={sizes.thumbnail} h={sizes.thumbnail} mx="auto">
+    <Center ref={ref} w={sizes.thumbnail} maw="100%" h={sizes.thumbnail} mx="auto">
       {picture && (
         <Box
           component="canvas"

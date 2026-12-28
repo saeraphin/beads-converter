@@ -55,7 +55,11 @@ export function BeadPaletteEditor({
                   beads={beads}
                   onTick={onTick}
                 />
-                <Accordion.Control aria-label={t("colors.showBeads", { shape: shapeName })} />
+                <Accordion.Control
+                  flex="auto"
+                  w="auto"
+                  aria-label={t("colors.showBeads", { shape: shapeName })}
+                />
               </Group>
               <Accordion.Panel>
                 <Stack>

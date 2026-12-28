@@ -20,12 +20,12 @@ export function TickGroup({ name, label = name, icon, beads, onTick }: TickGroup
   const counted = t("colors.tickedCount", { count, total: beads.length });
   return (
     <Checkbox
-      flex="none"
+      miw={0}
       checked={count === beads.length}
       indeterminate={count > 0 && count < beads.length}
       aria-label={`${label}, ${counted}`}
       label={
-        <Group component="span" gap="xs" wrap="nowrap">
+        <Group component="span" gap="xs">
           {icon}
           <Text span fw="bold">
             {name}

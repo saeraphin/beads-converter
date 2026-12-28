@@ -36,7 +36,7 @@ export function NavLinks({ label, items }: { label: string; items: readonly NavI
           >
             <Icon size={sizes.navIcon} />
             <Group gap={0} wrap="nowrap">
-              <Text fz={{ base: "xs", sm: "sm" }} fw="medium">
+              <Text fz={{ base: sizes.navText, sm: "sm" }} fw="medium">
                 {text}
               </Text>
               {lockedLabel && (
