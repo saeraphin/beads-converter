@@ -107,7 +107,8 @@
     "removeEdits": "Retirer les retouches",
     "removeEditsTitle": "Retirer vos retouches ?",
     "removeEditsText": "Le dessin revient à l’image convertie. Vos choix de perles sont gardés.",
-    "removeEditsConfirm": "Retirer"
+    "removeEditsConfirm": "Retirer",
+    "boardRange": "{{min}} à {{max}}"
   },
   "photo": {
     "framing": "Cadrage",
@@ -283,19 +284,19 @@
     "retry": "Réessayer"
   },
   "backup": {
-    "import": "Importer un fichier",
+    "import": "Restaurer une sauvegarde",
     "exportAll": "Tout sauvegarder",
     "exportTitle": "Fichier prêt",
     "exportText_one": "Il contient {{count}} création, avec son image, ses réglages et ses choix de perles.",
     "exportText_other": "Il contient {{count}} créations, avec leurs images, leurs réglages et leurs choix de perles.",
-    "exportHelp": "Pour l’ouvrir plus tard, sur n’importe quel appareil : « Importer un fichier » sur cette page.",
+    "exportHelp": "Pour la restaurer plus tard, sur n’importe quel appareil : « Restaurer une sauvegarde » sur cette page.",
     "share": "Partager",
     "download": "Télécharger",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "Le fichier n’a pas pu être créé. Réessayez.",
       "sharing": "Le partage a échoué. Téléchargez plutôt le fichier.",
-      "damaged": "Ce fichier est abîmé ou ne vient pas de cette app. Rien n’a changé.",
+      "damaged": "Ce n’est pas une sauvegarde de cette app, ou elle est abîmée. Rien n’a changé. Pour convertir une image, allez dans Accueil.",
       "unknownVersion": "Ce fichier vient d’une autre version de l’app. Mettez l’app à jour, puis réessayez. Rien n’a changé.",
       "notSaved": "Les créations n’ont pas pu être enregistrées : le stockage est peut-être plein. Rien n’a changé."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "Impossible d’importer cette image",
-    "unsupported": "Utilisez un fichier PNG, JPEG, WebP ou GIF.",
+    "unsupported": "Utilisez un fichier PNG, JPEG, WebP ou GIF. Une sauvegarde se restaure dans Créations.",
     "unreadable": "Le fichier semble abîmé. Essayez-en un autre.",
     "tooLarge": "L’image dépasse {{megapixels, number}} mégapixels. Réduisez-la, puis réessayez."
   },

@@ -107,7 +107,8 @@
     "removeEdits": "Remove edits to adjust",
     "removeEditsTitle": "Remove your edits?",
     "removeEditsText": "The drawing goes back to the converted image. Bead choices are kept.",
-    "removeEditsConfirm": "Remove edits"
+    "removeEditsConfirm": "Remove edits",
+    "boardRange": "{{min}} to {{max}}"
   },
   "photo": {
     "framing": "Framing",
@@ -283,19 +284,19 @@
     "retry": "Try again"
   },
   "backup": {
-    "import": "Import a file",
+    "import": "Restore a backup",
     "exportAll": "Back up all creations",
     "exportTitle": "File ready",
     "exportText_one": "It holds {{count}} creation, with its image, settings and bead choices.",
     "exportText_other": "It holds {{count}} creations, with their images, settings and bead choices.",
-    "exportHelp": "Open it later from this page with “Import a file”, on any device.",
+    "exportHelp": "Restore it later from this page with “Restore a backup”, on any device.",
     "share": "Share file",
     "download": "Download file",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "The file could not be created. Try again.",
       "sharing": "The file could not be shared. Download it instead.",
-      "damaged": "This file is damaged, or was not made by this app. Nothing was changed.",
+      "damaged": "This is not a backup made by this app, or it is damaged. Nothing was changed. To convert an image, go to Home.",
       "unknownVersion": "This file was made by another version of the app. Update the app, then try again. Nothing was changed.",
       "notSaved": "The creations could not be saved: the storage may be full. Nothing was changed."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "This image could not be imported",
-    "unsupported": "Use a PNG, JPEG, WebP or GIF file.",
+    "unsupported": "Use a PNG, JPEG, WebP or GIF file. Backups are restored in Creations.",
     "unreadable": "The file seems damaged. Try another one.",
     "tooLarge": "The image is larger than {{megapixels, number}} megapixels. Reduce it, then try again."
   },

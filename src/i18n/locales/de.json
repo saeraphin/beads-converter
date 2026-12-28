@@ -107,7 +107,8 @@
     "removeEdits": "Änderungen entfernen",
     "removeEditsTitle": "Deine Änderungen entfernen?",
     "removeEditsText": "Die Zeichnung wird wieder zum umgewandelten Bild. Die gewählten Perlen bleiben.",
-    "removeEditsConfirm": "Entfernen"
+    "removeEditsConfirm": "Entfernen",
+    "boardRange": "{{min}} bis {{max}}"
   },
   "photo": {
     "framing": "Ausschnitt",
@@ -283,19 +284,19 @@
     "retry": "Erneut versuchen"
   },
   "backup": {
-    "import": "Datei importieren",
+    "import": "Sicherung laden",
     "exportAll": "Alles sichern",
     "exportTitle": "Datei bereit",
     "exportText_one": "Sie enthält {{count}} Werk mit Bild, Einstellungen und gewählten Perlen.",
     "exportText_other": "Sie enthält {{count}} Werke mit Bildern, Einstellungen und gewählten Perlen.",
-    "exportHelp": "Du kannst sie später auf jedem Gerät öffnen: „Datei importieren“ auf dieser Seite.",
+    "exportHelp": "Du kannst sie später auf jedem Gerät laden: „Sicherung laden“ auf dieser Seite.",
     "share": "Teilen",
     "download": "Herunterladen",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "Die Datei wurde nicht erstellt. Versuch es noch einmal.",
       "sharing": "Teilen hat nicht geklappt. Lade die Datei herunter.",
-      "damaged": "Diese Datei ist beschädigt oder stammt nicht aus dieser App. Nichts wurde geändert.",
+      "damaged": "Das ist keine Sicherung dieser App, oder sie ist beschädigt. Nichts wurde geändert. Bilder wandelst du unter Start um.",
       "unknownVersion": "Diese Datei stammt aus einer anderen Version der App. Aktualisiere die App und versuch es noch einmal. Nichts wurde geändert.",
       "notSaved": "Die Werke wurden nicht gespeichert: Vielleicht ist der Speicher voll. Nichts wurde geändert."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "Dieses Bild wurde nicht importiert",
-    "unsupported": "Nimm eine PNG-, JPEG-, WebP- oder GIF-Datei.",
+    "unsupported": "Nimm eine PNG-, JPEG-, WebP- oder GIF-Datei. Sicherungen lädst du unter Werke.",
     "unreadable": "Die Datei scheint beschädigt zu sein. Versuch eine andere.",
     "tooLarge": "Das Bild hat mehr als {{megapixels, number}} Megapixel. Verkleinere es und versuch es noch einmal."
   },

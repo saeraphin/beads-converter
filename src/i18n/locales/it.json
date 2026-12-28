@@ -107,7 +107,8 @@
     "removeEdits": "Togli i ritocchi",
     "removeEditsTitle": "Togliere i tuoi ritocchi?",
     "removeEditsText": "Il disegno torna all’immagine convertita. Le perline scelte restano.",
-    "removeEditsConfirm": "Togli"
+    "removeEditsConfirm": "Togli",
+    "boardRange": "Da {{min}} a {{max}}"
   },
   "photo": {
     "framing": "Inquadratura",
@@ -283,19 +284,19 @@
     "retry": "Riprova"
   },
   "backup": {
-    "import": "Importa un file",
+    "import": "Ripristina una copia",
     "exportAll": "Salva tutto in un file",
     "exportTitle": "File pronto",
     "exportText_one": "Contiene {{count}} creazione, con immagine, regolazioni e perline scelte.",
     "exportText_other": "Contiene {{count}} creazioni, con immagini, regolazioni e perline scelte.",
-    "exportHelp": "Per aprirlo più tardi, su qualsiasi dispositivo: «Importa un file» in questa pagina.",
+    "exportHelp": "Per ripristinarla più tardi, su qualsiasi dispositivo: «Ripristina una copia» in questa pagina.",
     "share": "Condividi",
     "download": "Scarica",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "Il file non è stato creato. Riprova.",
       "sharing": "Condivisione non riuscita. Scarica il file.",
-      "damaged": "Questo file è danneggiato o non viene da questa app. Nulla è cambiato.",
+      "damaged": "Non è una copia di questa app, o è danneggiata. Nulla è cambiato. Per convertire un’immagine, vai in Home.",
       "unknownVersion": "Questo file viene da un’altra versione dell’app. Aggiorna l’app e riprova. Nulla è cambiato.",
       "notSaved": "Le creazioni non sono state salvate: forse la memoria è piena. Nulla è cambiato."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "Impossibile importare questa immagine",
-    "unsupported": "Usa un file PNG, JPEG, WebP o GIF.",
+    "unsupported": "Usa un file PNG, JPEG, WebP o GIF. Le copie si ripristinano in Creazioni.",
     "unreadable": "Il file sembra danneggiato. Provane un altro.",
     "tooLarge": "L’immagine supera i {{megapixels, number}} megapixel. Riducila e riprova."
   },
