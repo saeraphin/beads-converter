@@ -3,6 +3,7 @@ import { sampleCells } from "./cellSampling";
 import { colorDistance } from "./color";
 import {
   alignGrid,
+  limitGrid,
   cellSizeStep,
   cellSizeToPosition,
   positionToCellSize,
@@ -124,4 +125,14 @@ it("places cell sizes on a slider", () => {
   expect([0, 1].map((position) => positionToCellSize(position, range, 1))).toEqual([2, 800]);
   expect(cellSizeToPosition(40, range)).toBeCloseTo(0.5);
   expect(positionToCellSize(cellSizeToPosition(48.4, range), range, 0.1)).toBe(48.4);
+});
+
+it("limits a grid read from a file, and leaves usual ones as they are", () => {
+  const usual = { cellSize: 20.3, offsetX: 7, offsetY: -3 };
+  expect(limitGrid(usual)).toEqual(usual);
+  expect(limitGrid({ cellSize: 1e-9, offsetX: -1e9, offsetY: 1e9 })).toEqual({
+    cellSize: 1,
+    offsetX: -1,
+    offsetY: 1,
+  });
 });

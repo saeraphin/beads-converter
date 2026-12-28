@@ -273,7 +273,11 @@
     "actionFailed": "Não foi possível guardar esta alteração. Tente de novo.",
     "unreadable_one": "Não foi possível ler {{count}} criação. Não foi alterada.",
     "unreadable_other": "Não foi possível ler {{count}} criações. Não foram alteradas.",
-    "onDevice": "As criações ficam apenas neste dispositivo. Limpar os dados do navegador elimina-as, e alguns navegadores fazem-no sozinhos ao fim de algum tempo. Instalar a app reduz esse risco, e uma cópia de segurança protege-as."
+    "onDevice": "As criações ficam apenas neste dispositivo. Limpar os dados do navegador elimina-as, e alguns navegadores fazem-no sozinhos ao fim de algum tempo. Instalar a app reduz esse risco, e uma cópia de segurança protege-as.",
+    "unsaved_one": "{{count}} criação por guardar",
+    "unsaved_other": "{{count}} criações por guardar",
+    "unsavedHelp": "Este navegador recusou: armazenamento cheio ou bloqueado. Mantenha esta página aberta, liberte espaço e tente de novo.",
+    "retry": "Tentar de novo"
   },
   "backup": {
     "import": "Importar um ficheiro",
@@ -302,7 +306,11 @@
     "empty": "O ficheiro não contém criações.",
     "beadsAdded_one": "{{count}} conta adicionada a As minhas contas.",
     "beadsAdded_other": "{{count}} contas adicionadas a As minhas contas.",
-    "beadsKept": "Estas contas são diferentes no ficheiro e as suas foram mantidas: {{names, list}}."
+    "beadsKept": "Estas contas são diferentes no ficheiro e as suas foram mantidas: {{names, list}}.",
+    "imagesLost_one": "{{count}} imagem original danificada: a criação foi adicionada sem ela.",
+    "imagesLost_other": "{{count}} imagens originais danificadas: as criações foram adicionadas sem elas.",
+    "otherTicks": "O ficheiro tem outra lista das suas contas. A sua foi mantida.",
+    "useFileTicks": "Usar a do ficheiro"
   },
   "noPattern": {
     "title": "Sem molde",

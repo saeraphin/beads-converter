@@ -213,6 +213,13 @@ export function detectGrid(image: PixelImage, targetCells: number): GridDetectio
   return { grid: { cellSize: longSide / targetCells, offsetX: 0, offsetY: 0 }, reliable: false };
 }
 
+/** Keeps a grid read from a file within reason: tiny cells would freeze the app. */
+export function limitGrid({ cellSize, offsetX, offsetY }: Grid): Grid {
+  const size = Math.max(1, cellSize);
+  const limit = (offset: number) => Math.min(size, Math.max(-size, offset));
+  return { cellSize: size, offsetX: limit(offsetX), offsetY: limit(offsetY) };
+}
+
 /** Smallest cell that can be set by hand. */
 export function minCellSize(image: PixelImage): number {
   return Math.max(1, Math.max(image.width, image.height) / MAX_CELLS_PER_SIDE);

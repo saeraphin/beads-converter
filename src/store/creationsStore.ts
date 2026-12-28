@@ -10,6 +10,7 @@ import {
   readStored,
   rememberOpenCreation,
   requestPersistence,
+  toStored,
   writeCopy,
   writeCreation,
   writeImported,
@@ -17,7 +18,8 @@ import {
   type StoredCreation,
   type StoredFile,
 } from "../platform/creationStorage";
-import { onPageHidden } from "../platform/pageLifecycle";
+import { announceChange, onOtherTabChange } from "../platform/otherTabs";
+import { onPageHidden, onPageShown } from "../platform/pageLifecycle";
 import { usePatternStore } from "./patternStore";
 
 /** Groups quick changes, such as a slider being moved, into one save. */
@@ -26,11 +28,20 @@ const SAVE_DELAY_MS = 500;
 export interface ImportedCreation {
   creation: Creation;
   original: StoredFile | null;
+  /** True when the file holds an original image that cannot be opened. */
+  imageLost: boolean;
 }
 
+export type CreationImportSummary = Omit<ImportPlan<ImportedCreation>, "items"> & {
+  /** Creations added without their original image, which is damaged. */
+  imagesLost: number;
+};
+
 interface CreationsState {
-  /** Saved creations, last modified first. */
+  /** Creations, last modified first. Those that could not be saved are included. */
   creations: Creation[];
+  /** Number of creations with changes that the browser refused to save. */
+  unsaved: number;
   /** "unavailable": the browser blocks storage. */
   status: "loading" | "ready" | "unavailable";
   /** Saved creations that could not be read. They are left in storage. */
@@ -47,12 +58,12 @@ interface CreationsState {
   remove: (id: string) => Promise<void>;
   /** Reads creations as they are stored, once pending changes are saved. Rejects on failure. */
   readForExport: (ids: readonly string[]) => Promise<StoredCreation[]>;
+  /** Takes the changes made in other tabs. */
+  refresh: () => Promise<void>;
   /** Adds all creations of a file or none, and never replaces any. Rejects on failure. */
-  addImported: (
-    items: readonly ImportedCreation[],
-  ) => Promise<Omit<ImportPlan<ImportedCreation>, "items">>;
-  /** Saves pending changes now. Resolves when everything is written. */
-  flush: () => Promise<void>;
+  addImported: (items: readonly ImportedCreation[]) => Promise<CreationImportSummary>;
+  /** Saves pending changes now. Resolves to false when some could not be saved. */
+  flush: () => Promise<boolean>;
 }
 
 type Snapshot = Pick<Creation, "id" | "pattern" | "source"> & {
@@ -60,11 +71,14 @@ type Snapshot = Pick<Creation, "id" | "pattern" | "source"> & {
   original?: OriginalImage;
 };
 
-const byLastChange = (a: Creation, b: Creation) => b.updatedAt - a.updatedAt;
+const byLastChange = (a: Creation, b: Creation) =>
+  b.updatedAt - a.updatedAt || b.createdAt - a.createdAt;
 
 export const useCreationsStore = create<CreationsState>()((set, get) => {
-  /** Latest change that is not being written yet. */
-  let pending: Snapshot | null = null;
+  /** Latest change of each creation, until it is written. */
+  const pending = new Map<string, Snapshot>();
+  /** Creations of `pending` that the browser refused to save. */
+  const failed = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
   /** Storage work runs one task at a time, so an older save never overwrites a newer one. */
   let queue: Promise<void> = Promise.resolve();
@@ -78,8 +92,16 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
       ),
     }));
 
-  const save = async (snapshot: Snapshot) => {
-    const { id, pattern, source, fileName, original } = snapshot;
+  const forget = (id: string) => {
+    pending.delete(id);
+    failed.delete(id);
+    set({ unsaved: failed.size });
+  };
+
+  const save = async (id: string) => {
+    const snapshot = pending.get(id);
+    if (!snapshot) return;
+    const { pattern, source, fileName, original } = snapshot;
     const saved = find(id);
     const now = Date.now();
     const creation: Creation = {
@@ -92,26 +114,55 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
     };
     const isOpen = () => usePatternStore.getState().id === id;
     try {
-      await writeCreation(creation, saved ? undefined : original);
+      await writeCreation(creation, original);
       put(creation);
+      announceChange();
       if (!saved) requestPersistence();
-      if (isOpen() && !pending) set({ saveStatus: "saved" });
+      const newer = pending.get(id);
+      if (newer === snapshot) {
+        forget(id);
+        if (isOpen()) set({ saveStatus: "saved" });
+      } else if (newer) {
+        // Its image is now saved
+        pending.set(id, { ...newer, original: undefined });
+      }
     } catch {
-      // Kept for the next attempt, unless a newer change replaces it
-      pending ??= snapshot;
+      // Still in `pending` for the next attempt, and listed so that it can be opened again
+      put(creation);
+      failed.add(id);
+      set({ unsaved: failed.size });
       if (isOpen()) set({ saveStatus: "failed" });
     }
   };
 
   const flush = () => {
     clearTimeout(timer);
-    if (pending) {
-      const snapshot = pending;
-      pending = null;
-      enqueue(() => save(snapshot));
-    }
-    return queue;
+    for (const id of pending.keys()) void enqueue(() => save(id));
+    return queue.then(() => failed.size === 0);
   };
+
+  /** Changes of this tab that are not saved yet win over those of the others. */
+  const refresh = () =>
+    enqueue(async () => {
+      if (get().status !== "ready") return;
+      const { id: openId } = usePatternStore.getState();
+      const before = openId === null ? undefined : find(openId);
+      try {
+        const { creations, unreadable } = await loadCreations(get().creations);
+        const kept = get().creations.filter(({ id }) => pending.has(id));
+        const others = creations.filter(({ id }) => !pending.has(id));
+        set({ creations: [...kept, ...others].toSorted(byLastChange), unreadable });
+      } catch {
+        // Nothing changes: the next save will report a storage problem
+        return;
+      }
+      if (!before || pending.has(before.id)) return;
+      const { id, openCreation, clear } = usePatternStore.getState();
+      if (id !== before.id) return;
+      const after = find(id);
+      if (!after) clear();
+      else if (after !== before && after.updatedAt !== before.updatedAt) openCreation(after);
+    });
 
   const act = (task: () => Promise<void>) => {
     void flush();
@@ -146,21 +197,25 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
     if (id === previous.id && pattern === previous.pattern && source === previous.source) return;
 
     const saved = find(id);
-    if (saved?.pattern === pattern && saved.source === source) {
+    const waiting = pending.get(id);
+    if (!waiting && saved?.pattern === pattern && saved.source === source) {
       set({ saveStatus: "saved" });
       return;
     }
     // A blank board is not worth keeping
     if (!saved && !source && countBeads(pattern.rows) === 0) return;
 
-    pending = {
+    const isNew = !saved || waiting?.original;
+    pending.set(id, {
       id,
       pattern,
       source,
       fileName: importedFile instanceof File ? importedFile.name : "",
       original:
-        importedFile && openedImage ? { file: importedFile, image: openedImage.image } : undefined,
-    };
+        isNew && importedFile && openedImage
+          ? { file: importedFile, image: openedImage.image }
+          : waiting?.original,
+    });
     set({ saveStatus: "saving" });
     clearTimeout(timer);
     // The first save includes the image: too slow to wait until the page closes
@@ -168,9 +223,12 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
   });
 
   onPageHidden(() => void flush());
+  onPageShown(() => void refresh());
+  onOtherTabChange(() => void refresh());
 
   return {
     creations: [],
+    unsaved: 0,
     status: "loading",
     unreadable: 0,
     saveStatus: null,
@@ -196,7 +254,8 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
       if (usePatternStore.getState().id === id) return;
       await flush();
       const creation = find(id);
-      if (creation) usePatternStore.getState().openCreation(creation);
+      if (creation)
+        usePatternStore.getState().openCreation(creation, pending.get(id)?.original?.file);
     },
 
     rename: (id, name) =>
@@ -206,6 +265,7 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
         const renamed = { ...creation, name };
         await writeCreation(renamed);
         put(renamed);
+        announceChange();
       }),
 
     duplicate: (id) =>
@@ -226,19 +286,33 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
         };
         await writeCopy(copy, id);
         put(copy);
+        announceChange();
       }),
 
     remove: (id) =>
       act(async () => {
         await deleteCreation(id);
-        if (pending?.id === id) pending = null;
+        forget(id);
+        announceChange();
         set(({ creations }) => ({
           creations: creations.filter((creation) => creation.id !== id),
         }));
         if (usePatternStore.getState().id === id) usePatternStore.getState().clear();
       }),
 
-    readForExport: (ids) => request(() => readStored(ids)),
+    readForExport: (ids) =>
+      request(async () => {
+        const stored = await readStored(ids.filter((id) => !pending.has(id)));
+        const unsaved = get().creations.filter(({ id }) => pending.has(id) && ids.includes(id));
+        return [
+          ...stored,
+          ...(await Promise.all(
+            unsaved.map((creation) => toStored(creation, pending.get(creation.id)?.original)),
+          )),
+        ];
+      }),
+
+    refresh,
 
     addImported: (incoming) =>
       request(async () => {
@@ -250,8 +324,11 @@ export const useCreationsStore = create<CreationsState>()((set, get) => {
         );
         await writeImported(items);
         for (const { creation } of items) put(creation);
-        if (items.length > 0) requestPersistence();
-        return summary;
+        if (items.length > 0) {
+          requestPersistence();
+          announceChange();
+        }
+        return { ...summary, imagesLost: items.filter(({ imageLost }) => imageLost).length };
       }),
 
     flush,

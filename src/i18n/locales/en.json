@@ -273,7 +273,11 @@
     "actionFailed": "This change could not be saved. Try again.",
     "unreadable_one": "{{count}} creation could not be read. It was left untouched.",
     "unreadable_other": "{{count}} creations could not be read. They were left untouched.",
-    "onDevice": "Creations are kept on this device only. Clearing the browser's data deletes them, and some browsers do it on their own after a while. Installing the app makes this less likely, and a backup file protects them."
+    "onDevice": "Creations are kept on this device only. Clearing the browser's data deletes them, and some browsers do it on their own after a while. Installing the app makes this less likely, and a backup file protects them.",
+    "unsaved_one": "{{count}} creation is not saved",
+    "unsaved_other": "{{count}} creations are not saved",
+    "unsavedHelp": "This browser refused: storage full or blocked. Keep this page open, free some space, then try again.",
+    "retry": "Try again"
   },
   "backup": {
     "import": "Import a file",
@@ -302,7 +306,11 @@
     "empty": "The file holds no creation.",
     "beadsAdded_one": "{{count}} bead added to My beads.",
     "beadsAdded_other": "{{count}} beads added to My beads.",
-    "beadsKept": "These beads differ in the file, and yours were kept: {{names, list}}."
+    "beadsKept": "These beads differ in the file, and yours were kept: {{names, list}}.",
+    "imagesLost_one": "{{count}} original image was damaged: the creation was added without it.",
+    "imagesLost_other": "{{count}} original images were damaged: the creations were added without them.",
+    "otherTicks": "The file has another list of beads you own. Yours was kept.",
+    "useFileTicks": "Use the file's list"
   },
   "noPattern": {
     "title": "No pattern yet",

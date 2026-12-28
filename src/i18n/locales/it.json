@@ -273,7 +273,11 @@
     "actionFailed": "Questa modifica non è stata salvata. Riprova.",
     "unreadable_one": "{{count}} creazione non è leggibile. Non è stata modificata.",
     "unreadable_other": "{{count}} creazioni non sono leggibili. Non sono state modificate.",
-    "onDevice": "Le creazioni restano solo su questo dispositivo. Cancellare i dati del browser le elimina, e alcuni browser lo fanno da soli dopo un po’. Installare l’app riduce il rischio, e un file di backup le protegge."
+    "onDevice": "Le creazioni restano solo su questo dispositivo. Cancellare i dati del browser le elimina, e alcuni browser lo fanno da soli dopo un po’. Installare l’app riduce il rischio, e un file di backup le protegge.",
+    "unsaved_one": "{{count}} creazione non salvata",
+    "unsaved_other": "{{count}} creazioni non salvate",
+    "unsavedHelp": "Questo browser ha rifiutato: memoria piena o bloccata. Tieni aperta questa pagina, libera spazio e riprova.",
+    "retry": "Riprova"
   },
   "backup": {
     "import": "Importa un file",
@@ -302,7 +306,11 @@
     "empty": "Il file non contiene creazioni.",
     "beadsAdded_one": "{{count}} perlina aggiunta a Le mie perline.",
     "beadsAdded_other": "{{count}} perline aggiunte a Le mie perline.",
-    "beadsKept": "Queste perline sono diverse nel file, le tue sono state tenute: {{names, list}}."
+    "beadsKept": "Queste perline sono diverse nel file, le tue sono state tenute: {{names, list}}.",
+    "imagesLost_one": "{{count}} immagine originale danneggiata: la creazione è stata aggiunta senza.",
+    "imagesLost_other": "{{count}} immagini originali danneggiate: le creazioni sono state aggiunte senza.",
+    "otherTicks": "Il file contiene un altro elenco delle tue perline. Il tuo è stato tenuto.",
+    "useFileTicks": "Usa quello del file"
   },
   "noPattern": {
     "title": "Nessuno schema",

@@ -1,7 +1,6 @@
 import { isBeadColor, type PaletteBead } from "./beadPalette";
 import { matchColors } from "./colorMatching";
 import { copyName, isCreationRecord, type Creation, type CreationRecord } from "./creation";
-import { MAX_BOARDS_PER_SIDE } from "./placement";
 import type { BeadColor, Pattern } from "./types";
 
 /** Recognizes the files of the app among other JSON files. */
@@ -40,7 +39,6 @@ function isBackupCreation(value: unknown): value is BackupCreation {
   return (
     typeof record.beads === "string" &&
     isCreationRecord(decoded) &&
-    Math.max(decoded.boardsX, decoded.boardsY) <= MAX_BOARDS_PER_SIDE &&
     (image === null || isImage(image))
   );
 }

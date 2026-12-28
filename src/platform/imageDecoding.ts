@@ -1,6 +1,7 @@
 import { imageFormats, MAX_IMAGE_PIXELS, MAX_PHOTO_SIDE } from "../data/imageFormats";
 import type { ImageKind } from "../domain/creation";
 import type { PixelImage } from "../domain/pixelImage";
+import { isLosslessWebp } from "../domain/webp";
 
 export type ImageError = "unsupported" | "unreadable" | "tooLarge";
 
@@ -13,8 +14,7 @@ export type DecodedImage =
  * the exact values of the file. Photos get at most `MAX_PHOTO_SIDE`, in the usual color space.
  */
 export async function decodeImage(file: Blob, kind: ImageKind = "pixelArt"): Promise<DecodedImage> {
-  const format = imageFormats[file.type];
-  if (!format) return { error: "unsupported" };
+  if (!imageFormats[file.type]) return { error: "unsupported" };
 
   let bitmap: ImageBitmap;
   try {
@@ -40,8 +40,25 @@ export async function decodeImage(file: Blob, kind: ImageKind = "pixelArt"): Pro
     context.imageSmoothingQuality = "high";
     context.drawImage(bitmap, 0, 0, width, height);
     const { data } = context.getImageData(0, 0, width, height);
-    return { image: { width, height, data }, lossy: format.lossy, resized: scale < 1 };
+    return { image: { width, height, data }, lossy: await isLossy(file), resized: scale < 1 };
   } finally {
     bitmap.close();
+  }
+}
+
+/** The app itself saves images as WebP without loss, see `compressLossless`. */
+async function isLossy(file: Blob): Promise<boolean> {
+  if (file.type !== "image/webp") return imageFormats[file.type]?.lossy ?? false;
+  return !isLosslessWebp(new Uint8Array(await file.arrayBuffer()));
+}
+
+/** True when the browser can open the image, without reading its pixels. */
+export async function canDecode(file: Blob): Promise<boolean> {
+  if (!imageFormats[file.type]) return false;
+  try {
+    (await createImageBitmap(file)).close();
+    return true;
+  } catch {
+    return false;
   }
 }

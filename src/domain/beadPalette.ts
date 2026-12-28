@@ -110,13 +110,20 @@ export function importBeads(
   defaults: readonly BeadColor[],
   changes: PaletteChanges,
   { beads, untickedIds }: { beads: readonly BeadColor[]; untickedIds: string[] | null },
-): { changes: PaletteChanges; added: number; kept: BeadColor[] } {
+): {
+  changes: PaletteChanges;
+  added: number;
+  kept: BeadColor[];
+  /** The list of the file, when it differs from the user's own, which stays. */
+  otherUntickedIds: string[] | null;
+} {
   const isUntouched = changes.beads.length === 0 && changes.untickedIds.length === 0;
   if (untickedIds && isUntouched) {
     return {
       changes: { ...changes, beads: [...beads], untickedIds },
       added: beads.length,
       kept: [],
+      otherUntickedIds: null,
     };
   }
 
@@ -138,7 +145,10 @@ export function importBeads(
     next = putBead(next, bead);
     added++;
   }
-  return { changes: next, added, kept };
+  const own = new Set(changes.untickedIds);
+  const isSameList =
+    !untickedIds || (untickedIds.length === own.size && untickedIds.every((id) => own.has(id)));
+  return { changes: next, added, kept, otherUntickedIds: isSameList ? null : untickedIds };
 }
 
 export function checkBeadDraft(draft: BeadDraft): BeadDraftErrors {

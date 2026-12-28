@@ -273,7 +273,11 @@
     "actionFailed": "Ce changement n’a pas pu être enregistré. Réessayez.",
     "unreadable_one": "{{count}} création illisible. Elle n’a pas été modifiée.",
     "unreadable_other": "{{count}} créations illisibles. Elles n’ont pas été modifiées.",
-    "onDevice": "Les créations ne sont gardées que sur cet appareil. Effacer les données du navigateur les supprime, et certains navigateurs le font seuls après un temps. Installer l’app réduit ce risque, et un fichier de sauvegarde les protège."
+    "onDevice": "Les créations ne sont gardées que sur cet appareil. Effacer les données du navigateur les supprime, et certains navigateurs le font seuls après un temps. Installer l’app réduit ce risque, et un fichier de sauvegarde les protège.",
+    "unsaved_one": "{{count}} création non enregistrée",
+    "unsaved_other": "{{count}} créations non enregistrées",
+    "unsavedHelp": "Ce navigateur a refusé : stockage plein ou bloqué. Gardez cette page ouverte, libérez de la place, puis réessayez.",
+    "retry": "Réessayer"
   },
   "backup": {
     "import": "Importer un fichier",
@@ -302,7 +306,11 @@
     "empty": "Le fichier ne contient aucune création.",
     "beadsAdded_one": "{{count}} perle ajoutée à Mes perles.",
     "beadsAdded_other": "{{count}} perles ajoutées à Mes perles.",
-    "beadsKept": "Ces perles sont différentes dans le fichier, les vôtres sont gardées : {{names, list}}."
+    "beadsKept": "Ces perles sont différentes dans le fichier, les vôtres sont gardées : {{names, list}}.",
+    "imagesLost_one": "{{count}} image d’origine abîmée : la création est ajoutée sans elle.",
+    "imagesLost_other": "{{count}} images d’origine abîmées : les créations sont ajoutées sans elles.",
+    "otherTicks": "Le fichier contient une autre liste de vos perles. La vôtre est gardée.",
+    "useFileTicks": "Utiliser celle du fichier"
   },
   "noPattern": {
     "title": "Aucun modèle",

@@ -53,7 +53,7 @@ Sources:
 - [1] Chris Juby's A4 template, to be printed at 100%: https://chrisjuby.com/projects/design-your-own-aquabeads-template/
 - [2] `janowak/aquabeads-skill` repository (MIT-licensed code): https://github.com/janowak/aquabeads-skill
 
-In the code, calculate the vertical pitch (`pitchXMm * Math.sqrt(3) / 2`) instead of hard-coding it, and allow a correction in the settings. [2] uses a ratio of 0.9 instead of 0.866: do not reuse it.
+In the code, calculate the vertical pitch (`pitchXMm * Math.sqrt(3) / 2`) instead of hard-coding it, and allow a correction of the print scale after measuring a printed ruler. [2] uses a ratio of 0.9 instead of 0.866: do not reuse it.
 
 Check during the first print test: 108.3 mm between the centers of the first and last rows.
 
@@ -114,7 +114,7 @@ The tabs and steps stay visible: at the bottom on phones, at the top on wider sc
 - Detected grid shown over the image, adjustable by hand (cell size and X/Y offset).
 - One color per cell: the dominant color of the central area, to ignore blurry edges and JPEG artifacts.
 - **No resampling: 1 original pixel = 1 bead**, except in the middle of short rows, with the staggering adaptations of section 5.6.
-- If the pattern exceeds the board, offer several boards or a crop. Never shrink it without saying so.
+- If the pattern exceeds the board, use several boards, or let the user move the drawing on fewer boards. Never shrink it without saying so.
 
 ### 5.4 Colors: two separate steps
 

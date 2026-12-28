@@ -1,13 +1,14 @@
-import { imageFormats } from "../data/imageFormats";
 import {
   BACKUP_FORMAT,
   BACKUP_VERSION,
   checkBackup,
   type Backup,
+  type BackupCreation,
   type BackupError,
 } from "../domain/backup";
 import type { Creation } from "../domain/creation";
 import { readRecord, type StoredCreation, type StoredFile } from "./creationStorage";
+import { canDecode } from "./imageDecoding";
 
 const FILE_TYPE = "application/json";
 /** Bytes converted at once: browsers limit the number of arguments of a function. */
@@ -49,7 +50,21 @@ export function createBackupFile(
 }
 
 export interface BackupContent extends Pick<Backup, "beads" | "untickedIds"> {
-  creations: { creation: Creation; original: StoredFile | null }[];
+  /** `imageLost`: the original image is damaged, so it is left out. */
+  creations: { creation: Creation; original: StoredFile | null; imageLost: boolean }[];
+}
+
+/** null when the image is missing or cannot be opened. */
+async function readImage(image: BackupCreation["image"]): Promise<StoredFile | null> {
+  if (!image) return null;
+  try {
+    const { buffer } = fromBase64(image.data);
+    const isReadable = await canDecode(new Blob([buffer], { type: image.type }));
+    return isReadable ? { type: image.type, bytes: buffer } : null;
+  } catch {
+    // Invalid base64
+    return null;
+  }
 }
 
 /** Reads and checks a whole file, so that a damaged one is refused before any change. */
@@ -60,9 +75,9 @@ export async function readBackupFile(file: File): Promise<BackupContent | Backup
     const creations: BackupContent["creations"] = [];
     for (const { record, image } of backup.creations) {
       const creation = await readRecord({ ...record, beads: fromBase64(record.beads) });
-      if (!creation || (image && !(image.type in imageFormats))) return "damaged";
-      const original = image && { type: image.type, bytes: fromBase64(image.data).buffer };
-      creations.push({ creation, original });
+      if (!creation) return "damaged";
+      const original = await readImage(image);
+      creations.push({ creation, original, imageLost: image !== null && !original });
     }
     return { creations, beads: backup.beads, untickedIds: backup.untickedIds };
   } catch {

@@ -66,7 +66,13 @@ export function DrawingBoard({
   const svgRef = useRef<SVGSVGElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
   /** Dropped if a second finger lands or if the browser interrupts it. */
-  const [stroke, setStroke] = useState<Stroke | null>(null);
+  const [stroke, showStroke] = useState<Stroke | null>(null);
+  /** Same value, always up to date: a finger can lift before its last moves are rendered. */
+  const latestStroke = useRef<Stroke | null>(null);
+  const setStroke = (next: Stroke | null) => {
+    latestStroke.current = next;
+    showStroke(next);
+  };
   /** Slot reached with the keyboard. null while the mouse or a finger is used. */
   const [cursor, setCursor] = useState<SlotPosition | null>(null);
   const lastCursor = useRef<SlotPosition>({ row: 0, col: 0 });
@@ -114,24 +120,23 @@ export function DrawingBoard({
       return;
     }
     const point = pointFrom(event);
-    if (!point) return;
+    const current = latestStroke.current;
+    if (!point || !current) return;
     const isBrush = tool === "pencil" || tool === "eraser";
-    setStroke(
-      (current) =>
-        current && {
-          drawing: isBrush
-            ? paint(current.drawing, slotsBetween(board, current.last, point, boards))
-            : current.drawing,
-          last: point,
-        },
-    );
+    setStroke({
+      drawing: isBrush
+        ? paint(current.drawing, slotsBetween(board, current.last, point, boards))
+        : current.drawing,
+      last: point,
+    });
   };
 
   const end = () => {
-    if (!stroke) return;
+    const finished = latestStroke.current;
+    if (!finished) return;
     setStroke(null);
-    onDraw(stroke.drawing);
-    const slot = slotAt(board, stroke.last, boards);
+    onDraw(finished.drawing);
+    const slot = slotAt(board, finished.last, boards);
     if (slot) applyAt(slot);
   };
 

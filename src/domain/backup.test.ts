@@ -82,11 +82,13 @@ describe("beads in a file", () => {
       changes: withMint,
       added: 1,
       kept: [],
+      otherUntickedIds: null,
     });
     expect(importBeads(defaultPalette, withMint, file)).toEqual({
       changes: withMint,
       added: 0,
       kept: [],
+      otherUntickedIds: null,
     });
   });
 
@@ -107,7 +109,9 @@ describe("beads in a file", () => {
     const restored = importBeads(defaultPalette, NO_PALETTE_CHANGES, full).changes;
     expect(restored).toEqual({ ...withMint, untickedIds: ["1-1"] });
     const own = { ...NO_PALETTE_CHANGES, untickedIds: ["1-6"] };
-    expect(importBeads(defaultPalette, own, full).changes.untickedIds).toEqual(["1-6"]);
+    const kept = importBeads(defaultPalette, own, full);
+    expect(kept.changes.untickedIds).toEqual(["1-6"]);
+    expect(kept.otherUntickedIds).toEqual(["1-1"]);
   });
 });
 

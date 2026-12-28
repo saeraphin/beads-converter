@@ -3,6 +3,7 @@ export const imageFormats: Readonly<Record<string, { lossy: boolean }>> = {
   "image/png": { lossy: false },
   "image/gif": { lossy: false },
   "image/jpeg": { lossy: true },
+  // Except files made without loss, see `isLosslessWebp`
   "image/webp": { lossy: true },
 };
 
