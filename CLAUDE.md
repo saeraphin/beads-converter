@@ -21,6 +21,12 @@ npm run docs    # rewrites BEADS.md and its images, after a palette or drawing c
 Run format, lint, test and build before every commit; CI does too. For interface changes,
 also look at the result at phone and desktop widths, in light and dark mode.
 
+## Releases
+
+The version in `package.json` is shown on Home. For a release, change it in a pull request
+(`npm version <version> --no-git-tag-version`), merge, then publish a GitHub release tagged
+`v<version>` on `main`, with notes written for users.
+
 ## Language
 
 Everything in the repository is in English: code, comments, docs,

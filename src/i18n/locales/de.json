@@ -35,7 +35,8 @@
     "viewColors": "Perlenfarben ansehen",
     "privacy": "Deine Bilder bleiben auf deinem Gerät. Nichts wird hochgeladen.",
     "continue": "Weiter: {{name}}",
-    "language": "Sprache"
+    "language": "Sprache",
+    "version": "Version {{version}}"
   },
   "adjust": {
     "title": "Bild anpassen",

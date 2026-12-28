@@ -35,7 +35,8 @@
     "viewColors": "Voir les couleurs de perles",
     "privacy": "Vos images restent sur votre appareil. Rien n’est envoyé.",
     "continue": "Reprendre : {{name}}",
-    "language": "Langue"
+    "language": "Langue",
+    "version": "Version {{version}}"
   },
   "adjust": {
     "title": "Régler l’image",
