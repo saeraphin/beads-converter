@@ -6,12 +6,14 @@ import { paths } from "../app/paths";
 import { CreationCard } from "../components/CreationCard";
 import { ExportDialog } from "../components/ExportDialog";
 import { ImportReport } from "../components/ImportReport";
-import { PlainList } from "../components/PlainList";
+import { PagedList } from "../components/PagedList";
 import { useBackupStore } from "../store/backupStore";
 import { useCreationsStore } from "../store/creationsStore";
 import { usePaletteStore } from "../store/paletteStore";
 
 const COLUMNS = { base: 1, xs: 2, md: 3 };
+/** Fills whole rows, whatever the number of columns. */
+const PAGE_SIZE = 12;
 /** Some phones do not recognize the type of JSON files, only their extension. */
 const BACKUP_FILES = "application/json,.json";
 
@@ -87,8 +89,11 @@ export function CreationsScreen() {
           </Button>
         </Stack>
       )}
-      <PlainList cols={COLUMNS}>
-        {creations.map((creation) => (
+      <PagedList
+        items={creations}
+        pageSize={PAGE_SIZE}
+        cols={COLUMNS}
+        renderItem={(creation) => (
           <CreationCard
             key={creation.id}
             creation={creation}
@@ -101,8 +106,8 @@ export function CreationsScreen() {
             }
             onDelete={() => void remove(creation.id)}
           />
-        ))}
-      </PlainList>
+        )}
+      />
       <ExportDialog
         exported={backup.exported}
         sharingFailed={backup.error === "sharing"}

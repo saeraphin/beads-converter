@@ -191,7 +191,6 @@
     "shared": "Eine andere Farbe benutzt dieselbe Perle. Ein Umriss oder Schatten kann verschwinden.",
     "use": "{{bead}} nehmen",
     "many": "Diese Zeichnung hat {{count, number}} Farben. Für weniger Farben vereine ähnliche unter Anpassen.",
-    "showMore": "Mehr anzeigen (noch {{count, number}})",
     "noneTicked": "Markiere unten mindestens eine Perle.",
     "myBeads": "Meine Perlen",
     "myBeadsHelp": "Entferne die Häkchen bei Perlen, die du nicht hast: Sie werden nie benutzt.",
@@ -391,7 +390,8 @@
     "save": "Speichern",
     "cancel": "Abbrechen",
     "close": "Schließen",
-    "loading": "Lädt"
+    "loading": "Lädt",
+    "showMore": "Mehr anzeigen (noch {{count, number}})"
   },
   "save": {
     "saving": "Speichert…",
