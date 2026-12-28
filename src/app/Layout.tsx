@@ -5,6 +5,7 @@ import { FinishDefs } from "../components/FinishDefs";
 import { NavBar } from "../components/NavBar";
 import { SaveStatus } from "../components/SaveStatus";
 import { UpdatePrompt } from "../components/UpdatePrompt";
+import { checkForUpdates } from "../platform/updateCheck";
 import { useCreationsStore } from "../store/creationsStore";
 import { usePatternStore } from "../store/patternStore";
 import print from "../theme/print.module.css";
@@ -33,7 +34,7 @@ export function Layout() {
       className={print.plain}
     >
       <NavBar adjustLocked={adjustLocked}>
-        <UpdatePrompt beforeReload={flush} unsaved={unsaved} />
+        <UpdatePrompt beforeReload={flush} onRegistered={checkForUpdates} unsaved={unsaved} />
       </NavBar>
       <Box
         component="main"

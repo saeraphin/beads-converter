@@ -95,7 +95,7 @@ export function BeadForm({ initial, hasFixedType, reset, correctionUrl, onSave }
         )}
         <Group justify="flex-end">
           {reset && (
-            <Button variant="subtle" color="red" onClick={reset.onReset}>
+            <Button variant="subtle" color="red" c="red" onClick={reset.onReset}>
               {reset.label}
             </Button>
           )}

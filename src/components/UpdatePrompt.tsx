@@ -5,16 +5,22 @@ import { useRegisterSW } from "virtual:pwa-register/react";
 interface UpdatePromptProps {
   /** Finishes pending saves. Resolves to false when some failed. */
   beforeReload: () => Promise<boolean>;
+  /** Called once the service worker is in place. */
+  onRegistered: (registration: ServiceWorkerRegistration) => void;
   /** True when reloading would lose changes. */
   unsaved: boolean;
 }
 
-export function UpdatePrompt({ beforeReload, unsaved }: UpdatePromptProps) {
+export function UpdatePrompt({ beforeReload, onRegistered, unsaved }: UpdatePromptProps) {
   const { t } = useTranslation();
   const {
     needRefresh: [needRefresh, setNeedRefresh],
     updateServiceWorker,
-  } = useRegisterSW();
+  } = useRegisterSW({
+    onRegisteredSW: (_url, registration) => {
+      if (registration) onRegistered(registration);
+    },
+  });
 
   const saveAndReload = async () => {
     const isSaved = await beforeReload();

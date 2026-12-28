@@ -107,7 +107,8 @@
     "removeEdits": "Remover os retoques",
     "removeEditsTitle": "Remover os seus retoques?",
     "removeEditsText": "O desenho volta à imagem convertida. As contas escolhidas são mantidas.",
-    "removeEditsConfirm": "Remover"
+    "removeEditsConfirm": "Remover",
+    "boardRange": "{{min}} a {{max}}"
   },
   "photo": {
     "framing": "Enquadramento",
@@ -283,19 +284,19 @@
     "retry": "Tentar de novo"
   },
   "backup": {
-    "import": "Importar um ficheiro",
+    "import": "Restaurar uma cópia",
     "exportAll": "Guardar cópia de tudo",
     "exportTitle": "Ficheiro pronto",
     "exportText_one": "Contém {{count}} criação, com a imagem, os ajustes e as contas escolhidas.",
     "exportText_other": "Contém {{count}} criações, com as imagens, os ajustes e as contas escolhidas.",
-    "exportHelp": "Para o abrir mais tarde, em qualquer dispositivo: «Importar um ficheiro» nesta página.",
+    "exportHelp": "Para a restaurar mais tarde, em qualquer dispositivo: «Restaurar uma cópia» nesta página.",
     "share": "Partilhar",
     "download": "Descarregar",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "Não foi possível criar o ficheiro. Tente de novo.",
       "sharing": "Não foi possível partilhar. Descarregue o ficheiro.",
-      "damaged": "Este ficheiro está danificado ou não é desta app. Nada mudou.",
+      "damaged": "Não é uma cópia desta app ou está danificada. Nada mudou. Para converter uma imagem, vá a Início.",
       "unknownVersion": "Este ficheiro é de outra versão da app. Atualize a app e tente de novo. Nada mudou.",
       "notSaved": "Não foi possível guardar as criações: o armazenamento pode estar cheio. Nada mudou."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "Não foi possível importar esta imagem",
-    "unsupported": "Use um ficheiro PNG, JPEG, WebP ou GIF.",
+    "unsupported": "Use um ficheiro PNG, JPEG, WebP ou GIF. As cópias restauram-se em Criações.",
     "unreadable": "O ficheiro parece danificado. Experimente outro.",
     "tooLarge": "A imagem tem mais de {{megapixels, number}} megapíxeis. Reduza-a e tente de novo."
   },

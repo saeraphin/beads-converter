@@ -107,7 +107,8 @@
     "removeEdits": "Quitar los retoques",
     "removeEditsTitle": "¿Quitar tus retoques?",
     "removeEditsText": "El dibujo vuelve a la imagen convertida. Se conservan las cuentas elegidas.",
-    "removeEditsConfirm": "Quitar"
+    "removeEditsConfirm": "Quitar",
+    "boardRange": "De {{min}} a {{max}}"
   },
   "photo": {
     "framing": "Encuadre",
@@ -283,19 +284,19 @@
     "retry": "Reintentar"
   },
   "backup": {
-    "import": "Importar un archivo",
+    "import": "Restaurar una copia",
     "exportAll": "Guardar una copia de todo",
     "exportTitle": "Archivo listo",
     "exportText_one": "Contiene {{count}} creación, con su imagen, sus ajustes y sus cuentas.",
     "exportText_other": "Contiene {{count}} creaciones, con sus imágenes, sus ajustes y sus cuentas.",
-    "exportHelp": "Para abrirlo más tarde en cualquier dispositivo, usa «Importar un archivo» en esta página.",
+    "exportHelp": "Para restaurarla más tarde en cualquier dispositivo, usa «Restaurar una copia» en esta página.",
     "share": "Compartir",
     "download": "Descargar",
     "fileName": "beadxel-creator",
     "error": {
       "exportFailed": "No se pudo crear el archivo. Inténtalo de nuevo.",
       "sharing": "No se pudo compartir. Descarga el archivo.",
-      "damaged": "Este archivo está dañado o no es de esta app. No se ha cambiado nada.",
+      "damaged": "No es una copia de esta app o está dañada. No se ha cambiado nada. Para convertir una imagen, ve a Inicio.",
       "unknownVersion": "Este archivo es de otra versión de la app. Actualiza la app e inténtalo de nuevo. No se ha cambiado nada.",
       "notSaved": "No se pudieron guardar las creaciones: puede que el almacenamiento esté lleno. No se ha cambiado nada."
     },
@@ -363,7 +364,7 @@
   },
   "importError": {
     "title": "No se pudo importar esta imagen",
-    "unsupported": "Usa un archivo PNG, JPEG, WebP o GIF.",
+    "unsupported": "Usa un archivo PNG, JPEG, WebP o GIF. Las copias se restauran en Creaciones.",
     "unreadable": "El archivo parece dañado. Prueba con otro.",
     "tooLarge": "La imagen supera los {{megapixels, number}} megapíxeles. Redúcela e inténtalo de nuevo."
   },

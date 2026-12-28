@@ -1,6 +1,9 @@
 .view {
   overflow: auto;
-  /* Reaching the edge of the zoomed drawing must not move the page */
+}
+
+/* Reaching the edge of the zoomed drawing must not move the page */
+.view[data-zoomed] {
   overscroll-behavior: contain;
 }
 

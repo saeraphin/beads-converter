@@ -14,11 +14,15 @@ export function BoardCountInputs({ value, onChange }: BoardCountInputsProps) {
   const { t } = useTranslation();
   const { boardsX, boardsY } = value;
   return (
-    <Group grow>
+    <Group grow align="end">
       {AXES.map((axis) => (
         <NumberInput
           key={axis}
           label={t(`adjust.${axis}`)}
+          description={t("adjust.boardRange", {
+            min: MIN_BOARDS_PER_SIDE,
+            max: MAX_BOARDS_PER_SIDE,
+          })}
           value={value[axis]}
           min={MIN_BOARDS_PER_SIDE}
           max={MAX_BOARDS_PER_SIDE}
