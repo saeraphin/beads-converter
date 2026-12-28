@@ -11,8 +11,7 @@ import {
   type PaletteBead,
   type PaletteChanges,
 } from "../domain/beadPalette";
-import type { BeadColor } from "../domain/types";
-import { loadPalette, savePalette } from "../platform/paletteStorage";
+import { loadPalette, onPaletteChange, savePalette } from "../platform/paletteStorage";
 
 /** The user's beads, shared by all patterns and kept on the device. */
 interface PaletteState {
@@ -27,7 +26,11 @@ interface PaletteState {
   /** Restores a default bead, or deletes an added one. */
   resetBead: (id: string) => void;
   /** Adds the beads of a file, see `importBeads`. */
-  importBeads: (file: Parameters<typeof importBeads>[2]) => { added: number; kept: BeadColor[] };
+  importBeads: (
+    file: Parameters<typeof importBeads>[2],
+  ) => Omit<ReturnType<typeof importBeads>, "changes">;
+  /** Replaces the whole list of beads that the user does not own. */
+  replaceUnticked: (ids: readonly string[]) => void;
 }
 
 export const usePaletteStore = create<PaletteState>()((set, get) => {
@@ -40,22 +43,37 @@ export const usePaletteStore = create<PaletteState>()((set, get) => {
       palette: buildPalette(defaultPalette, next),
       storageError: savePalette(next) ? null : "notSaved",
     });
-  const editBead = (id: string, draft: BeadDraft) =>
-    update(putBead(get().changes, { ...draft, id }));
+  /** Beads as saved, which another tab may have changed. */
+  const current = () => {
+    const { changes: own, storageError } = get();
+    // The changes of this tab could not be saved: only it knows them
+    if (storageError === "notSaved") return own;
+    const saved = loadPalette();
+    if (saved.status !== "loaded") return own;
+    return JSON.stringify(saved.changes) === JSON.stringify(own) ? own : saved.changes;
+  };
+  onPaletteChange(() => {
+    const next = current();
+    if (next === get().changes) return;
+    set({ changes: next, palette: buildPalette(defaultPalette, next), storageError: null });
+  });
+  const editBead = (id: string, draft: BeadDraft) => update(putBead(current(), { ...draft, id }));
 
   return {
     changes,
     palette: buildPalette(defaultPalette, changes),
     storageError: loaded.status === "unreadable" ? "unreadable" : null,
-    tickBeads: (ids, ticked) => update(setTicked(get().changes, ids, ticked)),
+    tickBeads: (ids, ticked) => update(setTicked(current(), ids, ticked)),
     // Random id: a deleted bead must never come back as another one in a saved pattern
     addBead: (draft) => editBead(crypto.randomUUID(), draft),
     editBead,
-    resetBead: (id) => update(dropBead(get().changes, id)),
+    resetBead: (id) => update(dropBead(current(), id)),
     importBeads: (file) => {
-      const { changes: next, added, kept } = importBeads(defaultPalette, get().changes, file);
-      if (next !== get().changes) update(next);
-      return { added, kept };
+      const own = current();
+      const { changes: next, ...summary } = importBeads(defaultPalette, own, file);
+      if (next !== own) update(next);
+      return summary;
     },
+    replaceUnticked: (ids) => update({ ...current(), untickedIds: [...ids] }),
   };
 });

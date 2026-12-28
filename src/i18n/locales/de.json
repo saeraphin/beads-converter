@@ -273,7 +273,11 @@
     "actionFailed": "Diese Änderung wurde nicht gespeichert. Versuch es noch einmal.",
     "unreadable_one": "{{count}} Werk ist nicht lesbar. Es wurde nicht verändert.",
     "unreadable_other": "{{count}} Werke sind nicht lesbar. Sie wurden nicht verändert.",
-    "onDevice": "Werke liegen nur auf diesem Gerät. Wer die Browserdaten löscht, löscht auch sie, und manche Browser tun das nach einer Weile von selbst. Die installierte App verringert dieses Risiko, und eine Sicherungsdatei schützt sie."
+    "onDevice": "Werke liegen nur auf diesem Gerät. Wer die Browserdaten löscht, löscht auch sie, und manche Browser tun das nach einer Weile von selbst. Die installierte App verringert dieses Risiko, und eine Sicherungsdatei schützt sie.",
+    "unsaved_one": "{{count}} Werk nicht gespeichert",
+    "unsaved_other": "{{count}} Werke nicht gespeichert",
+    "unsavedHelp": "Dieser Browser hat es abgelehnt: Speicher voll oder gesperrt. Lass diese Seite offen, schaffe Platz und versuche es erneut.",
+    "retry": "Erneut versuchen"
   },
   "backup": {
     "import": "Datei importieren",
@@ -302,7 +306,11 @@
     "empty": "Die Datei enthält kein Werk.",
     "beadsAdded_one": "{{count}} Perle zu Meine Perlen hinzugefügt.",
     "beadsAdded_other": "{{count}} Perlen zu Meine Perlen hinzugefügt.",
-    "beadsKept": "Diese Perlen sind in der Datei anders, deine wurden behalten: {{names, list}}."
+    "beadsKept": "Diese Perlen sind in der Datei anders, deine wurden behalten: {{names, list}}.",
+    "imagesLost_one": "{{count}} Originalbild war beschädigt: Das Werk wurde ohne es hinzugefügt.",
+    "imagesLost_other": "{{count}} Originalbilder waren beschädigt: Die Werke wurden ohne sie hinzugefügt.",
+    "otherTicks": "Die Datei enthält eine andere Liste deiner Perlen. Deine wurde behalten.",
+    "useFileTicks": "Liste der Datei nutzen"
   },
   "noPattern": {
     "title": "Noch keine Vorlage",

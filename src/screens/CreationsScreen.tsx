@@ -22,8 +22,8 @@ const BACKUP_FILES = "application/json,.json";
 export function CreationsScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const { creations, status, unreadable, actionFailed, open, rename, duplicate, remove } =
-    useCreationsStore();
+  const { creations, status, unreadable, unsaved, actionFailed, ...actions } = useCreationsStore();
+  const { open, rename, duplicate, remove, flush } = actions;
 
   const palette = usePaletteStore((state) => state.palette);
   const backup = useBackupStore();
@@ -49,7 +49,23 @@ export function CreationsScreen() {
       {backup.error && backup.error !== "sharing" && (
         <Alert color="red">{t(`backup.error.${backup.error}`)}</Alert>
       )}
-      {backup.report && <ImportReport report={backup.report} onClose={backup.closeReport} />}
+      {unsaved > 0 && (
+        <Alert color="red" title={t("creations.unsaved", { count: unsaved })}>
+          <Stack gap="xs" align="flex-start">
+            <Text size="sm">{t("creations.unsavedHelp")}</Text>
+            <Button variant="default" size="xs" onClick={() => void flush()}>
+              {t("creations.retry")}
+            </Button>
+          </Stack>
+        </Alert>
+      )}
+      {backup.report && (
+        <ImportReport
+          report={backup.report}
+          onUseFileTicks={backup.useFileTicks}
+          onClose={backup.closeReport}
+        />
+      )}
       {status === "ready" && (
         <Group>
           <FileButton

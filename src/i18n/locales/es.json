@@ -273,7 +273,11 @@
     "actionFailed": "No se pudo guardar este cambio. Inténtalo de nuevo.",
     "unreadable_one": "No se pudo leer {{count}} creación. No se ha modificado.",
     "unreadable_other": "No se pudieron leer {{count}} creaciones. No se han modificado.",
-    "onDevice": "Las creaciones solo se guardan en este dispositivo. Borrar los datos del navegador las elimina, y algunos navegadores lo hacen solos pasado un tiempo. Instalar la app reduce ese riesgo, y una copia de seguridad las protege."
+    "onDevice": "Las creaciones solo se guardan en este dispositivo. Borrar los datos del navegador las elimina, y algunos navegadores lo hacen solos pasado un tiempo. Instalar la app reduce ese riesgo, y una copia de seguridad las protege.",
+    "unsaved_one": "{{count}} creación sin guardar",
+    "unsaved_other": "{{count}} creaciones sin guardar",
+    "unsavedHelp": "Este navegador no lo permitió: almacenamiento lleno o bloqueado. Deja abierta esta página, libera espacio y vuelve a intentarlo.",
+    "retry": "Reintentar"
   },
   "backup": {
     "import": "Importar un archivo",
@@ -302,7 +306,11 @@
     "empty": "El archivo no contiene creaciones.",
     "beadsAdded_one": "{{count}} cuenta añadida a Mis cuentas.",
     "beadsAdded_other": "{{count}} cuentas añadidas a Mis cuentas.",
-    "beadsKept": "Estas cuentas son distintas en el archivo y se conservan las tuyas: {{names, list}}."
+    "beadsKept": "Estas cuentas son distintas en el archivo y se conservan las tuyas: {{names, list}}.",
+    "imagesLost_one": "{{count}} imagen original dañada: la creación se añadió sin ella.",
+    "imagesLost_other": "{{count}} imágenes originales dañadas: las creaciones se añadieron sin ellas.",
+    "otherTicks": "El archivo tiene otra lista de tus cuentas. Se conserva la tuya.",
+    "useFileTicks": "Usar la del archivo"
   },
   "noPattern": {
     "title": "Sin patrón",

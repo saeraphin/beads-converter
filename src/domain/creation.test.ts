@@ -97,6 +97,10 @@ it("recognizes valid saved data only", () => {
   for (const changes of [
     { version: 2 },
     { boardsX: 0 },
+    { boardsX: 5 },
+    {
+      source: { ...source, settings: { ...source.settings, boards: { boardsX: 60, boardsY: 60 } } },
+    },
     { colorMapping: [] },
     { checkedColors: [3] },
     { overrides: { "0,0": 3 } },

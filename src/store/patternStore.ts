@@ -8,7 +8,7 @@ import {
   type PixelArtSettings,
 } from "../domain/conversion";
 import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/history";
-import { alignGrid } from "../domain/gridDetection";
+import { alignGrid, limitGrid } from "../domain/gridDetection";
 import { kindOf, type Creation, type ImageKind, type ImageSource } from "../domain/creation";
 import type { Drawing } from "../domain/drawing";
 import {
@@ -100,7 +100,8 @@ interface PatternState {
   uncheckColor: (colorId: string) => void;
   /** Takes the choices of another pattern for the colors that have none. */
   reuseChoices: (other: Pattern) => void;
-  openCreation: (creation: Creation) => void;
+  /** `file` is the original image, when it is not saved yet. */
+  openCreation: (creation: Creation, file?: Blob) => void;
   /** Reads the original image of a reopened pattern, needed to change its settings. */
   openImage: () => Promise<void>;
   startBlank: (board?: Board) => void;
@@ -138,7 +139,10 @@ function openNew(
 
 /** Reads an image again, with the settings it had. */
 function reopen(image: PixelImage, source: ImageSource): OpenImage {
-  if (source.kind !== "photo") return convertPixelArt(image, source.settings, referenceBoard);
+  if (source.kind !== "photo") {
+    const settings = { ...source.settings, grid: limitGrid(source.settings.grid) };
+    return convertPixelArt(image, settings, referenceBoard);
+  }
   const photo = preparePhoto(image);
   const pattern = convertPhoto(photo, source.settings, referenceBoard);
   return { kind: "photo", image, photo, pattern };
@@ -156,6 +160,10 @@ async function decodeNew(file: Blob, kind: ImageKind): Promise<Decoded | { error
   const reread = await decodeImage(reduced, kind);
   return reread.error ? reread : { ...reread, file: reduced };
 }
+
+/** Reads the file of a new import, or else the saved one. */
+const readOriginal = (id: string, kind: ImageKind, importedFile: Blob | null) =>
+  importedFile ? decodeImage(importedFile, kind) : loadOriginal(id, kind);
 
 const EMPTY = {
   history: EMPTY_HISTORY,
@@ -226,9 +234,7 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     const { id, source, importedFile } = get();
     if (!id || !source || source.edited) return;
     // Both kinds do not read a file the same way
-    const decoded = importedFile
-      ? await decodeImage(importedFile, kind)
-      : await loadOriginal(id, kind);
+    const decoded = await readOriginal(id, kind, importedFile);
     // Another change may have come first
     const { source: currentSource, pattern } = get();
     if (!decoded?.image || currentSource !== source || !pattern) return;
@@ -314,19 +320,19 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     set({ pattern: { ...pattern, colorMapping } });
   },
 
-  openCreation: ({ id, pattern, source }) => {
+  openCreation: ({ id, pattern, source }, file) => {
     latestImport++;
-    set({ ...EMPTY, id, pattern, source });
+    set({ ...EMPTY, id, pattern, source, importedFile: file ?? null });
   },
 
   openImage: async () => {
-    const { id, source, openedImage } = get();
+    const { id, source, openedImage, importedFile } = get();
     if (!id || !source || openedImage) return;
-    const original = await loadOriginal(id, kindOf(source));
+    const original = await readOriginal(id, kindOf(source), importedFile);
     // Another pattern may have been opened, or this one opened twice
     const current = get();
     if (current.id !== id || !current.source || current.openedImage) return;
-    if (!original) {
+    if (!original?.image) {
       set({ imageMissing: true });
       return;
     }

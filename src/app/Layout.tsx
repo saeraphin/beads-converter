@@ -19,6 +19,7 @@ export function Layout() {
   const isEditing = PATTERN_PATHS.includes(pathname);
 
   const flush = useCreationsStore((state) => state.flush);
+  const unsaved = useCreationsStore((state) => state.unsaved > 0);
   const saveStatus = useCreationsStore((state) => state.saveStatus);
   const adjustLocked = usePatternStore((state) => state.source?.edited ?? false);
   // After a reload, the open pattern comes back from the creations
@@ -32,7 +33,7 @@ export function Layout() {
       className={print.plain}
     >
       <NavBar adjustLocked={adjustLocked}>
-        <UpdatePrompt beforeReload={flush} unsaved={saveStatus === "failed"} />
+        <UpdatePrompt beforeReload={flush} unsaved={unsaved} />
       </NavBar>
       <Box
         component="main"

@@ -1,16 +1,17 @@
 import { create } from "zustand";
-import { customBeadsOf, type Backup, type BackupError, type ImportPlan } from "../domain/backup";
-import type { Creation } from "../domain/creation";
+import { customBeadsOf, type Backup, type BackupError } from "../domain/backup";
 import type { BeadColor } from "../domain/types";
 import { createBackupFile, readBackupFile } from "../platform/backupFile";
 import { prepareFile, releaseFile, shareFile, type SavedFile } from "../platform/sharing";
-import { useCreationsStore } from "./creationsStore";
+import { useCreationsStore, type CreationImportSummary } from "./creationsStore";
 import { usePaletteStore } from "./paletteStore";
 
-interface ImportSummary extends Omit<ImportPlan<Creation>, "items"> {
+interface ImportSummary extends CreationImportSummary {
   beadsAdded: number;
   /** The user's own beads, different in the file. */
   beadsKept: BeadColor[];
+  /** Beads not owned according to the file, when the user's own list differs and was kept. */
+  otherUntickedIds: string[] | null;
 }
 
 interface ExportSelection extends Pick<Backup, "beads" | "untickedIds"> {
@@ -30,6 +31,8 @@ interface BackupState {
   shareExport: () => Promise<void>;
   closeExport: () => void;
   importFile: (file: File) => Promise<void>;
+  /** Replaces the user's list of beads by the one of the file. */
+  useFileTicks: () => void;
   closeReport: () => void;
 }
 
@@ -41,6 +44,7 @@ export const useBackupStore = create<BackupState>()((set, get) => {
     set({ busy: "exporting", report: null });
     try {
       await useCreationsStore.getState().flush();
+      await useCreationsStore.getState().refresh();
       const { ids, ...beads } = select();
       const creations = await useCreationsStore.getState().readForExport(ids);
       const saved = prepareFile(createBackupFile(fileName, creations, beads));
@@ -96,13 +100,19 @@ export const useBackupStore = create<BackupState>()((set, get) => {
       }
       try {
         const summary = await useCreationsStore.getState().addImported(content.creations);
-        const { added: beadsAdded, kept: beadsKept } = usePaletteStore
-          .getState()
-          .importBeads(content);
-        set({ busy: null, report: { ...summary, beadsAdded, beadsKept } });
+        const { added, kept, otherUntickedIds } = usePaletteStore.getState().importBeads(content);
+        const report = { ...summary, beadsAdded: added, beadsKept: kept, otherUntickedIds };
+        set({ busy: null, report });
       } catch {
         set({ busy: null, error: "notSaved" });
       }
+    },
+
+    useFileTicks: () => {
+      const { report } = get();
+      if (!report?.otherUntickedIds) return;
+      usePaletteStore.getState().replaceUnticked(report.otherUntickedIds);
+      set({ report: { ...report, otherUntickedIds: null } });
     },
 
     closeReport: () => set({ report: null }),

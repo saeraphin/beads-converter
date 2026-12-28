@@ -90,23 +90,45 @@ export async function readRecord(record: unknown): Promise<Creation | null> {
   return { id, name, createdAt, updatedAt, source, pattern };
 }
 
-/** Rejects when the browser blocks storage. Unreadable creations are counted and left as is. */
-export async function loadCreations(): Promise<{ creations: Creation[]; unreadable: number }> {
+/**
+ * Rejects when the browser blocks storage. Unreadable creations are counted and left as is.
+ * Creations of `known` that did not change are returned as they are, without decoding them.
+ */
+export async function loadCreations(
+  known: readonly Creation[] = [],
+): Promise<{ creations: Creation[]; unreadable: number }> {
+  const knownById = new Map(known.map((creation) => [creation.id, creation]));
   const creationKeys = (await keys<string>(database)).filter((key) =>
     key.startsWith(CREATION_PREFIX),
   );
-  const loaded = await Promise.all((await getMany(creationKeys, database)).map(readRecord));
+  const records = await getMany<CreationRecord | undefined>(creationKeys, database);
+  const loaded = await Promise.all(
+    records.map((record) => {
+      const same = record && knownById.get(record.id);
+      const isUnchanged = same?.updatedAt === record?.updatedAt && same?.name === record?.name;
+      return same && isUnchanged ? same : readRecord(record);
+    }),
+  );
   const creations = loaded.filter((creation) => creation !== null);
   return { creations, unreadable: loaded.length - creations.length };
 }
 
+/** The form in which a creation is stored. */
+export async function toStored(
+  creation: Creation,
+  original?: OriginalImage,
+): Promise<StoredCreation> {
+  const record = toRecord(creation);
+  if (!original) return { record, original: null };
+  const file = await compressLossless(original.file, original.image);
+  return { record, original: { type: file.type, bytes: await file.arrayBuffer() } };
+}
+
 /** Rejects when the browser refuses to write. `original` is only needed the first time. */
 export async function writeCreation(creation: Creation, original?: OriginalImage): Promise<void> {
-  const entries: Entry[] = [[creationKey(creation.id), toRecord(creation)]];
-  if (original) {
-    const file = await compressLossless(original.file, original.image);
-    entries.push([originalKey(creation.id), { type: file.type, bytes: await file.arrayBuffer() }]);
-  }
+  const stored = await toStored(creation, original);
+  const entries: Entry[] = [[creationKey(creation.id), stored.record]];
+  if (stored.original) entries.push([originalKey(creation.id), stored.original]);
   await writeAll(entries);
 }
 

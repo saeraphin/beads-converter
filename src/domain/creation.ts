@@ -1,6 +1,6 @@
 import type { PixelArtSettings } from "./conversion";
 import { MAX_PHOTO_COLORS, MIN_PHOTO_COLORS, type PhotoSettings } from "./photo";
-import { PLACEMENT_MODES, type BoardCount } from "./placement";
+import { MAX_BOARDS_PER_SIDE, PLACEMENT_MODES, type BoardCount } from "./placement";
 import type { Pattern } from "./types";
 
 interface EditableSource {
@@ -81,7 +81,9 @@ const areNumbers = (values: unknown[]): boolean => values.every(Number.isFinite)
 
 const isBoardCount = (value: unknown): value is BoardCount =>
   isRecord(value) &&
-  [value.boardsX, value.boardsY].every((count) => Number.isInteger(count) && Number(count) > 0);
+  [value.boardsX, value.boardsY].every(
+    (count) => Number.isInteger(count) && Number(count) > 0 && Number(count) <= MAX_BOARDS_PER_SIDE,
+  );
 
 const isPhotoSettings = (value: unknown): value is PhotoSettings =>
   isRecord(value) &&

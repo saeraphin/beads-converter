@@ -3,8 +3,8 @@ import { useTranslation } from "react-i18next";
 import { useRegisterSW } from "virtual:pwa-register/react";
 
 interface UpdatePromptProps {
-  /** Finishes pending saves. */
-  beforeReload: () => Promise<void>;
+  /** Finishes pending saves. Resolves to false when some failed. */
+  beforeReload: () => Promise<boolean>;
   /** True when reloading would lose changes. */
   unsaved: boolean;
 }
@@ -17,7 +17,9 @@ export function UpdatePrompt({ beforeReload, unsaved }: UpdatePromptProps) {
   } = useRegisterSW();
 
   const saveAndReload = async () => {
-    await beforeReload();
+    const isSaved = await beforeReload();
+    // The warning was not on the screen yet: a second tap confirms
+    if (!isSaved && !unsaved) return;
     await updateServiceWorker(true);
   };
 
