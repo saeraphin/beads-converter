@@ -117,10 +117,10 @@ function listCapacity(area: Size, layout: PageLayout, takenMm: number): number {
 }
 
 /**
- * Pages to print. The bead list goes under a single board when it fits.
- * Several boards get an assembly plan first.
+ * Pages to print. The beads of each board go under it when they fit.
+ * Several boards get an assembly plan first, and the list of all beads last.
  */
-export function layoutPages<Section, Entry>(
+export function layoutPages<Section extends { entries: Entry[] }, Entry>(
   sections: Section[],
   entries: Entry[],
   { area, layout, board }: { area: Size; layout: PageLayout; board: Board },
@@ -135,7 +135,7 @@ export function layoutPages<Section, Entry>(
     ...sections.map((section) => ({
       kind: "board" as const,
       section,
-      entries: isListInside ? entries : [],
+      entries: section.entries.length <= underBoard ? section.entries : [],
     })),
     ...Array.from({ length: listPages }, (_page, index) => ({
       kind: "list" as const,

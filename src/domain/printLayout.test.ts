@@ -79,8 +79,14 @@ describe("correctScale", () => {
   });
 });
 
+/** Every board uses the same number of beads. */
+const sectionsWith = (sectionCount: number, entryCount: number) =>
+  Array.from({ length: sectionCount }, () => ({
+    entries: Array.from({ length: entryCount }, () => "bead"),
+  }));
+
 const kinds = (sectionCount: number, entryCount: number, correction = 1) =>
-  layoutPages(Array(sectionCount).fill("section"), Array(entryCount).fill("bead"), {
+  layoutPages(sectionsWith(sectionCount, entryCount), Array(entryCount).fill("bead"), {
     area: drawingArea(a4, correction),
     layout,
     board,
@@ -93,16 +99,24 @@ describe("layoutPages", () => {
 
   it("moves a long list to its own pages", () => {
     expect(kinds(1, 60)).toEqual(["board", "list"]);
-    expect(kinds(1, 200)).toEqual(["board", "list", "list"]);
+    expect(kinds(1, 130)).toEqual(["board", "list", "list"]);
   });
 
   it("starts with the assembly plan for several boards", () => {
     expect(kinds(4, 5)).toEqual(["plan", "board", "board", "board", "board", "list"]);
   });
 
+  it("puts under each board its own beads, when they fit", () => {
+    const sections = [{ entries: ["a"] }, { entries: ["a", "b"] }, sectionsWith(1, 60)[0]!];
+    const pages = layoutPages(sections, ["a", "b"], { area: drawingArea(a4, 1), layout, board });
+    expect(pages.map((printed) => (printed.kind === "plan" ? 0 : printed.entries.length))).toEqual([
+      0, 1, 2, 0, 2,
+    ]);
+  });
+
   it("keeps every bead of the list", () => {
     const entries = Array.from({ length: 200 }, (_entry, index) => index);
-    const pages = layoutPages(["section"], entries, { area: drawingArea(a4, 1), layout, board });
+    const pages = layoutPages([{ entries }], entries, { area: drawingArea(a4, 1), layout, board });
     expect(pages.flatMap((printed) => (printed.kind === "plan" ? [] : printed.entries))).toEqual(
       entries,
     );
