@@ -9,6 +9,7 @@ import { ImportReport } from "../components/ImportReport";
 import { PlainList } from "../components/PlainList";
 import { useBackupStore } from "../store/backupStore";
 import { useCreationsStore } from "../store/creationsStore";
+import { usePaletteStore } from "../store/paletteStore";
 
 const COLUMNS = { base: 1, xs: 2, md: 3 };
 /** Some phones do not recognize the type of JSON files, only their extension. */
@@ -20,6 +21,7 @@ export function CreationsScreen() {
   const { creations, status, unreadable, actionFailed, open, rename, duplicate, remove } =
     useCreationsStore();
 
+  const palette = usePaletteStore((state) => state.palette);
   const backup = useBackupStore();
   const { closeExport } = backup;
   const resetFile = useRef<() => void>(null);
@@ -90,6 +92,7 @@ export function CreationsScreen() {
           <CreationCard
             key={creation.id}
             creation={creation}
+            palette={palette}
             onOpen={() => void openAndEdit(creation.id)}
             onRename={(name) => void rename(creation.id, name)}
             onDuplicate={() => void duplicate(creation.id)}

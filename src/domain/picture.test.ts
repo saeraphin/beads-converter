@@ -1,8 +1,10 @@
 import { expect, it } from "vitest";
 import { referenceBoard as board } from "../data/boards";
-import { createBlankPattern } from "./pattern";
+import { defaultPalette } from "../data/palette";
+import { buildPalette, NO_PALETTE_CHANGES } from "./beadPalette";
+import { createBlankPattern, createPattern } from "./pattern";
 import type { BeadColor } from "./types";
-import { beadCells, colorCells, layoutPicture } from "./picture";
+import { beadCells, colorCells, layoutPicture, previewCells } from "./picture";
 
 const options = {
   pixelsPerMm: 10,
@@ -44,4 +46,34 @@ it("keeps the shape of beads, and their symbol on request", () => {
   const symbols = new Map([["4-1", "A"]]);
   expect(beadCells([[null, star]], symbols)).toEqual([[null, { ...cell, symbol: "A" }]]);
   expect(beadCells([[star]], null)).toEqual([[{ ...cell, symbol: null }]]);
+});
+
+it("previews the beads, or the pure colors when no bead is ticked", () => {
+  const palette = buildPalette(defaultPalette, NO_PALETTE_CHANGES);
+  const none = palette.map((bead) => ({ ...bead, ticked: false }));
+  const star = palette.find(({ shape }) => shape === "star")!;
+  const hexOf = (id: string) => palette.find((bead) => bead.id === id)!.hex;
+  const { rows } = createBlankPattern(board);
+  rows[0] = rows[0]!.map((_slot, col) => ["#fe0000", "#010101", "#0000fe", "#fe0000"][col] ?? null);
+  const pattern = createPattern(board, { boardsX: 1, boardsY: 1 }, rows);
+  const idOf = (hex: string) => pattern.sourceColors.find((color) => color.hex === hex)!.id;
+  pattern.colorMapping = { [idOf("#010101")]: star.id, [idOf("#0000fe")]: null };
+  pattern.overrides = { "0,3": null };
+
+  const [beads] = previewCells(pattern, palette);
+  expect(beads!.slice(0, 5)).toMatchObject([
+    { hex: hexOf("1-1"), shape: "round" },
+    { hex: star.hex, shape: "star" },
+    null,
+    null,
+    null,
+  ]);
+  const [colors] = previewCells(pattern, none);
+  expect(colors!.map((cell) => cell?.hex).slice(0, 5)).toEqual([
+    "#fe0000",
+    "#010101",
+    undefined,
+    undefined,
+    undefined,
+  ]);
 });

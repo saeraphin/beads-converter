@@ -1,6 +1,7 @@
 import { Button, Modal, Paper, SimpleGrid, Stack, Text } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import type { PaletteBead } from "../domain/beadPalette";
 import type { Creation } from "../domain/creation";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { PatternThumbnail } from "./PatternThumbnail";
@@ -10,6 +11,8 @@ const ACTION_COLUMNS = 2;
 
 interface CreationCardProps {
   creation: Creation;
+  /** Beads of the user, for the preview. */
+  palette: readonly PaletteBead[];
   onOpen: () => void;
   onRename: (name: string) => void;
   onDuplicate: () => void;
@@ -20,6 +23,7 @@ interface CreationCardProps {
 /** A saved pattern with its actions. */
 export function CreationCard({
   creation,
+  palette,
   onOpen,
   onRename,
   onDuplicate,
@@ -34,7 +38,7 @@ export function CreationCard({
   return (
     <Paper component="li" shadow="none">
       <Stack gap="sm">
-        <PatternThumbnail pattern={creation.pattern} />
+        <PatternThumbnail pattern={creation.pattern} palette={palette} />
         <div>
           <Text fw="bold" truncate>
             {name}

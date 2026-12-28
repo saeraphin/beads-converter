@@ -1,6 +1,9 @@
-import { beadCenter } from "./geometry";
 import type { BeadSymbols } from "./beadCounts";
-import type { BeadColor, BeadFinish, BeadShape, Board } from "./types";
+import type { PaletteBead } from "./beadPalette";
+import { beadsOnBoard, matchColors } from "./colorMatching";
+import { beadCenter } from "./geometry";
+import { pureColors } from "./pattern";
+import type { BeadColor, BeadFinish, BeadShape, Board, Pattern } from "./types";
 
 interface Cell {
   hex: string;
@@ -37,6 +40,24 @@ export function beadCells(
 export function colorCells(colors: (string | null)[][]): (Cell | null)[][] {
   return colors.map((row) =>
     row.map((hex) => (hex ? { hex, shape: "round", finish: "opaque", symbol: null } : null)),
+  );
+}
+
+/** Beads of a pattern. A color without any ticked bead to suggest stays pure. */
+export function previewCells(pattern: Pattern, palette: readonly PaletteBead[]): (Cell | null)[][] {
+  const matches = matchColors(pattern, palette);
+  const beads = beadCells(beadsOnBoard(pattern, matches, palette), null);
+  const colors = colorCells(pureColors(pattern));
+  /** Left empty on purpose. */
+  const isRemoved = (row: number, col: number) => {
+    const colorId = pattern.rows[row]![col];
+    return (
+      pattern.overrides[`${row},${col}`] === null ||
+      (typeof colorId === "string" && pattern.colorMapping[colorId] === null)
+    );
+  };
+  return beads.map((slots, row) =>
+    slots.map((cell, col) => cell ?? (isRemoved(row, col) ? null : colors[row]![col]!)),
   );
 }
 
