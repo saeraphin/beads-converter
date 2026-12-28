@@ -2,9 +2,9 @@ import { Paper, SimpleGrid } from "@mantine/core";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { a4, pageLayout } from "../data/paper";
-import { countByBead, type BeadSymbols } from "../domain/beadCounts";
+import { countByBead, countListed, type BeadSymbols } from "../domain/beadCounts";
 import { sizeMm } from "../domain/geometry";
-import { countBeads, countSeamBeads } from "../domain/pattern";
+import { countSeamBeads } from "../domain/pattern";
 import type { BoardCount } from "../domain/placement";
 import {
   drawingArea,
@@ -69,6 +69,7 @@ export function PrintDocument({
         number,
         rows: slots,
         slots: sectionSlots(board, slots),
+        entries: countByBead(slots),
       }),
     );
     return {
@@ -79,15 +80,16 @@ export function PrintDocument({
     };
   }, [beads, board, boardsX, boardsY, correction, mirrored]);
 
-  const total = t("materials.total", {
-    beads: t("edit.beads", { count: countBeads(beads) }),
-    colors: t("adjust.colorCount", { count: entries.length }),
-  });
   const seams = countSeamBeads(beads, board, boardsX);
   const boardCount = boardsX * boardsY;
-  const list = (listed: typeof entries) => (
-    <PrintedBeadList area={area} total={total} entries={listed} symbols={symbols} />
-  );
+  /** `all` gives the total: a long list takes several pages. */
+  const list = (listed: typeof entries, all: typeof entries) => {
+    const total = t("materials.total", {
+      beads: t("edit.beads", { count: countListed(all) }),
+      colors: t("adjust.colorCount", { count: all.length }),
+    });
+    return <PrintedBeadList area={area} total={total} entries={listed} symbols={symbols} />;
+  };
   const titled = (title: string) => (mirrored ? t("print.mirroredTitle", { title }) : title);
   const planArea = {
     width: area.width,
@@ -134,13 +136,13 @@ export function PrintDocument({
                 />
                 {printed.entries.length > 0 && (
                   <g transform={`translate(0 ${sizeMm(board).height + pageLayout.gapMm})`}>
-                    {list(printed.entries)}
+                    {list(printed.entries, section.entries)}
                   </g>
                 )}
               </>
             );
           } else {
-            content = list(printed.entries);
+            content = list(printed.entries, entries);
           }
           return (
             <Paper key={key} className={`${classes.sheet} ${print.plain}`}>

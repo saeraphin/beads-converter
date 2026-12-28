@@ -23,6 +23,10 @@ export function countByBead<Bead extends BeadColor>(rows: (Bead | null)[][]): Be
   return [...counts.values()].toSorted((a, b) => b.count - a.count);
 }
 
+/** Total of a list of beads. */
+export const countListed = (entries: readonly BeadCount[]): number =>
+  entries.reduce((total, { count }) => total + count, 0);
+
 /**
  * Gives a character to each bead of a pattern, in palette order. There are more beads than
  * readable characters: past the last one, beads have none and rely on their color and shape.

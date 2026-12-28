@@ -1,12 +1,13 @@
 import { Box, Button, Group, Stack, Switch, Text, Title } from "@mantine/core";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { EmptySlotsNotice } from "../components/EmptySlotsNotice";
 import { PictureExport } from "../components/PictureExport";
 import { PrintDocument } from "../components/PrintDocument";
 import { ScaleCorrection } from "../components/ScaleCorrection";
 import { Section } from "../components/Section";
 import { findBoard } from "../data/boards";
-import { countBeads } from "../domain/pattern";
+import { countBeads, countEmptySlots } from "../domain/pattern";
 import { useCreationsStore } from "../store/creationsStore";
 import { usePatternStore } from "../store/patternStore";
 import { usePrintStore } from "../store/printStore";
@@ -36,11 +37,15 @@ export function PrintScreen() {
   const board = pattern && findBoard(pattern.boardId);
   if (!pattern || !board) return <NoPattern />;
 
+  const emptySlots = countEmptySlots(pattern, beads);
+  const notice = emptySlots > 0 && <EmptySlotsNotice count={emptySlots} />;
+
   if (countBeads(beads) === 0) {
     return (
       <Stack>
         <Title>{t("print.title")}</Title>
         <Text>{t("print.empty")}</Text>
+        {notice}
       </Stack>
     );
   }
@@ -48,6 +53,7 @@ export function PrintScreen() {
   return (
     <Stack gap="xl" className={print.plain}>
       <Title className={print.hidden}>{t("print.title")}</Title>
+      {notice && <Box className={print.hidden}>{notice}</Box>}
       <Box className={print.hidden}>
         <PictureExport
           settings={settings}

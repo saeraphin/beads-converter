@@ -93,6 +93,7 @@ it("recognizes valid saved data only", () => {
   const newer = { ...photo, settings: { ...photoSettings, light, sharpOutlines: true } };
   expect(isCreationRecord({ ...record, source: newer })).toBe(true);
   expect(isCreationRecord({ ...record, checkedColors: ["#000000"] })).toBe(true);
+  expect(isCreationRecord({ ...record, source: { ...source, other: photo } })).toBe(true);
   const settings = { ...source.settings, mode: "pixels" };
   for (const changes of [
     { version: 2 },
@@ -106,6 +107,8 @@ it("recognizes valid saved data only", () => {
     { overrides: { "0,0": 3 } },
     { source: { ...source, settings } },
     { source: {} },
+    { source: { ...source, other: {} } },
+    { source: { ...source, other: { ...photo, other: source } } },
     { source: { ...photo, settings: { ...photoSettings, maxColors: 0 } } },
     { source: { ...photo, settings: { ...photoSettings, light: { brightness: 1 } } } },
     { source: { ...photo, settings: { ...photoSettings, mergeIsolated: 1 } } },

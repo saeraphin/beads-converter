@@ -172,7 +172,7 @@ This is the heart of the project: pixel art is square, the board is not.
 - Each printed page is a single SVG drawing in millimetres, so nothing on it can be scaled apart from the rest.
 - Pattern on several boards: one board per page if it fits, otherwise split with marks, plus a numbered assembly plan.
 - Mirror option.
-- Legend with symbol, name and number of beads per color, plus the total.
+- Legend with symbol, name and number of beads per color, plus the total. With several boards, each page lists its own beads when they fit, and the last page lists them all.
 - Image (PNG) cropped to the beads, on a white background: share menu on phones, download elsewhere.
 - One creation or all of them can be exported to a JSON file, with images, settings, bead choices and custom beads. Importing never replaces anything: an identical creation is ignored, another version is added as a copy, and the user's own beads win over those of the file.
 

@@ -4,7 +4,14 @@ import { defaultPalette } from "../data/palette";
 import { assignSymbols, countByBead } from "./beadCounts";
 import { buildPalette, NO_PALETTE_CHANGES, setTicked } from "./beadPalette";
 import { beadsOnBoard, matchColors, matchQuality, rankBeads } from "./colorMatching";
-import { checkColor, chooseBead, countBeads, countSeamBeads, createPattern } from "./pattern";
+import {
+  checkColor,
+  chooseBead,
+  countBeads,
+  countEmptySlots,
+  countSeamBeads,
+  createPattern,
+} from "./pattern";
 import type { BeadColor, Pattern } from "./types";
 
 const [RED, PALE_RED, WHITE] = ["#e8000b", "#d91e2a", "#fafaf7"];
@@ -171,6 +178,7 @@ describe("beads on the board", () => {
     const whites = base.rows.flat().filter((id) => id === WHITE).length;
     const withoutWhite = convert(choose({ [WHITE]: null })).rows;
     expect(countBeads(withoutWhite)).toBe(total - whites);
+    expect(countEmptySlots(base, withoutWhite)).toBe(whites);
   });
 
   it("gives each bead its own symbol, in palette order", () => {

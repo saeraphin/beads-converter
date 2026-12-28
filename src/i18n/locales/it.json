@@ -41,7 +41,7 @@
     "title": "Regola l’immagine",
     "noImage": "Questo schema non ha un’immagine da regolare.",
     "kind": {
-      "pixelArt": "Convertita come pixel art.",
+      "pixelArt": "Convertita come pixel art. È una foto o un logo?",
       "photo": "Convertita come immagine."
     },
     "switchKind": {
@@ -248,7 +248,10 @@
     "board": "Base {{number}} di {{count}}",
     "plan": "Schema di montaggio",
     "mirroredTitle": "{{title}} (a specchio)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} posto colorato è senza perlina: resta vuoto.",
+    "emptySlots_other": "{{count}} posti colorati sono senza perlina: restano vuoti.",
+    "chooseBeads": "Scegli le perline"
   },
   "creations": {
     "title": "Creazioni",

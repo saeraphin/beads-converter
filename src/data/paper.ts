@@ -13,5 +13,6 @@ export const pageLayout: PageLayout = {
   gapMm: 5,
   listTitleMm: 8,
   listRowMm: 7,
-  listColumnMm: 60,
+  /** The longest name in any language, with its count and finish, takes 80 mm. */
+  listColumnMm: 82,
 };

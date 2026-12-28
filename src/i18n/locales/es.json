@@ -41,7 +41,7 @@
     "title": "Ajustar la imagen",
     "noImage": "Este patrón no tiene imagen que ajustar.",
     "kind": {
-      "pixelArt": "Convertida como pixel art.",
+      "pixelArt": "Convertida como pixel art. ¿Es una foto o un logotipo?",
       "photo": "Convertida como imagen."
     },
     "switchKind": {
@@ -248,7 +248,10 @@
     "board": "Placa {{number}} de {{count}}",
     "plan": "Plano de montaje",
     "mirroredTitle": "{{title}} (espejo)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} hueco de color no tiene cuenta: queda vacío.",
+    "emptySlots_other": "{{count}} huecos de color no tienen cuenta: quedan vacíos.",
+    "chooseBeads": "Elegir las cuentas"
   },
   "creations": {
     "title": "Creaciones",

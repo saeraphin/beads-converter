@@ -133,6 +133,19 @@ it("converts the same file the other way, unless the drawing was edited", async 
   await state().changeKind("pixelArt");
   expect(state().pattern!.rows).toEqual(rows);
 
+  // Each kind finds its settings again
+  state().updateSettings({ shiftRows: 1, mode: "spread" });
+  const shifted = state().pattern!.rows;
+  await state().changeKind("photo");
+  state().updatePhoto({ maxColors: 3 });
+  await state().changeKind("pixelArt");
+  expect(state().source).toMatchObject({ settings: { shiftRows: 1, mode: "spread" } });
+  expect(state().pattern!.rows).toEqual(shifted);
+  await state().changeKind("photo");
+  expect(state().source).toMatchObject({ settings: { maxColors: 3 } });
+  await state().changeKind("pixelArt");
+  state().updateSettings({ shiftRows: 0, mode: "merge" });
+
   state().draw(paintSlots(rows, [{ row: 0, col: 0 }], "#123456"));
   const { source } = state();
   await state().changeKind("photo");

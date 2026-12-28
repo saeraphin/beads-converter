@@ -41,7 +41,7 @@
     "title": "Ajustar a imagem",
     "noImage": "Este molde não tem imagem para ajustar.",
     "kind": {
-      "pixelArt": "Convertida como pixel art.",
+      "pixelArt": "Convertida como pixel art. É uma foto ou um logótipo?",
       "photo": "Convertida como imagem."
     },
     "switchKind": {
@@ -248,7 +248,10 @@
     "board": "Placa {{number}} de {{count}}",
     "plan": "Plano de montagem",
     "mirroredTitle": "{{title}} (espelho)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} lugar com cor não tem conta: fica vazio.",
+    "emptySlots_other": "{{count}} lugares com cor não têm conta: ficam vazios.",
+    "chooseBeads": "Escolher as contas"
   },
   "creations": {
     "title": "Criações",

@@ -11,3 +11,8 @@
   stroke: var(--mantine-color-default-border);
   stroke-width: 0.5;
 }
+
+/* Lighter than the page, so that black beads stand out */
+[data-mantine-color-scheme="dark"] .frame {
+  fill: var(--mantine-color-dark-3);
+}

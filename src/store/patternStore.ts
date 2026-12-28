@@ -9,7 +9,13 @@ import {
 } from "../domain/conversion";
 import { EMPTY_HISTORY, redo, remember, undo, type History } from "../domain/history";
 import { alignGrid, limitGrid } from "../domain/gridDetection";
-import { kindOf, type Creation, type ImageKind, type ImageSource } from "../domain/creation";
+import {
+  kindOf,
+  switchSource,
+  type Creation,
+  type ImageKind,
+  type ImageSource,
+} from "../domain/creation";
 import type { Drawing } from "../domain/drawing";
 import {
   checkColor,
@@ -79,7 +85,7 @@ interface PatternState {
   updateSettings: (changes: Partial<PixelArtSettings>) => void;
   /** Same as `updateSettings`, for other images. */
   updatePhoto: (changes: Partial<PhotoSettings>) => void;
-  /** Converts the same file the other way. Does nothing on a drawing changed by hand. */
+  /** Converts the same file the other way, with the settings it had if any. Does nothing on a drawing changed by hand. */
   changeKind: (kind: ImageKind) => Promise<void>;
   /** Changes the cell size and realigns the grid on the image. */
   setCellSize: (cellSize: number) => void;
@@ -238,10 +244,12 @@ export const usePatternStore = create<PatternState>()((set, get) => ({
     // Another change may have come first
     const { source: currentSource, pattern } = get();
     if (!decoded?.image || currentSource !== source || !pattern) return;
-    const { source: nextSource, openedImage } = openNew(decoded.image, kind, decoded.lossy);
+    const { source: nextSource, openedImage } = source.other
+      ? { source: source.other, openedImage: reopen(decoded.image, source.other) }
+      : openNew(decoded.image, kind, decoded.lossy);
     set({
       pattern: withChoices(openedImage.pattern, pattern),
-      source: nextSource,
+      source: switchSource(source, nextSource),
       openedImage,
       history: EMPTY_HISTORY,
     });

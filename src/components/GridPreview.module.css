@@ -5,6 +5,12 @@
   object-fit: contain;
   margin-inline: auto;
   border: thin solid var(--mantine-color-default-border);
+  /* Checkered where the image is transparent: neither black nor white outlines disappear */
+  background: repeating-conic-gradient(
+      var(--mantine-color-gray-4) 0 25%,
+      var(--mantine-color-gray-5) 0 50%
+    )
+    0 0 / var(--mantine-spacing-md) var(--mantine-spacing-md);
 
   /* Read by the drawing code */
   --line-dark: var(--mantine-color-black);

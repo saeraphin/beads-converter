@@ -41,7 +41,7 @@
     "title": "Régler l’image",
     "noImage": "Ce modèle n’a pas d’image à régler.",
     "kind": {
-      "pixelArt": "Convertie en pixel art.",
+      "pixelArt": "Convertie en pixel art. Photo ou logo ?",
       "photo": "Convertie comme image."
     },
     "switchKind": {
@@ -248,7 +248,10 @@
     "board": "Plaque {{number}} sur {{count}}",
     "plan": "Plan d’assemblage",
     "mirroredTitle": "{{title}} (miroir)",
-    "entry": "{{count, number}} × {{bead}}"
+    "entry": "{{count, number}} × {{bead}}",
+    "emptySlots_one": "{{count}} place colorée n’a pas de perle : elle reste vide.",
+    "emptySlots_other": "{{count}} places colorées n’ont pas de perle : elles restent vides.",
+    "chooseBeads": "Choisir les perles"
   },
   "creations": {
     "title": "Créations",

@@ -1,5 +1,6 @@
 import {
   Alert,
+  Box,
   Button,
   Center,
   Checkbox,
@@ -80,7 +81,7 @@ export function ColorMatchCard({
     >
       <Stack gap="xs">
         <Group gap="xs" wrap="nowrap" align={checked ? "center" : "start"}>
-          <div className={classes.sides}>
+          <Box className={classes.sides} __vars={{ "--match-side": sizes.matchSide }}>
             <div className={classes.color}>
               <ColorSummary
                 swatch={<ColorSwatch color={color.hex} size={sizes.beadIcon.sm} />}
@@ -104,30 +105,32 @@ export function ColorMatchCard({
                 <IconArrowRight size={sizes.inlineIcon} aria-hidden />
               </Center>
             </div>
-            {checked ? (
-              <Group justify="space-between" wrap="nowrap" gap="xs">
-                {beadSummary}
-                {shared && (
-                  <Text span c="orange" lh={0}>
-                    <IconAlertTriangle
-                      size={sizes.inlineIcon}
-                      role="img"
-                      aria-label={t("colors.shared")}
-                    />
-                  </Text>
-                )}
-              </Group>
-            ) : (
-              <BeadSelect
-                label={t("colors.beadFor", { name, hex: color.hex, bead: chosenName })}
-                beads={ranking.map((ranked) => ranked.bead)}
-                value={bead}
-                onChange={onChoose}
-              >
-                {beadSummary}
-              </BeadSelect>
-            )}
-          </div>
+            <div className={classes.bead}>
+              {checked ? (
+                <Group justify="space-between" wrap="nowrap" gap="xs">
+                  {beadSummary}
+                  {shared && (
+                    <Text span c="orange" lh={0}>
+                      <IconAlertTriangle
+                        size={sizes.inlineIcon}
+                        role="img"
+                        aria-label={t("colors.shared")}
+                      />
+                    </Text>
+                  )}
+                </Group>
+              ) : (
+                <BeadSelect
+                  label={t("colors.beadFor", { name, hex: color.hex, bead: chosenName })}
+                  beads={ranking.map((ranked) => ranked.bead)}
+                  value={bead}
+                  onChange={onChoose}
+                >
+                  {beadSummary}
+                </BeadSelect>
+              )}
+            </div>
+          </Box>
           <Checkbox
             size="md"
             checked={checked}

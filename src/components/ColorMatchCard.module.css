@@ -8,11 +8,18 @@
 }
 
 .sides {
-  display: grid;
+  display: flex;
   flex: 1;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  flex-wrap: wrap;
+  min-width: 0;
   gap: calc(var(--mantine-spacing-xs) / 2);
   align-items: start;
+}
+
+.color,
+.bead {
+  flex: 1 1 var(--match-side);
+  min-width: 0;
 }
 
 .card[data-checked] .sides {
