@@ -41,7 +41,7 @@
     "title": "Ajustar a imagem",
     "noImage": "Este molde não tem imagem para ajustar.",
     "kind": {
-      "pixelArt": "Convertida como pixel art.",
+      "pixelArt": "Convertida como pixel art. É uma foto ou um logótipo?",
       "photo": "Convertida como imagem."
     },
     "switchKind": {

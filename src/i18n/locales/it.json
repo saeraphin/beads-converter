@@ -41,7 +41,7 @@
     "title": "Regola l’immagine",
     "noImage": "Questo schema non ha un’immagine da regolare.",
     "kind": {
-      "pixelArt": "Convertita come pixel art.",
+      "pixelArt": "Convertita come pixel art. È una foto o un logo?",
       "photo": "Convertita come immagine."
     },
     "switchKind": {

@@ -41,7 +41,7 @@
     "title": "Ajustar la imagen",
     "noImage": "Este patrón no tiene imagen que ajustar.",
     "kind": {
-      "pixelArt": "Convertida como pixel art.",
+      "pixelArt": "Convertida como pixel art. ¿Es una foto o un logotipo?",
       "photo": "Convertida como imagen."
     },
     "switchKind": {

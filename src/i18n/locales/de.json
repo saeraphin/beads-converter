@@ -41,7 +41,7 @@
     "title": "Bild anpassen",
     "noImage": "Diese Vorlage hat kein Bild zum Anpassen.",
     "kind": {
-      "pixelArt": "Als Pixel-Art umgewandelt.",
+      "pixelArt": "Als Pixel-Art umgewandelt. Foto oder Logo?",
       "photo": "Als Bild umgewandelt."
     },
     "switchKind": {

@@ -6,6 +6,8 @@ import type { Pattern } from "./types";
 interface EditableSource {
   /** True once the drawing was changed by hand: new settings would lose these changes. */
   edited?: boolean;
+  /** Settings used when the image was converted the other way, to find them again. */
+  other?: ImageSource;
 }
 
 export interface PixelArtSource extends EditableSource {
@@ -27,6 +29,14 @@ export type ImageSource = PixelArtSource | PhotoSource;
 export type ImageKind = "pixelArt" | "photo";
 
 export const kindOf = (source: ImageSource): ImageKind => source.kind ?? "pixelArt";
+
+/** Replaces a source by one of the other kind, which remembers it. */
+export function switchSource(
+  { other: _other, ...current }: ImageSource,
+  next: ImageSource,
+): ImageSource {
+  return { ...next, other: current };
+}
 
 /** A pattern saved on the device. Dates are in milliseconds since 1970. */
 export interface Creation {
@@ -118,6 +128,7 @@ function isSettings(value: unknown): value is PixelArtSettings {
 const isSource = (value: unknown): value is ImageSource =>
   isRecord(value) &&
   (value.edited === undefined || typeof value.edited === "boolean") &&
+  (value.other === undefined || (isSource(value.other) && value.other.other === undefined)) &&
   (value.kind === "photo"
     ? isPhotoSettings(value.settings)
     : (value.kind === undefined || value.kind === "pixelArt") &&

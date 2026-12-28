@@ -41,7 +41,7 @@
     "title": "Régler l’image",
     "noImage": "Ce modèle n’a pas d’image à régler.",
     "kind": {
-      "pixelArt": "Convertie en pixel art.",
+      "pixelArt": "Convertie en pixel art. Photo ou logo ?",
       "photo": "Convertie comme image."
     },
     "switchKind": {

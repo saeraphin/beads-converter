@@ -41,7 +41,7 @@
     "title": "Adjust image",
     "noImage": "This pattern has no image to adjust.",
     "kind": {
-      "pixelArt": "Converted as pixel art.",
+      "pixelArt": "Converted as pixel art. Photo or logo?",
       "photo": "Converted as an image."
     },
     "switchKind": {
